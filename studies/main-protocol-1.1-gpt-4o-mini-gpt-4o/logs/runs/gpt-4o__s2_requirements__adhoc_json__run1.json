@@ -1,0 +1,225 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "adhoc_json",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 82,
+      "out": 379,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 107,
+      "out": 320,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 137,
+      "out": 157,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 157,
+      "out": 120,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 181,
+      "out": 327,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 197,
+      "out": 358,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 218,
+      "out": 199,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 219,
+      "out": 723,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 500,
+      "out": 573,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 594,
+      "out": 571,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 614,
+      "out": 619,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 604,
+      "out": 591,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 625,
+      "out": 689,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 633,
+      "out": 906,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 753,
+      "out": 746,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 778,
+      "out": 849,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 804,
+      "out": 804,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 818,
+      "out": 871,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 868,
+      "out": 215,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 869,
+      "out": 871,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "<ANSWER>An advanced-level scene may contain up to six hazards during the pilot phase.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "<ANSWER>An advanced-level scene may contain between three and six hazards to ensure trainees are not overwhelmed.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "<ANSWER>A standard scene should contain between three and six hazards to ensure trainees are not overwhelmed, as specified in the hazard requirement.</ANSWER>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "<ANSWER>The scenes must maintain a performance of at least 72 frames per second on both the primary and secondary headset models, including those with weaker GPUs.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "<ANSWER>The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects and using baked lighting, along with other optimization strategies such as reducing polygon count and using lower resolution textures.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "<ANSWER>The trainers use a simple form-based editor included in the tool to edit generated scenes without needing to use Unity.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "<ANSWER>Forklifts must maintain clearance to pedestrian walkways to ensure safety, as verified through the validation requirements.</ANSWER>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "<MEMORY>{\n  \"project_goal\": \"Tool to generate VR safety-training scenes from text descriptions for warehouse staff\",\n  \"target_platform\": \"Unity on standalone headsets\",\n  \"performance_goal\": \"Scenes must run at 72 frames per second\",\n  \"user_needs\": \"Trainers who use the tool are not programmers\",\n  \"scene_components\": [\"room\", \"shelving\", \"forklifts\", \"pallets\", \"hazards such as spills or blocked exits\"],\n  \"hazard_requirement\": \"Each scene should contain between three and six hazards for both basic and advanced courses to ensure trainees are not overwhelmed.\",\n  \"validation_requirements\": [\"collision detection\", \"hazard count verification\", \"accessibility check\", \"performance testing\", \"logical placement\", \"forklift clearance to pedestrian walkways\"],\n  \"formalized_requirements\": [\n    {\n      \"requirement_type\": \"Project Goal Requirement\",\n      \"description\": \"The tool must generate VR safety-training scenes from text descriptions specifically for warehouse staff.\"\n    },\n    {\n      \"requirement_type\": \"Target Platform Requirement\",\n      \"description\": \"The generated scenes must be compatible with Unity and run on standalone VR headsets.\"\n    },\n    {\n      \"requirement_type\": \"Performance Requirement\",\n      \"description\": \"The scenes must maintain a performance of at least 72 frames per second on both the primary and secondary headset models, including those with weaker GPUs.\"\n    },\n    {\n      \"requirement_type\": \"User Needs Requirement\",\n      \"description\": \"The tool must be user-friendly for trainers who are not programmers.\"\n    },\n    {\n      \"requirement_type\": \"Scene Components Requirement\",\n      \"description\": \"Each scene must include the following components: room, shelving, forklifts, pallets, and hazards such as spills or blocked exits.\"\n    },\n    {\n      \"requirement_type\": \"Hazard Requirement\",\n      \"description\": \"Each scene should contain between three and six hazards for both basic and advanced courses to ensure trainees are not overwhelmed.\"\n    },\n    {\n      \"requirement_type\": \"Validation Requirements\",\n      \"description\": \"Collision detection must be implemented and verified. The number of hazards in each scene must be verified to meet the specified range. Accessibility checks must be conducted to ensure usability. Performance testing must be conducted to ensure the scene runs at the required frame rate. Logical placement of objects must be verified to ensure realistic and safe environments. Forklift clearance to pedestrian walkways must be checked to ensure safety.\"\n    },\n    {\n      \"requirement_type\": \"Editing Requirement\",\n      \"description\": \"The tool must include a simple form-based editor to allow trainers to edit generated scenes without needing to use Unity.\"\n    },\n    {\n      \"requirement_type\": \"Legal Requirement\",\n      \"description\": \"No real employee faces or names should appear in any scene. The tool must include a feature to anonymize any real employee faces or names by using generic avatars or placeholder names.\"\n    },\n    {\n      \"requirement_type\": \"Avatar Requirement\",\n      \"description\": \"Only synthetic avatars from the asset library should be used in the scenes.\"\n    }\n  ],\n  \"performance_issue\": {\n    \"headset\": \"B\",\n    \"current_fps\": 58,\n    \"optimization_suggestions\": [\n      \"Optimize assets by reducing polygon count and using lower resolution textures\",\n      \"Use baked lighting instead of real-time lighting\",\n      \"Implement occlusion and frustum culling\",\n      \"Simplify collision meshes and reduce physics calculation frequency\",\n      \"Profile and optimize code for performance bottlenecks\",\n      \"Reduce draw calls by combining meshes and using texture atlases\",\n      \"Continuously test performance after optimizations\"\n    ],\n    \"decisions\": [\n      \"Limit scenes on headset B to 150 dynamic objects\",\n      \"Use baked lighting\"\n    ]\n  },\n  \"pilot_results\": {\n    \"hazard_handling\": {\n      \"six_hazards\": \"handled well\",\n      \"eight_hazards\": \"too many\"\n    }\n  },\n  \"editor_status\": \"Approved for first release\"\n}</MEMORY><ANSWER>The privacy requirement is implemented by ensuring that no real employee faces or names appear in any scene, using generic avatars or placeholder names instead.</ANSWER>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 96.171
+}

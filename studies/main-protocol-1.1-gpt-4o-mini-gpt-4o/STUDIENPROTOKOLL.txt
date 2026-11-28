@@ -1,0 +1,102 @@
+ContextMLDS v3 – Ausführungsprotokoll, 25.11.2026
+
+VERSUCHSPLAN
+Zwei echte API-Modelle: gpt-4o-mini und gpt-4o.
+Im Verbindungstest gemeldete Snapshots: gpt-4o-mini-2024-07-18 und
+gpt-4o-2024-08-06. Die eigentliche Studie verwendet die freigegebenen Modellaliase.
+Je Modell drei Szenarien, fünf Bedingungen und drei Wiederholungen.
+Seeds: 1001, 1002, 1003. Temperatur: 0,2. CTX_MAX_TOKENS: 4096 (v3-Standard).
+Gesamt: 90 Durchläufe, 1.800 Dialogschritte und 780 Prüffragen; hinzu kommen
+die vom Harness veranlassten Reparaturversuche (höchstens zwei je Dialogschritt).
+Alle fünf Bedingungen laufen mit demselben Modell- und Tokenlimit pro Modell.
+Es wurden weder lokale Modelle eingerichtet noch neue Modelllaufzeiten installiert.
+
+ORIGINALTREUE UND AUSFÜHRUNG
+Die Python-Quellen, Szenarien, Prompts und mitgelieferten Referenzdateien aus
+contextmlds_replication_package_v3.zip bleiben bytegenau erhalten. Ihre Hashes
+stehen in logs/source_verification.json. Der Eingangs-ZIP-Hash steht in
+logs/input_provenance.json. Mitgelieferte Ergebnisse wurden nach
+reference_results/ verschoben; results/ enthält die neuen Berechnungen.
+
+run_v3_study.py ergänzt ausschließlich Ausführungssteuerung und Protokollierung.
+Es ruft die unveränderten Funktionen chat() und run() des v3-Harness auf.
+Bis zu 20 unabhängige Durchläufe laufen gleichzeitig, jeder in einem eigenen
+Python-Prozess. Das ist für v3 wichtig: LAST_FINISH ist eine globale Variable;
+getrennte Prozesse verhindern eine Vermischung der finish_reason-Werte.
+Der API-Schlüssel wird nur im Arbeitsspeicher bzw. in der Prozessumgebung
+bereitgestellt. Er gehört nicht zu Quelltexten, Antwortprotokollen oder ZIP.
+
+Jeder erfolgreiche API-Aufruf wird mit den tatsächlichen Nachrichten, der
+Antwort, den Tokenzahlen, finish_reason und den Parametern protokolliert.
+Bei Wiederaufnahme können bereits protokollierte Antworten verwendet werden;
+dazu müssen Nachrichten, Modell, Seed, Temperatur und Tokenlimit exakt passen.
+Der gespeicherte finish_reason wird dabei ebenfalls wiederhergestellt.
+Gold-Patches und erwartete Probe-Muster werden nicht an die Modelle geschickt.
+
+PRÜFUNGEN
+Die deterministischen Experimente RQ1–RQ4, die LaTeX-Erzeugung und der Mock-Test
+wurden zusätzlich ausgeführt. Alle sechs JSON-/JSONL-Referenzergebnisse stimmen
+inhaltlich überein; insgesamt stimmen 12 von 13 Referenzdateien überein.
+Nur reference_results/tex/tab_mutation.tex ist gegenüber den JSON-Daten veraltet:
+Die Referenz nennt 157 F2-Mutanten und insgesamt 1.555, die aktuellen JSON-Daten
+und die neue Tabelle 154 bzw. 1.552. Der gepoolte V2-Prozentsatz ändert sich
+gerundet von 48 auf 47. Die Originalformatierung des Tabellenskripts bleibt erhalten.
+Der Mock-Test hat 15 Durchläufe und 130/130 bestandene Prüffragen.
+Die Skalierungsanalyse wurde zusätzlich mit PYTHONHASHSEED=1 gerechnet und
+stimmt exakt mit dem Hauptlauf unter PYTHONHASHSEED=0 überein.
+
+analyze_v3_results.py spielt sämtliche echten Antworten ohne weitere API-Aufrufe
+erneut durch das Harness. Geprüft werden die exakten Anfragen, die Ergebnisse
+aller Dialogschritte, Selbstprüfungen, Abbruchgründe, Warnungen, Recall-Werte
+und Probe-Bewertungen sowie die Vollständigkeit der 90 Kombinationen.
+
+VERGLEICH ZUM PILOTLAUF
+comparison/ enthält die bisherigen 45 Mini-Durchläufe sowie die alten Szenarien.
+Die Benutzertexte und Probe-Fragen sind zwischen Pilot und v3 gleich geblieben;
+mehrere Regex-Erwartungen wurden jedoch erweitert (z.B. ausgeschriebene Zahlen).
+Die Auswertung bewertet deshalb sowohl alte als auch neue Antworten mit beiden
+Sätzen von Prüfmustern. So ist sichtbar, wie viel Änderung allein aus der
+Bewertung folgt. Die v3-Modellantworten werden während des Versuchs nicht
+nachträglich ausgewählt oder umformuliert.
+
+Ein Vergleich der formalen Patch-Gültigkeit ist kein Vergleich identischer
+Akzeptanzkriterien: v3 toleriert zusätzliche Syntax und setzt Standardwerte.
+Zusätzlich änderten sich Prompts, Profile, Resynchronisation und Ausgabegrenze.
+Der Pilot hatte keine explizite max_tokens-Grenze; v3 verwendet 4096.
+Eine Verbesserung kann deshalb nicht isoliert einer einzelnen Änderung
+zugerechnet werden. GPT-4o wurde im vorherigen Pilot nicht getestet, gehört
+aber zur selben Modellfamilie; die Szenarien sind weiterhin dieselben.
+
+KENNZAHLEN UND GRENZEN
+Probe-Treffer verwenden die unveränderten Regex-Regeln des jeweiligen Pakets.
+Formale Patch-Gültigkeit bewertet Struktur und Invarianten, nicht Wahrheit oder
+Vollständigkeit. Selbstprüfungs-Übereinstimmung wird über alle Patch-Versuche
+einschließlich Reparaturen berechnet. W1 ist beratend und blockiert nicht.
+KV-/Wert-Abdeckung vergleicht die lebenden Schlüssel-Wert-Paare bzw. Werte mit
+dem Gold-Zustand nach Normalisierung von Großschreibung und Leerzeichen.
+Semantische Paraphrasen können daher als fehlend gezählt werden.
+
+Die turn-Felder in/out enthalten Hauptantworten und Reparaturen, jedoch keine
+Probe-Aufrufe. Die zusätzlichen Gesamtsummen in summary.json schließen Probes
+ein. Verbindungstests und gegebenenfalls abgebrochene bzw. wiederholte
+HTTP-Anfragen sind kein Teil dieser Summen; sie ersetzen keine API-Abrechnung.
+finish_reason=length wird ausdrücklich als abgeschnittene Antwort ausgewiesen.
+Ein Seed garantiert keine deterministische Ausgabe des externen Dienstes.
+Die Studie ist deskriptiv: zwei Modelle, drei Szenarien, drei Seeds.
+
+DATEIEN UND REPRODUKTION
+results/llm_study.jsonl: alle 90 Durchläufe.
+results/llm_study_gpt-4o-mini.jsonl und results/llm_study_gpt-4o.jsonl: je 45.
+results/summary.json: Kennzahlen insgesamt, nach Szenario und nach Seed.
+results/pilot_comparison.json: Bewertung alter/neuer Antworten mit beiden Orakeln.
+logs/transcripts/: echte Anfragen und Antworten; logs/runs/: einzelne Ergebnisse.
+ERGEBNISSE.txt: lesbare Tabellen und Einordnung.
+
+Mit sicher gesetztem OPENAI_API_KEY und OPENAI_BASE_URL=https://api.openai.com/v1:
+  python -X utf8 -B run_v3_study.py
+  python -X utf8 -B analyze_v3_results.py
+PYTHONHASHSEED=0 und CTX_MAX_TOKENS=4096 für eine Wiederholung setzen.
+Der Runner setzt eine vorhandene Studie fort. Für einen unabhängigen neuen
+Versuch eine frische Paketkopie ohne bisherige logs/runs und logs/transcripts
+verwenden. Für das Live-Harness reicht Python; die deterministischen
+Experimente benötigen zusätzlich tiktoken (hier 0.9.0, Python 3.12.8).

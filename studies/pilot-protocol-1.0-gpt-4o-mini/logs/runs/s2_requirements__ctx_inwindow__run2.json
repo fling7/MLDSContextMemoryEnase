@@ -1,0 +1,366 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "ctx_inwindow",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 1591,
+      "out": 153,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 2,
+      "in": 1775,
+      "out": 156,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 3,
+      "in": 1961,
+      "out": 100,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 4,
+      "in": 2079,
+      "out": 90,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 5,
+      "in": 2195,
+      "out": 104,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 6,
+      "in": 2313,
+      "out": 222,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 7,
+      "in": 2570,
+      "out": 104,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 8,
+      "in": 2701,
+      "out": 429,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 9,
+      "in": 3156,
+      "out": 93,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 10,
+      "in": 3281,
+      "out": 105,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 11,
+      "in": 3414,
+      "out": 173,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S1",
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 12,
+      "in": 3613,
+      "out": 111,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 13,
+      "in": 3755,
+      "out": 108,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 14,
+      "in": 3888,
+      "out": 146,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R2",
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 15,
+      "in": 4061,
+      "out": 126,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 16,
+      "in": 4212,
+      "out": 187,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S1",
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 17,
+      "in": 4418,
+      "out": 97,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 18,
+      "in": 4537,
+      "out": 98,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 19,
+      "in": 4653,
+      "out": 254,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 20,
+      "in": 4926,
+      "out": 103,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain up to six hazards during the pilot phase (REQ5). This is a temporary cap until further evaluations are conducted.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain up to six hazards, as determined by the pilot results indicating that trainees handled this number well. This limit is set to ensure effective training without overwhelming the trainees.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain between three and five hazards, but may allow up to six hazards for advanced courses during the pilot (REQ5).",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a frame rate of 72 frames per second on both the primary headset and the second headset model with a weaker GPU (K7). This requirement is essential for maintaining performance across the different hardware.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects and using baked lighting to optimize performance. This decision was made to ensure that complex warehouse scenes can run effectively on the headset's weaker GPU.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers use a simple form-based editor to edit generated scenes instead of using Unity. This editor has been approved for the first release (D2).",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must keep a clearance of 1.5 meters to pedestrian walkways (K6). This requirement ensures safe operation around trainees in the warehouse environment.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented through the hard constraint (K8) that prohibits the use of any real employee faces or names in any scene, ensuring that all representations are synthetic and do not compromise individual privacy.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 2,
+  "seed": 1002,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 28,
+  "seconds": 60.534
+}

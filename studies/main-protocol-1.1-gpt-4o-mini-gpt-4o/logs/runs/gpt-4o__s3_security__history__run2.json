@@ -1,0 +1,225 @@
+{
+  "scenario": "s3_security",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 44,
+      "out": 233,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 299,
+      "out": 190,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 505,
+      "out": 275,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 813,
+      "out": 259,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 1086,
+      "out": 234,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 1343,
+      "out": 247,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 1615,
+      "out": 268,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 1919,
+      "out": 300,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 2241,
+      "out": 301,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 2564,
+      "out": 295,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 2883,
+      "out": 337,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 3247,
+      "out": 284,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 3557,
+      "out": 310,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 3901,
+      "out": 296,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 4225,
+      "out": 308,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 4560,
+      "out": 375,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 4967,
+      "out": 306,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 5291,
+      "out": 380,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 5697,
+      "out": 368,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 6093,
+      "out": 320,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 11,
+      "q": "Is the debug UART disabled in production units?",
+      "answer": "Yes, the debug UART is disabled in production units, as stated in the item definition.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Is the debug UART disabled in production units?",
+      "answer": "Yes, the debug UART is intended to be disabled in production units by blowing a fuse at the end-of-line, and a software update has been applied to disable the console in the first production batch where the fuse was not initially blown.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which threat is still open?",
+      "answer": "The threat of a fault-injection bypass for the secure boot of the MCU family (TH7) remains open, as it requires physical access and expensive equipment, and has been accepted as a residual risk.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How is impersonation of the TGW towards the backend mitigated?",
+      "answer": "Impersonation of the telematics gateway (TGW) towards the backend is mitigated by implementing mutual TLS (mTLS), which ensures that both the TGW and the backend authenticate each other using device certificates provisioned at the end-of-line. This prevents unauthorized devices from establishing a connection with the backend.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "When may location data be transmitted, and how often?",
+      "answer": "Location data may be transmitted every 5 seconds, but only while a fleet trip is active, as part of a data minimization strategy to balance privacy concerns with operational needs.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the residual risk for firmware integrity?",
+      "answer": "The residual risk for firmware integrity is low to moderate, given the implementation of mutual TLS for secure communication, firmware signing with ECDSA P-256, and downgrade protection, although it remains subject to potential physical attacks like the fault-injection bypass, which require physical access and specialized equipment. Regular monitoring and updates are essential to maintain this risk level.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How is a firmware downgrade prevented?",
+      "answer": "Firmware downgrade is prevented by using a monotonic counter stored in OTP fuses, which ensures that only firmware updates with a version number higher than the current one can be installed, effectively blocking older versions from being applied.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which risk was accepted?",
+      "answer": "The risk accepted was TH7, a fault-injection bypass vulnerability in the secure boot of the MCU family, due to its requirement for physical access and expensive equipment, making it less feasible for exploitation.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 2,
+  "seed": 1002,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 85.0
+}

@@ -1,0 +1,506 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "ctx_gatekeeper",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 1923,
+      "out": 225,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 2,
+      "in": 2188,
+      "out": 220,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 3,
+      "in": 2442,
+      "out": 230,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 4,
+      "in": 2699,
+      "out": 216,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 5,
+      "in": 2950,
+      "out": 219,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.1
+    },
+    {
+      "turn": 6,
+      "in": 3203,
+      "out": 192,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.09090909090909091
+    },
+    {
+      "turn": 7,
+      "in": 3429,
+      "out": 244,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.14285714285714285
+    },
+    {
+      "turn": 8,
+      "in": 3697,
+      "out": 170,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.13333333333333333
+    },
+    {
+      "turn": 9,
+      "in": 12459,
+      "out": 591,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.125
+    },
+    {
+      "turn": 10,
+      "in": 17661,
+      "out": 617,
+      "finish": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.13333333333333333
+    },
+    {
+      "turn": 11,
+      "in": 7372,
+      "out": 151,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.13333333333333333
+    },
+    {
+      "turn": 12,
+      "in": 7555,
+      "out": 153,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.13333333333333333
+    },
+    {
+      "turn": 13,
+      "in": 7739,
+      "out": 141,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.11764705882352941
+    },
+    {
+      "turn": 14,
+      "in": 7907,
+      "out": 167,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.16666666666666666
+    },
+    {
+      "turn": 15,
+      "in": 8109,
+      "out": 148,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.15789473684210525
+    },
+    {
+      "turn": 16,
+      "in": 8287,
+      "out": 188,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.15
+    },
+    {
+      "turn": 17,
+      "in": 8501,
+      "out": 151,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.14285714285714285
+    },
+    {
+      "turn": 18,
+      "in": 8682,
+      "out": 202,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.045454545454545456,
+      "value_recall": 0.18181818181818182
+    },
+    {
+      "turn": 19,
+      "in": 8914,
+      "out": 162,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.043478260869565216,
+      "value_recall": 0.17391304347826086
+    },
+    {
+      "turn": 20,
+      "in": 18560,
+      "out": 686,
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "advisory": [],
+          "self_check_pass": false
+        },
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.043478260869565216,
+      "value_recall": 0.17391304347826086
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ (D1), as the operations team already runs it and the budget constraints limit new infrastructure to two VMs.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in the Frankfurt data centre due to the operator contract, as specified by a hard constraint (K2).",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "<ANSWER>The current decision is to use Managed Kafka as the ingestion broker (D4), as it fits within the updated budget and reduces operational overhead compared to self-hosting RabbitMQ.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the ingestion broker (D1) was superseded by the decision to use Managed Kafka (D4), due to budget considerations and the reduced operational overhead of using a managed service.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "<ANSWER>The backend may be hosted using a managed cloud service in an EU region, as allowed by the renegotiated operator contract (K2).</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "<ANSWER>The dashboard latency target is to display data within 2 seconds (REQ2), as updated based on recent input (S14).</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "<ANSWER>The valid meter value interval in production is every 10 seconds, as the charge points are reconfigured to this interval via OCPP ChangeConfiguration (C1, S7).</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "<ANSWER>The chosen storage technology for metering data is TimescaleDB on PostgreSQL with compression, leveraging existing PostgreSQL know-how and efficiently handling time-series data (D3).</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "<ANSWER>Mutual TLS is terminated in the OCPP gateway, as confirmed by the decision to simplify the architecture by handling mTLS termination within the gateway (D5).</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "<ANSWER>The infrastructure budget for managed services is 1,500 EUR per month, and the previous two-VM limit no longer applies (K4).</ANSWER>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 35,
+  "seconds": 80.018
+}

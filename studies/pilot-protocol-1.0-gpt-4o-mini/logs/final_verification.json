@@ -1,0 +1,11 @@
+{
+  "complete_design": true,
+  "runs": 45,
+  "turns": 900,
+  "probes": 390,
+  "successful_api_calls": 1628,
+  "exact_replay_passed": true,
+  "original_source_unchanged": true,
+  "api_key_pattern_scan": "passed",
+  "local_model_installed": false
+}

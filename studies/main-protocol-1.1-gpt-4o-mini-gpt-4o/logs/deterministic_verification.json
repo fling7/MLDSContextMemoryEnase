@@ -1,0 +1,61 @@
+{
+  "reference_comparison": [
+    {
+      "file": "rq1_scenarios.json",
+      "content_equal": true
+    },
+    {
+      "file": "rq2_scaling.json",
+      "content_equal": true
+    },
+    {
+      "file": "rq2_tokens.json",
+      "content_equal": true
+    },
+    {
+      "file": "rq3_mutants.jsonl",
+      "content_equal": true
+    },
+    {
+      "file": "rq3_mutation.json",
+      "content_equal": true
+    },
+    {
+      "file": "rq4_evolution.json",
+      "content_equal": true
+    },
+    {
+      "file": "tex/scaling.dat",
+      "content_equal": true
+    },
+    {
+      "file": "tex/tab_mutation.tex",
+      "content_equal": false
+    },
+    {
+      "file": "tex/tab_scenarios.tex",
+      "content_equal": true
+    },
+    {
+      "file": "tex/tab_tokens.tex",
+      "content_equal": true
+    },
+    {
+      "file": "tex/tokens_s1_architecture.dat",
+      "content_equal": true
+    },
+    {
+      "file": "tex/tokens_s2_requirements.dat",
+      "content_equal": true
+    },
+    {
+      "file": "tex/tokens_s3_security.dat",
+      "content_equal": true
+    }
+  ],
+  "matching_files": 12,
+  "reference_files": 13,
+  "mock_runs": 15,
+  "mock_correct": 130,
+  "mock_probes": 130
+}

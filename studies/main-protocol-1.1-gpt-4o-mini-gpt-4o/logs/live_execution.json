@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-11-25T13:14:17.230028+00:00",
+  "models": [
+    "gpt-4o-mini",
+    "gpt-4o"
+  ],
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "runs_per_condition": 3,
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "conditions": [
+    "history",
+    "nl_summary",
+    "adhoc_json",
+    "ctx_inwindow",
+    "ctx_gatekeeper"
+  ],
+  "scenarios": [
+    "s1_architecture",
+    "s2_requirements",
+    "s3_security"
+  ],
+  "parallel_workers": 20,
+  "isolation": "one process per run (LAST_FINISH is process-local)",
+  "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "mock": false,
+  "harness_sha256": "d9a815a3d7ac00d724fa7cd939acb50818b0956ae92d88b292975bcf8c7648bb",
+  "finished_utc": "2026-11-25T13:24:41.797289+00:00",
+  "completed_runs": 90,
+  "expected_runs": 90,
+  "errors": []
+}

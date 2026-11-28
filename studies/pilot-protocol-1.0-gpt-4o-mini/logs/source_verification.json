@@ -1,0 +1,60 @@
+{
+  "all_original_source_files_unchanged": true,
+  "files": [
+    {
+      "path": "contextmlds/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "contextmlds/engine.py",
+      "sha256": "6f5bdc6cc8369155d1dc59d848f64ea70add8d05cd6b7e1fc55288b39b5a7bec",
+      "unchanged": true
+    },
+    {
+      "path": "contextmlds/metamodel.py",
+      "sha256": "a03b3247bde045b64edbce0b9d0f375a5a56339497b8a8d29203bf621041ed8d",
+      "unchanged": true
+    },
+    {
+      "path": "contextmlds/mldsi.py",
+      "sha256": "a588c514292a329dba8a98ee8c64a918ed04c6be9ec6640daeb246e08e04ed19",
+      "unchanged": true
+    },
+    {
+      "path": "contextmlds/mutations.py",
+      "sha256": "539fa753c4ef6df61b84f0e8f88e88cf5f42a740d2421ec3f84fce7a9753171a",
+      "unchanged": true
+    },
+    {
+      "path": "contextmlds/notation.py",
+      "sha256": "1992ce5139e030bd39724745743005458c56b96c405f8399f07544ab19937458",
+      "unchanged": true
+    },
+    {
+      "path": "harness/run_llm_study.py",
+      "sha256": "71fd6a893e008cb7f24493043f42287a2ea7afea40fb3422a4f68443e8567edd",
+      "unchanged": true
+    },
+    {
+      "path": "scenarios/s1_architecture.ctx",
+      "sha256": "c664b0b5f328a8f02e88dc2ac2b048c0dd21410c147140c1d5dcfa67635eed44",
+      "unchanged": true
+    },
+    {
+      "path": "scenarios/s2_requirements.ctx",
+      "sha256": "f1de3130c8ca4342fc5dd95723d0cf1a5d0d5e770098b4935eb153d3e41253da",
+      "unchanged": true
+    },
+    {
+      "path": "scenarios/s3_security.ctx",
+      "sha256": "7edc5d5209100a62428203c6bb38367a64212fdbb2b9bfce36cff4789fe7a1bd",
+      "unchanged": true
+    },
+    {
+      "path": "mldsi/protocol.mldsi",
+      "sha256": "92a02d7d4a1343c2f7854c1e448371373ea34ded246820c21fbd928e54133cde",
+      "unchanged": true
+    }
+  ]
+}

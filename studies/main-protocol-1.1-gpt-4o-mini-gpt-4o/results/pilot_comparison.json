@@ -1,0 +1,164 @@
+{
+  "pilot_with_pilot_oracles": {
+    "history": {
+      "correct": 62,
+      "probes": 78,
+      "accuracy": 0.7948717948717948
+    },
+    "nl_summary": {
+      "correct": 65,
+      "probes": 78,
+      "accuracy": 0.8333333333333334
+    },
+    "adhoc_json": {
+      "correct": 63,
+      "probes": 78,
+      "accuracy": 0.8076923076923077
+    },
+    "ctx_inwindow": {
+      "correct": 60,
+      "probes": 78,
+      "accuracy": 0.7692307692307693
+    },
+    "ctx_gatekeeper": {
+      "correct": 58,
+      "probes": 78,
+      "accuracy": 0.7435897435897436
+    }
+  },
+  "pilot_with_v3_oracles": {
+    "history": {
+      "correct": 66,
+      "probes": 78,
+      "accuracy": 0.8461538461538461
+    },
+    "nl_summary": {
+      "correct": 67,
+      "probes": 78,
+      "accuracy": 0.8589743589743589
+    },
+    "adhoc_json": {
+      "correct": 63,
+      "probes": 78,
+      "accuracy": 0.8076923076923077
+    },
+    "ctx_inwindow": {
+      "correct": 65,
+      "probes": 78,
+      "accuracy": 0.8333333333333334
+    },
+    "ctx_gatekeeper": {
+      "correct": 65,
+      "probes": 78,
+      "accuracy": 0.8333333333333334
+    }
+  },
+  "gpt-4o-mini_v3_with_pilot_oracles": {
+    "history": {
+      "correct": 64,
+      "probes": 78,
+      "accuracy": 0.8205128205128205
+    },
+    "nl_summary": {
+      "correct": 65,
+      "probes": 78,
+      "accuracy": 0.8333333333333334
+    },
+    "adhoc_json": {
+      "correct": 62,
+      "probes": 78,
+      "accuracy": 0.7948717948717948
+    },
+    "ctx_inwindow": {
+      "correct": 62,
+      "probes": 78,
+      "accuracy": 0.7948717948717948
+    },
+    "ctx_gatekeeper": {
+      "correct": 58,
+      "probes": 78,
+      "accuracy": 0.7435897435897436
+    }
+  },
+  "gpt-4o-mini_v3_with_v3_oracles": {
+    "history": {
+      "correct": 70,
+      "probes": 78,
+      "accuracy": 0.8974358974358975
+    },
+    "nl_summary": {
+      "correct": 69,
+      "probes": 78,
+      "accuracy": 0.8846153846153846
+    },
+    "adhoc_json": {
+      "correct": 62,
+      "probes": 78,
+      "accuracy": 0.7948717948717948
+    },
+    "ctx_inwindow": {
+      "correct": 67,
+      "probes": 78,
+      "accuracy": 0.8589743589743589
+    },
+    "ctx_gatekeeper": {
+      "correct": 63,
+      "probes": 78,
+      "accuracy": 0.8076923076923077
+    }
+  },
+  "gpt-4o_v3_with_pilot_oracles": {
+    "history": {
+      "correct": 60,
+      "probes": 78,
+      "accuracy": 0.7692307692307693
+    },
+    "nl_summary": {
+      "correct": 43,
+      "probes": 78,
+      "accuracy": 0.5512820512820513
+    },
+    "adhoc_json": {
+      "correct": 54,
+      "probes": 78,
+      "accuracy": 0.6923076923076923
+    },
+    "ctx_inwindow": {
+      "correct": 58,
+      "probes": 78,
+      "accuracy": 0.7435897435897436
+    },
+    "ctx_gatekeeper": {
+      "correct": 57,
+      "probes": 78,
+      "accuracy": 0.7307692307692307
+    }
+  },
+  "gpt-4o_v3_with_v3_oracles": {
+    "history": {
+      "correct": 65,
+      "probes": 78,
+      "accuracy": 0.8333333333333334
+    },
+    "nl_summary": {
+      "correct": 48,
+      "probes": 78,
+      "accuracy": 0.6153846153846154
+    },
+    "adhoc_json": {
+      "correct": 58,
+      "probes": 78,
+      "accuracy": 0.7435897435897436
+    },
+    "ctx_inwindow": {
+      "correct": 66,
+      "probes": 78,
+      "accuracy": 0.8461538461538461
+    },
+    "ctx_gatekeeper": {
+      "correct": 63,
+      "probes": 78,
+      "accuracy": 0.8076923076923077
+    }
+  }
+}

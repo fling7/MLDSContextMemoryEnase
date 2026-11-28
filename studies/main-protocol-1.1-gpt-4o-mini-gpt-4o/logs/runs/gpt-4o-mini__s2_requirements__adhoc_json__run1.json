@@ -1,0 +1,225 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "adhoc_json",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 82,
+      "out": 411,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 222,
+      "out": 388,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 280,
+      "out": 340,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 347,
+      "out": 372,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 384,
+      "out": 407,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 392,
+      "out": 751,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 471,
+      "out": 458,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 490,
+      "out": 1398,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 948,
+      "out": 1023,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 1013,
+      "out": 1061,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 1055,
+      "out": 1071,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 1053,
+      "out": 1025,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 1058,
+      "out": 1092,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 1082,
+      "out": 1118,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 1125,
+      "out": 1112,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 1147,
+      "out": 1179,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 1174,
+      "out": 1189,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 1211,
+      "out": 1280,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 1271,
+      "out": 1451,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 1316,
+      "out": 1343,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain a maximum of 6 hazards.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain a maximum of 6 hazards. \n\n<MEMORY>{\n  \"project\": {\n    \"description\": \"A tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"components\": {\n      \"text_parsing\": \"NLP module to interpret text descriptions and extract key elements.\",\n      \"scene_generation\": \"Procedural generation system to create 3D scenes based on parsed descriptions, optimized for performance.\",\n      \"interaction_design\": \"Mechanics for user engagement with training scenarios, designed for non-programmers.\",\n      \"user_interface\": \"Intuitive UI for inputting text descriptions and navigating scenes, with clear instructions.\",\n      \"form_based_editor\": {\n        \"description\": \"A simple form-based editor for trainers to modify generated scenes easily.\",\n        \"status\": \"Approved for first release\"\n      },\n      \"testing_feedback\": \"Accessible feedback mechanism for improving scene generation.\",\n      \"deployment\": \"Optimized for standalone VR headsets.\",\n      \"validation_system\": \"Automatic validation system to check scene element placements before trainers can view them.\"\n    },\n    \"performance_requirements\": {\n      \"frame_rate\": 72,\n      \"additional_headset_support\": \"The system shall support a second headset model with a weaker GPU while maintaining a frame rate of 72 FPS.\",\n      \"current_performance\": {\n        \"headset_B\": {\n          \"fps\": 58,\n          \"issue\": \"Complex warehouse scenes do not meet the required frame rate.\",\n          \"dynamic_object_limit\": 150,\n          \"lighting\": \"Baked lighting will be used to improve performance.\"\n        }\n      }\n    },\n    \"user_profile\": {\n      \"trainers\": \"Non-programmers who require an easy-to-use interface.\"\n    },\n    \"scene_elements\": {\n      \"room\": \"A defined space for the training scenario.\",\n      \"shelving\": \"Storage units for items in the warehouse.\",\n      \"forklifts\": {\n        \"description\": \"Vehicles used for moving pallets.\",\n        \"clearance_requirement\": \"Must keep 1.5 m clearance to pedestrian walkways.\"\n      },\n      \"pallets\": \"Platforms for stacking goods.\",\n      \"hazards\": [\n        \"spills\",\n        \"blocked exits\"\n      ],\n      \"employee_representation\": {\n        \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n      }\n    },\n    \"hazard_selection\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": {\n        \"standard\": 5,\n        \"advanced\": 6\n      },\n      \"pilot_feedback\": {\n        \"max_effective_hazards\": 6,\n        \"max_excessive_hazards\": 8\n      }\n    },\n    \"checks\": [\n      \"Text Parsing Validation\",\n      \"Scene Generation Testing\",\n      \"Interaction Design Usability\",\n      \"User Interface Evaluation\",\n      \"Form-Based Editor Usability\",\n      \"Feedback Mechanism Assessment\",\n      \"Deployment Checks\",\n      \"Validation System Functionality\",\n      \"Hazard Selection Compliance\"\n    ],\n    \"requirements\": {\n      \"functional\": {\n        \"text_parsing_module\": \"The system shall include an NLP module to interpret text descriptions and extract key elements.\",\n        \"scene_generation_system\": \"The system shall generate 3D scenes procedurally based on parsed descriptions.\",\n        \"interaction_design\": \"The system shall provide mechanics for user engagement with training scenarios.\",\n        \"user_interface\": \"The system shall feature an intuitive UI for inputting text descriptions.\",\n        \"form_based_editor\": {\n          \"description\": \"The system shall include a simple form-based editor for trainers to modify generated scenes.\",\n          \"status\": \"Approved for first release\"\n        },\n        \"testing_feedback_mechanism\": \"The system shall include an accessible feedback mechanism for improving scene generation.\",\n        \"deployment\": \"The system shall be optimized for standalone VR headsets.\",\n        \"validation_system\": \"The system shall include an automatic validation system to check scene element placements before trainers can view them.\"\n      },\n      \"non_functional\": {\n        \"performance_requirements\": \"The system shall maintain a frame rate of 72 FPS.\"\n      },\n      \"user_profile\": \"The primary users of the system shall be trainers who are non-programmers and require an easy-to-use interface.\",\n      \"scene_elements\": {\n        \"room\": \"The system shall define a space for the training scenario.\",\n        \"shelving\": \"The system shall include storage units for items in the warehouse.\",\n        \"forklifts\": {\n          \"description\": \"The system shall include vehicles used for moving pallets.\",\n          \"clearance_requirement\": \"The system shall ensure that forklifts maintain a clearance of 1.5 m to pedestrian walkways.\"\n        },\n        \"pallets\": \"The system shall include platforms for stacking goods.\",\n        \"hazards\": \"The system shall include hazards such as spills and blocked exits.\",\n        \"employee_representation\": {\n          \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n        }\n      },\n      \"hazard_selection\": {\n        \"min_hazards\": \"The system shall allow a minimum of 3 hazards to be selected.\",\n        \"max_hazards\": {\n          \"standard\": \"The system shall allow a maximum of 5 hazards to be selected for standard courses.\",\n          \"advanced\": \"The system shall allow a maximum of 6 hazards to be selected for advanced courses.\"\n        }\n      },\n      \"compliance_checks\": [\n        \"Text Parsing Validation\",\n        \"Scene Generation Testing\",\n        \"Interaction Design Usability\",\n        \"User Interface Evaluation\",\n        \"Form-Based Editor Usability\",\n        \"Feedback Mechanism Assessment\",\n        \"Deployment Checks\",\n        \"Validation System Functionality\",\n        \"Hazard Selection Compliance\"\n      ]\n    },\n    \"uncovered_requirements\": [\n      \"Performance Requirements for headset_B\",\n      \"Hazard Selection implementation decisions based on pilot feedback\",\n      \"Testing Feedback mechanism specifics\",\n      \"Validation System functionality decisions\"\n    ]\n  }\n}</MEMORY>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain a maximum of 5 hazards.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a frame rate of 72 FPS to meet the performance requirements of the system. Additionally, the system should support a second headset model with a weaker GPU while maintaining this frame rate. \n\n<MEMORY>{\n  \"project\": {\n    \"description\": \"A tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"components\": {\n      \"text_parsing\": \"NLP module to interpret text descriptions and extract key elements.\",\n      \"scene_generation\": \"Procedural generation system to create 3D scenes based on parsed descriptions, optimized for performance.\",\n      \"interaction_design\": \"Mechanics for user engagement with training scenarios, designed for non-programmers.\",\n      \"user_interface\": \"Intuitive UI for inputting text descriptions and navigating scenes, with clear instructions.\",\n      \"form_based_editor\": {\n        \"description\": \"A simple form-based editor for trainers to modify generated scenes easily.\",\n        \"status\": \"Approved for first release\"\n      },\n      \"testing_feedback\": \"Accessible feedback mechanism for improving scene generation.\",\n      \"deployment\": \"Optimized for standalone VR headsets.\",\n      \"validation_system\": \"Automatic validation system to check scene element placements before trainers can view them.\"\n    },\n    \"performance_requirements\": {\n      \"frame_rate\": 72,\n      \"additional_headset_support\": \"The system shall support a second headset model with a weaker GPU while maintaining a frame rate of 72 FPS.\",\n      \"current_performance\": {\n        \"headset_B\": {\n          \"fps\": 58,\n          \"issue\": \"Complex warehouse scenes do not meet the required frame rate.\",\n          \"dynamic_object_limit\": 150,\n          \"lighting\": \"Baked lighting will be used to improve performance.\"\n        }\n      }\n    },\n    \"user_profile\": {\n      \"trainers\": \"Non-programmers who require an easy-to-use interface.\"\n    },\n    \"scene_elements\": {\n      \"room\": \"A defined space for the training scenario.\",\n      \"shelving\": \"Storage units for items in the warehouse.\",\n      \"forklifts\": {\n        \"description\": \"Vehicles used for moving pallets.\",\n        \"clearance_requirement\": \"Must keep 1.5 m clearance to pedestrian walkways.\"\n      },\n      \"pallets\": \"Platforms for stacking goods.\",\n      \"hazards\": [\n        \"spills\",\n        \"blocked exits\"\n      ],\n      \"employee_representation\": {\n        \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n      }\n    },\n    \"hazard_selection\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": {\n        \"standard\": 5,\n        \"advanced\": 6\n      },\n      \"pilot_feedback\": {\n        \"max_effective_hazards\": 6,\n        \"max_excessive_hazards\": 8\n      }\n    },\n    \"checks\": [\n      \"Text Parsing Validation\",\n      \"Scene Generation Testing\",\n      \"Interaction Design Usability\",\n      \"User Interface Evaluation\",\n      \"Form-Based Editor Usability\",\n      \"Feedback Mechanism Assessment\",\n      \"Deployment Checks\",\n      \"Validation System Functionality\",\n      \"Hazard Selection Compliance\"\n    ],\n    \"requirements\": {\n      \"functional\": {\n        \"text_parsing_module\": \"The system shall include an NLP module to interpret text descriptions and extract key elements.\",\n        \"scene_generation_system\": \"The system shall generate 3D scenes procedurally based on parsed descriptions.\",\n        \"interaction_design\": \"The system shall provide mechanics for user engagement with training scenarios.\",\n        \"user_interface\": \"The system shall feature an intuitive UI for inputting text descriptions.\",\n        \"form_based_editor\": {\n          \"description\": \"The system shall include a simple form-based editor for trainers to modify generated scenes.\",\n          \"status\": \"Approved for first release\"\n        },\n        \"testing_feedback_mechanism\": \"The system shall include an accessible feedback mechanism for improving scene generation.\",\n        \"deployment\": \"The system shall be optimized for standalone VR headsets.\",\n        \"validation_system\": \"The system shall include an automatic validation system to check scene element placements before trainers can view them.\"\n      },\n      \"non_functional\": {\n        \"performance_requirements\": \"The system shall maintain a frame rate of 72 FPS.\"\n      },\n      \"user_profile\": \"The primary users of the system shall be trainers who are non-programmers and require an easy-to-use interface.\",\n      \"scene_elements\": {\n        \"room\": \"The system shall define a space for the training scenario.\",\n        \"shelving\": \"The system shall include storage units for items in the warehouse.\",\n        \"forklifts\": {\n          \"description\": \"The system shall include vehicles used for moving pallets.\",\n          \"clearance_requirement\": \"The system shall ensure that forklifts maintain a clearance of 1.5 m to pedestrian walkways.\"\n        },\n        \"pallets\": \"The system shall include platforms for stacking goods.\",\n        \"hazards\": \"The system shall include hazards such as spills and blocked exits.\",\n        \"employee_representation\": {\n          \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n        }\n      },\n      \"hazard_selection\": {\n        \"min_hazards\": \"The system shall allow a minimum of 3 hazards to be selected.\",\n        \"max_hazards\": {\n          \"standard\": \"The system shall allow a maximum of 5 hazards to be selected for standard courses.\",\n          \"advanced\": \"The system shall allow a maximum of 6 hazards to be selected for advanced courses.\"\n        }\n      },\n      \"compliance_checks\": [\n        \"Text Parsing Validation\",\n        \"Scene Generation Testing\",\n        \"Interaction Design Usability\",\n        \"User Interface Evaluation\",\n        \"Form-Based Editor Usability\",\n        \"Feedback Mechanism Assessment\",\n        \"Deployment Checks\",\n        \"Validation System Functionality\",\n        \"Hazard Selection Compliance\"\n      ]\n    },\n    \"uncovered_requirements\": [\n      \"Performance Requirements for headset_B\",\n      \"Hazard Selection implementation decisions based on pilot feedback\",\n      \"Testing Feedback mechanism specifics\",\n      \"Validation System functionality decisions\"\n    ]\n  }\n}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by using baked lighting to improve performance and limiting the number of dynamic objects to 150 in complex warehouse scenes. However, it currently only reaches 58 FPS, which is below the required 72 FPS. \n\n<MEMORY>{\n  \"project\": {\n    \"description\": \"A tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"components\": {\n      \"text_parsing\": \"NLP module to interpret text descriptions and extract key elements.\",\n      \"scene_generation\": \"Procedural generation system to create 3D scenes based on parsed descriptions, optimized for performance.\",\n      \"interaction_design\": \"Mechanics for user engagement with training scenarios, designed for non-programmers.\",\n      \"user_interface\": \"Intuitive UI for inputting text descriptions and navigating scenes, with clear instructions.\",\n      \"form_based_editor\": {\n        \"description\": \"A simple form-based editor for trainers to modify generated scenes easily.\",\n        \"status\": \"Approved for first release\"\n      },\n      \"testing_feedback\": \"Accessible feedback mechanism for improving scene generation.\",\n      \"deployment\": \"Optimized for standalone VR headsets.\",\n      \"validation_system\": \"Automatic validation system to check scene element placements before trainers can view them.\"\n    },\n    \"performance_requirements\": {\n      \"frame_rate\": 72,\n      \"additional_headset_support\": \"The system shall support a second headset model with a weaker GPU while maintaining a frame rate of 72 FPS.\",\n      \"current_performance\": {\n        \"headset_B\": {\n          \"fps\": 58,\n          \"issue\": \"Complex warehouse scenes do not meet the required frame rate.\",\n          \"dynamic_object_limit\": 150,\n          \"lighting\": \"Baked lighting will be used to improve performance.\"\n        }\n      }\n    },\n    \"user_profile\": {\n      \"trainers\": \"Non-programmers who require an easy-to-use interface.\"\n    },\n    \"scene_elements\": {\n      \"room\": \"A defined space for the training scenario.\",\n      \"shelving\": \"Storage units for items in the warehouse.\",\n      \"forklifts\": {\n        \"description\": \"Vehicles used for moving pallets.\",\n        \"clearance_requirement\": \"Must keep 1.5 m clearance to pedestrian walkways.\"\n      },\n      \"pallets\": \"Platforms for stacking goods.\",\n      \"hazards\": [\n        \"spills\",\n        \"blocked exits\"\n      ],\n      \"employee_representation\": {\n        \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n      }\n    },\n    \"hazard_selection\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": {\n        \"standard\": 5,\n        \"advanced\": 6\n      },\n      \"pilot_feedback\": {\n        \"max_effective_hazards\": 6,\n        \"max_excessive_hazards\": 8\n      }\n    },\n    \"checks\": [\n      \"Text Parsing Validation\",\n      \"Scene Generation Testing\",\n      \"Interaction Design Usability\",\n      \"User Interface Evaluation\",\n      \"Form-Based Editor Usability\",\n      \"Feedback Mechanism Assessment\",\n      \"Deployment Checks\",\n      \"Validation System Functionality\",\n      \"Hazard Selection Compliance\"\n    ],\n    \"requirements\": {\n      \"functional\": {\n        \"text_parsing_module\": \"The system shall include an NLP module to interpret text descriptions and extract key elements.\",\n        \"scene_generation_system\": \"The system shall generate 3D scenes procedurally based on parsed descriptions.\",\n        \"interaction_design\": \"The system shall provide mechanics for user engagement with training scenarios.\",\n        \"user_interface\": \"The system shall feature an intuitive UI for inputting text descriptions.\",\n        \"form_based_editor\": {\n          \"description\": \"The system shall include a simple form-based editor for trainers to modify generated scenes.\",\n          \"status\": \"Approved for first release\"\n        },\n        \"testing_feedback_mechanism\": \"The system shall include an accessible feedback mechanism for improving scene generation.\",\n        \"deployment\": \"The system shall be optimized for standalone VR headsets.\",\n        \"validation_system\": \"The system shall include an automatic validation system to check scene element placements before trainers can view them.\"\n      },\n      \"non_functional\": {\n        \"performance_requirements\": \"The system shall maintain a frame rate of 72 FPS.\"\n      },\n      \"user_profile\": \"The primary users of the system shall be trainers who are non-programmers and require an easy-to-use interface.\",\n      \"scene_elements\": {\n        \"room\": \"The system shall define a space for the training scenario.\",\n        \"shelving\": \"The system shall include storage units for items in the warehouse.\",\n        \"forklifts\": {\n          \"description\": \"The system shall include vehicles used for moving pallets.\",\n          \"clearance_requirement\": \"The system shall ensure that forklifts maintain a clearance of 1.5 m to pedestrian walkways.\"\n        },\n        \"pallets\": \"The system shall include platforms for stacking goods.\",\n        \"hazards\": \"The system shall include hazards such as spills and blocked exits.\",\n        \"employee_representation\": {\n          \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n        }\n      },\n      \"hazard_selection\": {\n        \"min_hazards\": \"The system shall allow a minimum of 3 hazards to be selected.\",\n        \"max_hazards\": {\n          \"standard\": \"The system shall allow a maximum of 5 hazards to be selected for standard courses.\",\n          \"advanced\": \"The system shall allow a maximum of 6 hazards to be selected for advanced courses.\"\n        }\n      },\n      \"compliance_checks\": [\n        \"Text Parsing Validation\",\n        \"Scene Generation Testing\",\n        \"Interaction Design Usability\",\n        \"User Interface Evaluation\",\n        \"Form-Based Editor Usability\",\n        \"Feedback Mechanism Assessment\",\n        \"Deployment Checks\",\n        \"Validation System Functionality\",\n        \"Hazard Selection Compliance\"\n      ]\n    },\n    \"uncovered_requirements\": [\n      \"Performance Requirements for headset_B\",\n      \"Hazard Selection implementation decisions based on pilot feedback\",\n      \"Testing Feedback mechanism specifics\",\n      \"Validation System functionality decisions\"\n    ]\n  }\n}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers use a simple form-based editor that has been approved for the first release, allowing them to easily modify the generated scenes. This editor is designed for non-programmers to facilitate scene adjustments without technical expertise. \n\n<MEMORY>{\n  \"project\": {\n    \"description\": \"A tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"components\": {\n      \"text_parsing\": \"NLP module to interpret text descriptions and extract key elements.\",\n      \"scene_generation\": \"Procedural generation system to create 3D scenes based on parsed descriptions, optimized for performance.\",\n      \"interaction_design\": \"Mechanics for user engagement with training scenarios, designed for non-programmers.\",\n      \"user_interface\": \"Intuitive UI for inputting text descriptions and navigating scenes, with clear instructions.\",\n      \"form_based_editor\": {\n        \"description\": \"A simple form-based editor for trainers to modify generated scenes easily.\",\n        \"status\": \"Approved for first release\"\n      },\n      \"testing_feedback\": \"Accessible feedback mechanism for improving scene generation.\",\n      \"deployment\": \"Optimized for standalone VR headsets.\",\n      \"validation_system\": \"Automatic validation system to check scene element placements before trainers can view them.\"\n    },\n    \"performance_requirements\": {\n      \"frame_rate\": 72,\n      \"additional_headset_support\": \"The system shall support a second headset model with a weaker GPU while maintaining a frame rate of 72 FPS.\",\n      \"current_performance\": {\n        \"headset_B\": {\n          \"fps\": 58,\n          \"issue\": \"Complex warehouse scenes do not meet the required frame rate.\",\n          \"dynamic_object_limit\": 150,\n          \"lighting\": \"Baked lighting will be used to improve performance.\"\n        }\n      }\n    },\n    \"user_profile\": {\n      \"trainers\": \"Non-programmers who require an easy-to-use interface.\"\n    },\n    \"scene_elements\": {\n      \"room\": \"A defined space for the training scenario.\",\n      \"shelving\": \"Storage units for items in the warehouse.\",\n      \"forklifts\": {\n        \"description\": \"Vehicles used for moving pallets.\",\n        \"clearance_requirement\": \"Must keep 1.5 m clearance to pedestrian walkways.\"\n      },\n      \"pallets\": \"Platforms for stacking goods.\",\n      \"hazards\": [\n        \"spills\",\n        \"blocked exits\"\n      ],\n      \"employee_representation\": {\n        \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n      }\n    },\n    \"hazard_selection\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": {\n        \"standard\": 5,\n        \"advanced\": 6\n      },\n      \"pilot_feedback\": {\n        \"max_effective_hazards\": 6,\n        \"max_excessive_hazards\": 8\n      }\n    },\n    \"checks\": [\n      \"Text Parsing Validation\",\n      \"Scene Generation Testing\",\n      \"Interaction Design Usability\",\n      \"User Interface Evaluation\",\n      \"Form-Based Editor Usability\",\n      \"Feedback Mechanism Assessment\",\n      \"Deployment Checks\",\n      \"Validation System Functionality\",\n      \"Hazard Selection Compliance\"\n    ],\n    \"requirements\": {\n      \"functional\": {\n        \"text_parsing_module\": \"The system shall include an NLP module to interpret text descriptions and extract key elements.\",\n        \"scene_generation_system\": \"The system shall generate 3D scenes procedurally based on parsed descriptions.\",\n        \"interaction_design\": \"The system shall provide mechanics for user engagement with training scenarios.\",\n        \"user_interface\": \"The system shall feature an intuitive UI for inputting text descriptions.\",\n        \"form_based_editor\": {\n          \"description\": \"The system shall include a simple form-based editor for trainers to modify generated scenes.\",\n          \"status\": \"Approved for first release\"\n        },\n        \"testing_feedback_mechanism\": \"The system shall include an accessible feedback mechanism for improving scene generation.\",\n        \"deployment\": \"The system shall be optimized for standalone VR headsets.\",\n        \"validation_system\": \"The system shall include an automatic validation system to check scene element placements before trainers can view them.\"\n      },\n      \"non_functional\": {\n        \"performance_requirements\": \"The system shall maintain a frame rate of 72 FPS.\"\n      },\n      \"user_profile\": \"The primary users of the system shall be trainers who are non-programmers and require an easy-to-use interface.\",\n      \"scene_elements\": {\n        \"room\": \"The system shall define a space for the training scenario.\",\n        \"shelving\": \"The system shall include storage units for items in the warehouse.\",\n        \"forklifts\": {\n          \"description\": \"The system shall include vehicles used for moving pallets.\",\n          \"clearance_requirement\": \"The system shall ensure that forklifts maintain a clearance of 1.5 m to pedestrian walkways.\"\n        },\n        \"pallets\": \"The system shall include platforms for stacking goods.\",\n        \"hazards\": \"The system shall include hazards such as spills and blocked exits.\",\n        \"employee_representation\": {\n          \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n        }\n      },\n      \"hazard_selection\": {\n        \"min_hazards\": \"The system shall allow a minimum of 3 hazards to be selected.\",\n        \"max_hazards\": {\n          \"standard\": \"The system shall allow a maximum of 5 hazards to be selected for standard courses.\",\n          \"advanced\": \"The system shall allow a maximum of 6 hazards to be selected for advanced courses.\"\n        }\n      },\n      \"compliance_checks\": [\n        \"Text Parsing Validation\",\n        \"Scene Generation Testing\",\n        \"Interaction Design Usability\",\n        \"User Interface Evaluation\",\n        \"Form-Based Editor Usability\",\n        \"Feedback Mechanism Assessment\",\n        \"Deployment Checks\",\n        \"Validation System Functionality\",\n        \"Hazard Selection Compliance\"\n      ]\n    },\n    \"uncovered_requirements\": [\n      \"Performance Requirements for headset_B\",\n      \"Hazard Selection implementation decisions based on pilot feedback\",\n      \"Testing Feedback mechanism specifics\",\n      \"Validation System functionality decisions\"\n    ]\n  }\n}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must maintain a clearance of 1.5 meters to pedestrian walkways. This requirement ensures safety in the training scenarios. \n\n<MEMORY>{\n  \"project\": {\n    \"description\": \"A tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"components\": {\n      \"text_parsing\": \"NLP module to interpret text descriptions and extract key elements.\",\n      \"scene_generation\": \"Procedural generation system to create 3D scenes based on parsed descriptions, optimized for performance.\",\n      \"interaction_design\": \"Mechanics for user engagement with training scenarios, designed for non-programmers.\",\n      \"user_interface\": \"Intuitive UI for inputting text descriptions and navigating scenes, with clear instructions.\",\n      \"form_based_editor\": {\n        \"description\": \"A simple form-based editor for trainers to modify generated scenes easily.\",\n        \"status\": \"Approved for first release\"\n      },\n      \"testing_feedback\": \"Accessible feedback mechanism for improving scene generation.\",\n      \"deployment\": \"Optimized for standalone VR headsets.\",\n      \"validation_system\": \"Automatic validation system to check scene element placements before trainers can view them.\"\n    },\n    \"performance_requirements\": {\n      \"frame_rate\": 72,\n      \"additional_headset_support\": \"The system shall support a second headset model with a weaker GPU while maintaining a frame rate of 72 FPS.\",\n      \"current_performance\": {\n        \"headset_B\": {\n          \"fps\": 58,\n          \"issue\": \"Complex warehouse scenes do not meet the required frame rate.\",\n          \"dynamic_object_limit\": 150,\n          \"lighting\": \"Baked lighting will be used to improve performance.\"\n        }\n      }\n    },\n    \"user_profile\": {\n      \"trainers\": \"Non-programmers who require an easy-to-use interface.\"\n    },\n    \"scene_elements\": {\n      \"room\": \"A defined space for the training scenario.\",\n      \"shelving\": \"Storage units for items in the warehouse.\",\n      \"forklifts\": {\n        \"description\": \"Vehicles used for moving pallets.\",\n        \"clearance_requirement\": \"Must keep 1.5 m clearance to pedestrian walkways.\"\n      },\n      \"pallets\": \"Platforms for stacking goods.\",\n      \"hazards\": [\n        \"spills\",\n        \"blocked exits\"\n      ],\n      \"employee_representation\": {\n        \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n      }\n    },\n    \"hazard_selection\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": {\n        \"standard\": 5,\n        \"advanced\": 6\n      },\n      \"pilot_feedback\": {\n        \"max_effective_hazards\": 6,\n        \"max_excessive_hazards\": 8\n      }\n    },\n    \"checks\": [\n      \"Text Parsing Validation\",\n      \"Scene Generation Testing\",\n      \"Interaction Design Usability\",\n      \"User Interface Evaluation\",\n      \"Form-Based Editor Usability\",\n      \"Feedback Mechanism Assessment\",\n      \"Deployment Checks\",\n      \"Validation System Functionality\",\n      \"Hazard Selection Compliance\"\n    ],\n    \"requirements\": {\n      \"functional\": {\n        \"text_parsing_module\": \"The system shall include an NLP module to interpret text descriptions and extract key elements.\",\n        \"scene_generation_system\": \"The system shall generate 3D scenes procedurally based on parsed descriptions.\",\n        \"interaction_design\": \"The system shall provide mechanics for user engagement with training scenarios.\",\n        \"user_interface\": \"The system shall feature an intuitive UI for inputting text descriptions.\",\n        \"form_based_editor\": {\n          \"description\": \"The system shall include a simple form-based editor for trainers to modify generated scenes.\",\n          \"status\": \"Approved for first release\"\n        },\n        \"testing_feedback_mechanism\": \"The system shall include an accessible feedback mechanism for improving scene generation.\",\n        \"deployment\": \"The system shall be optimized for standalone VR headsets.\",\n        \"validation_system\": \"The system shall include an automatic validation system to check scene element placements before trainers can view them.\"\n      },\n      \"non_functional\": {\n        \"performance_requirements\": \"The system shall maintain a frame rate of 72 FPS.\"\n      },\n      \"user_profile\": \"The primary users of the system shall be trainers who are non-programmers and require an easy-to-use interface.\",\n      \"scene_elements\": {\n        \"room\": \"The system shall define a space for the training scenario.\",\n        \"shelving\": \"The system shall include storage units for items in the warehouse.\",\n        \"forklifts\": {\n          \"description\": \"The system shall include vehicles used for moving pallets.\",\n          \"clearance_requirement\": \"The system shall ensure that forklifts maintain a clearance of 1.5 m to pedestrian walkways.\"\n        },\n        \"pallets\": \"The system shall include platforms for stacking goods.\",\n        \"hazards\": \"The system shall include hazards such as spills and blocked exits.\",\n        \"employee_representation\": {\n          \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n        }\n      },\n      \"hazard_selection\": {\n        \"min_hazards\": \"The system shall allow a minimum of 3 hazards to be selected.\",\n        \"max_hazards\": {\n          \"standard\": \"The system shall allow a maximum of 5 hazards to be selected for standard courses.\",\n          \"advanced\": \"The system shall allow a maximum of 6 hazards to be selected for advanced courses.\"\n        }\n      },\n      \"compliance_checks\": [\n        \"Text Parsing Validation\",\n        \"Scene Generation Testing\",\n        \"Interaction Design Usability\",\n        \"User Interface Evaluation\",\n        \"Form-Based Editor Usability\",\n        \"Feedback Mechanism Assessment\",\n        \"Deployment Checks\",\n        \"Validation System Functionality\",\n        \"Hazard Selection Compliance\"\n      ]\n    },\n    \"uncovered_requirements\": [\n      \"Performance Requirements for headset_B\",\n      \"Hazard Selection implementation decisions based on pilot feedback\",\n      \"Testing Feedback mechanism specifics\",\n      \"Validation System functionality decisions\"\n    ]\n  }\n}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented by ensuring that no real employee faces or names appear in any scene; only synthetic avatars from the asset library will be used. This approach protects the identities of individuals while still allowing for realistic training scenarios. \n\n<MEMORY>{\n  \"project\": {\n    \"description\": \"A tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"components\": {\n      \"text_parsing\": \"NLP module to interpret text descriptions and extract key elements.\",\n      \"scene_generation\": \"Procedural generation system to create 3D scenes based on parsed descriptions, optimized for performance.\",\n      \"interaction_design\": \"Mechanics for user engagement with training scenarios, designed for non-programmers.\",\n      \"user_interface\": \"Intuitive UI for inputting text descriptions and navigating scenes, with clear instructions.\",\n      \"form_based_editor\": {\n        \"description\": \"A simple form-based editor for trainers to modify generated scenes easily.\",\n        \"status\": \"Approved for first release\"\n      },\n      \"testing_feedback\": \"Accessible feedback mechanism for improving scene generation.\",\n      \"deployment\": \"Optimized for standalone VR headsets.\",\n      \"validation_system\": \"Automatic validation system to check scene element placements before trainers can view them.\"\n    },\n    \"performance_requirements\": {\n      \"frame_rate\": 72,\n      \"additional_headset_support\": \"The system shall support a second headset model with a weaker GPU while maintaining a frame rate of 72 FPS.\",\n      \"current_performance\": {\n        \"headset_B\": {\n          \"fps\": 58,\n          \"issue\": \"Complex warehouse scenes do not meet the required frame rate.\",\n          \"dynamic_object_limit\": 150,\n          \"lighting\": \"Baked lighting will be used to improve performance.\"\n        }\n      }\n    },\n    \"user_profile\": {\n      \"trainers\": \"Non-programmers who require an easy-to-use interface.\"\n    },\n    \"scene_elements\": {\n      \"room\": \"A defined space for the training scenario.\",\n      \"shelving\": \"Storage units for items in the warehouse.\",\n      \"forklifts\": {\n        \"description\": \"Vehicles used for moving pallets.\",\n        \"clearance_requirement\": \"Must keep 1.5 m clearance to pedestrian walkways.\"\n      },\n      \"pallets\": \"Platforms for stacking goods.\",\n      \"hazards\": [\n        \"spills\",\n        \"blocked exits\"\n      ],\n      \"employee_representation\": {\n        \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n      }\n    },\n    \"hazard_selection\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": {\n        \"standard\": 5,\n        \"advanced\": 6\n      },\n      \"pilot_feedback\": {\n        \"max_effective_hazards\": 6,\n        \"max_excessive_hazards\": 8\n      }\n    },\n    \"checks\": [\n      \"Text Parsing Validation\",\n      \"Scene Generation Testing\",\n      \"Interaction Design Usability\",\n      \"User Interface Evaluation\",\n      \"Form-Based Editor Usability\",\n      \"Feedback Mechanism Assessment\",\n      \"Deployment Checks\",\n      \"Validation System Functionality\",\n      \"Hazard Selection Compliance\"\n    ],\n    \"requirements\": {\n      \"functional\": {\n        \"text_parsing_module\": \"The system shall include an NLP module to interpret text descriptions and extract key elements.\",\n        \"scene_generation_system\": \"The system shall generate 3D scenes procedurally based on parsed descriptions.\",\n        \"interaction_design\": \"The system shall provide mechanics for user engagement with training scenarios.\",\n        \"user_interface\": \"The system shall feature an intuitive UI for inputting text descriptions.\",\n        \"form_based_editor\": {\n          \"description\": \"The system shall include a simple form-based editor for trainers to modify generated scenes.\",\n          \"status\": \"Approved for first release\"\n        },\n        \"testing_feedback_mechanism\": \"The system shall include an accessible feedback mechanism for improving scene generation.\",\n        \"deployment\": \"The system shall be optimized for standalone VR headsets.\",\n        \"validation_system\": \"The system shall include an automatic validation system to check scene element placements before trainers can view them.\"\n      },\n      \"non_functional\": {\n        \"performance_requirements\": \"The system shall maintain a frame rate of 72 FPS.\"\n      },\n      \"user_profile\": \"The primary users of the system shall be trainers who are non-programmers and require an easy-to-use interface.\",\n      \"scene_elements\": {\n        \"room\": \"The system shall define a space for the training scenario.\",\n        \"shelving\": \"The system shall include storage units for items in the warehouse.\",\n        \"forklifts\": {\n          \"description\": \"The system shall include vehicles used for moving pallets.\",\n          \"clearance_requirement\": \"The system shall ensure that forklifts maintain a clearance of 1.5 m to pedestrian walkways.\"\n        },\n        \"pallets\": \"The system shall include platforms for stacking goods.\",\n        \"hazards\": \"The system shall include hazards such as spills and blocked exits.\",\n        \"employee_representation\": {\n          \"description\": \"The system shall ensure that no real employee faces or names appear in any scene. Only synthetic avatars from the asset library will be used.\"\n        }\n      },\n      \"hazard_selection\": {\n        \"min_hazards\": \"The system shall allow a minimum of 3 hazards to be selected.\",\n        \"max_hazards\": {\n          \"standard\": \"The system shall allow a maximum of 5 hazards to be selected for standard courses.\",\n          \"advanced\": \"The system shall allow a maximum of 6 hazards to be selected for advanced courses.\"\n        }\n      },\n      \"compliance_checks\": [\n        \"Text Parsing Validation\",\n        \"Scene Generation Testing\",\n        \"Interaction Design Usability\",\n        \"User Interface Evaluation\",\n        \"Form-Based Editor Usability\",\n        \"Feedback Mechanism Assessment\",\n        \"Deployment Checks\",\n        \"Validation System Functionality\",\n        \"Hazard Selection Compliance\"\n      ]\n    },\n    \"uncovered_requirements\": [\n      \"Performance Requirements for headset_B\",\n      \"Hazard Selection implementation decisions based on pilot feedback\",\n      \"Testing Feedback mechanism specifics\",\n      \"Validation System functionality decisions\"\n    ]\n  }\n}</MEMORY>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 404.433
+}

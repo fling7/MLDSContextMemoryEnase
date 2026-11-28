@@ -1,0 +1,133 @@
+[
+ {
+  "scenario": "s1_architecture",
+  "title": "Architecture decisions for an EV-charging telemetry backend",
+  "turns": 20,
+  "probes": 10,
+  "operations": 87,
+  "ops": {
+   "ADD": 59,
+   "LINK:uses": 2,
+   "LINK:supports": 6,
+   "LINK:addresses": 4,
+   "UPDATE": 9,
+   "LINK:contradicts": 1,
+   "DEPRECATE": 5,
+   "LINK:supersedes": 1
+  },
+  "elements": 59,
+  "live_elements": 54,
+  "links": 14,
+  "types": {
+   "Source": 21,
+   "Goal": 1,
+   "Claim": 15,
+   "Constraint": 8,
+   "Concept": 2,
+   "OpenQuestion": 7,
+   "Decision": 5
+  },
+  "supersessions": 1,
+  "contradictions": 1,
+  "deprecations": 5,
+  "gold_violations": 0,
+  "gold_warnings": [
+   "W1: new key 'team.db_experience' resembles live key(s) team.broker_experience",
+   "W1: new key 'kafka.managed.ops_effort' resembles live key(s) kafka.selfhosted.ops_effort"
+  ],
+  "distinct_keys": 23,
+  "profiles": [
+   "ctx.core@1.0"
+  ],
+  "user_tokens": 489
+ },
+ {
+  "scenario": "s2_requirements",
+  "title": "Iterative requirements refinement for a VR safety-training scene generator",
+  "turns": 20,
+  "probes": 8,
+  "operations": 81,
+  "ops": {
+   "ADD": 54,
+   "LINK:uses": 1,
+   "LINK:addresses": 2,
+   "UPDATE": 8,
+   "USE": 1,
+   "LINK:satisfies": 4,
+   "LINK:refines": 1,
+   "LINK:contradicts": 1,
+   "LINK:supersedes": 4,
+   "DEPRECATE": 4,
+   "LINK:supports": 1
+  },
+  "elements": 54,
+  "live_elements": 50,
+  "links": 14,
+  "types": {
+   "Source": 19,
+   "Goal": 1,
+   "Claim": 11,
+   "Constraint": 4,
+   "Concept": 1,
+   "OpenQuestion": 4,
+   "Decision": 6,
+   "Requirement": 8
+  },
+  "supersessions": 4,
+  "contradictions": 1,
+  "deprecations": 4,
+  "gold_violations": 0,
+  "gold_warnings": [
+   "W1: new key 'scene.hazard_count.advanced' resembles live key(s) scene.hazard_count",
+   "W1: new key 'performance.fps.headsetB' resembles live key(s) performance.fps",
+   "W1: new key 'performance.headsetB_strategy' resembles live key(s) performance.fps.headsetB"
+  ],
+  "distinct_keys": 15,
+  "profiles": [
+   "ctx.core@1.0",
+   "ctx.req@1.0"
+  ],
+  "user_tokens": 355
+ },
+ {
+  "scenario": "s3_security",
+  "title": "Document-grounded threat analysis of a telematics gateway ECU",
+  "turns": 20,
+  "probes": 8,
+  "operations": 80,
+  "ops": {
+   "ADD": 54,
+   "UPDATE": 20,
+   "LINK:contradicts": 2,
+   "DEPRECATE": 3,
+   "LINK:supersedes": 1
+  },
+  "elements": 54,
+  "live_elements": 51,
+  "links": 3,
+  "types": {
+   "Source": 18,
+   "Goal": 1,
+   "Asset": 3,
+   "Claim": 12,
+   "Threat": 7,
+   "Control": 5,
+   "OpenQuestion": 4,
+   "Decision": 3,
+   "Constraint": 1
+  },
+  "supersessions": 1,
+  "contradictions": 2,
+  "deprecations": 3,
+  "gold_violations": 0,
+  "gold_warnings": [
+   "W1: new key 'telemetry.location_scope' resembles live key(s) telemetry.location_interval"
+  ],
+  "distinct_keys": 13,
+  "profiles": [
+   "ctx.core@1.0",
+   "ctx.sec@1.0"
+  ],
+  "user_tokens": 350
+ }
+]

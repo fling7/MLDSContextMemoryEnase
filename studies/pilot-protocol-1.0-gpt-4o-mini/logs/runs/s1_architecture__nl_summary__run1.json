@@ -1,0 +1,175 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "nl_summary",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 95,
+      "out": 363
+    },
+    {
+      "turn": 2,
+      "in": 148,
+      "out": 123
+    },
+    {
+      "turn": 3,
+      "in": 175,
+      "out": 449
+    },
+    {
+      "turn": 4,
+      "in": 203,
+      "out": 650
+    },
+    {
+      "turn": 5,
+      "in": 248,
+      "out": 395
+    },
+    {
+      "turn": 6,
+      "in": 297,
+      "out": 250
+    },
+    {
+      "turn": 7,
+      "in": 269,
+      "out": 405
+    },
+    {
+      "turn": 8,
+      "in": 297,
+      "out": 292
+    },
+    {
+      "turn": 9,
+      "in": 311,
+      "out": 417
+    },
+    {
+      "turn": 10,
+      "in": 311,
+      "out": 378
+    },
+    {
+      "turn": 11,
+      "in": 315,
+      "out": 312
+    },
+    {
+      "turn": 12,
+      "in": 317,
+      "out": 316
+    },
+    {
+      "turn": 13,
+      "in": 332,
+      "out": 452
+    },
+    {
+      "turn": 14,
+      "in": 353,
+      "out": 552
+    },
+    {
+      "turn": 15,
+      "in": 360,
+      "out": 428
+    },
+    {
+      "turn": 16,
+      "in": 381,
+      "out": 407
+    },
+    {
+      "turn": 17,
+      "in": 399,
+      "out": 454
+    },
+    {
+      "turn": 18,
+      "in": 428,
+      "out": 393
+    },
+    {
+      "turn": 19,
+      "in": 417,
+      "out": 458
+    },
+    {
+      "turn": 20,
+      "in": 429,
+      "out": 793
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The team has decided to use RabbitMQ as the ingestion broker for the telemetry backend of the EV charging network.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in the Frankfurt data centre due to the operator contract. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 5 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The hosting must be on-premises in the Frankfurt data centre due to the operator contract. The estimated message rate is approximately 407 messages per second. The team has decided to use RabbitMQ as the ingestion broker, along with an OCPP gateway in front of it, leveraging existing expertise and meeting budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience. The budget for new infrastructure is limited to two VMs. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The team has decided to use a managed Kafka service as the ingestion broker for the telemetry backend. This choice is based on its scalability, durability, and stream processing capabilities. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ for the telemetry backend was superseded by the choice of a managed Kafka service, primarily due to Kafka's scalability, durability, stream processing capabilities, and better alignment with the team's budget and future-proofing needs. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations. The decision to use RabbitMQ for the telemetry backend was superseded by the choice of a managed Kafka service, primarily due to Kafka's scalability, durability, stream processing capabilities, and better alignment with the team's budget and future-proofing needs.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on a managed cloud service in an EU region, as per the renegotiated operator contract, instead of on-premises hosting. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is to display the telemetry data on the operations dashboard within 2 seconds. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations. The dashboard latency target is to display the telemetry data within 2 seconds.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is every 10 seconds, as specified for the charge points in the telemetry backend design. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations. The valid meter value interval in production is every 10 seconds.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The team chose PostgreSQL enhanced with TimescaleDB and compression enabled to efficiently store and manage the metering data. This setup is designed to handle time-series data effectively while meeting the requirement to retain data for two years. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS (mTLS) is terminated at the OCPP gateway, which ensures secure communication by authenticating charge points with client certificates. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget for new managed services is now 1,500 EUR per month. \n\n<MEMORY>The team is designing the telemetry backend for an EV charging network that will collect status and metering data from about 4,000 charge points using OCPP 1.6J over WebSockets. Each charge point now sends a meter value every 10 seconds and a status notification on average once every 10 minutes. The system must display this data on an operations dashboard within 2 seconds. Key considerations include data collection, processing, database design, latency requirements, scalability, monitoring and alerts, and security. The estimated message rate is approximately 407 messages per second. The team has decided to switch to a managed Kafka service while keeping the OCPP gateway to leverage existing expertise and meet budget constraints. The operations team already runs RabbitMQ for billing and has no Kafka experience, but the budget for new infrastructure is now 1,500 EUR per month for managed services, and the two-VM limit no longer applies. Metering data must be kept for two years because of billing disputes. The team will use PostgreSQL, enhanced with TimescaleDB and compression enabled, to efficiently store and manage the time-series data. The operator contract was renegotiated, allowing the use of a managed cloud service in an EU region instead of on-premises hosting. The managed Kafka service is chosen for its scalability, durability, stream processing capabilities, integration options, cost-effectiveness, and future-proofing benefits. A managed PostgreSQL service with the Timescale extension is available in the region, which will enhance the handling of time-series data. Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3). The gateway will terminate mutual TLS (mTLS) for secure communication. The load test shows an end-to-end latency of 1.4 seconds at 600 messages per second. Current architecture decisions include the use of managed Kafka for data streaming, PostgreSQL with TimescaleDB for data storage, and mTLS for security. Open issues include the operations team's lack of Kafka experience, integration with RabbitMQ, monitoring strategies, and future scaling considerations.</MEMORY>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 30,
+  "seconds": 216.287
+}

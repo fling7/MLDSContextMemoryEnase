@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-11-25T12:30:30.022438+00:00",
+  "model": "gpt-4o-mini-2024-07-18",
+  "base_url": "https://api.openai.com/v1",
+  "temperature": 0.2,
+  "runs_per_condition": 3,
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "parallel_workers": 3,
+  "conditions": [
+    "history",
+    "nl_summary",
+    "adhoc_json",
+    "ctx_inwindow",
+    "ctx_gatekeeper"
+  ],
+  "scenarios": [
+    "s1_architecture",
+    "s2_requirements",
+    "s3_security"
+  ],
+  "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "mock": false,
+  "harness_sha256": "71fd6a893e008cb7f24493043f42287a2ea7afea40fb3422a4f68443e8567edd",
+  "protocol_changes": "None; original chat(), run(), prompts and scoring; added logging and parallel orchestration."
+}

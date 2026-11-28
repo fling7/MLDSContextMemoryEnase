@@ -1,0 +1,159 @@
+{
+  "model": "gpt-4o-mini",
+  "temperature": 0.2,
+  "runs": 45,
+  "turns": 900,
+  "probes": 390,
+  "conditions": [
+    {
+      "condition": "history",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 62,
+      "probe_accuracy": 0.7948717948717948,
+      "replicate_accuracy": [
+        0.8076923076923077,
+        0.7692307692307693,
+        0.8076923076923077
+      ],
+      "maintenance_prompt_tokens": 785099,
+      "maintenance_completion_tokens": 81043,
+      "total_prompt_tokens_including_probes": 1483935,
+      "total_completion_tokens_including_probes": 84181,
+      "maximum_completion_tokens": 709,
+      "responses_with_16384_completion_tokens": 0,
+      "api_calls": 258,
+      "repair_calls": 0
+    },
+    {
+      "condition": "nl_summary",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 65,
+      "probe_accuracy": 0.8333333333333334,
+      "replicate_accuracy": [
+        0.8076923076923077,
+        0.8461538461538461,
+        0.8461538461538461
+      ],
+      "maintenance_prompt_tokens": 60101,
+      "maintenance_completion_tokens": 79175,
+      "total_prompt_tokens_including_probes": 102368,
+      "total_completion_tokens_including_probes": 114535,
+      "maximum_completion_tokens": 935,
+      "responses_with_16384_completion_tokens": 0,
+      "api_calls": 258,
+      "repair_calls": 0
+    },
+    {
+      "condition": "adhoc_json",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 63,
+      "probe_accuracy": 0.8076923076923077,
+      "replicate_accuracy": [
+        0.8076923076923077,
+        0.8076923076923077,
+        0.8076923076923077
+      ],
+      "maintenance_prompt_tokens": 98360,
+      "maintenance_completion_tokens": 115434,
+      "total_prompt_tokens_including_probes": 165196,
+      "total_completion_tokens_including_probes": 176483,
+      "maximum_completion_tokens": 1523,
+      "responses_with_16384_completion_tokens": 0,
+      "api_calls": 258,
+      "repair_calls": 0
+    },
+    {
+      "condition": "ctx_inwindow",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 60,
+      "probe_accuracy": 0.7692307692307693,
+      "replicate_accuracy": [
+        0.6923076923076923,
+        0.8076923076923077,
+        0.8076923076923077
+      ],
+      "maintenance_prompt_tokens": 623924,
+      "maintenance_completion_tokens": 30014,
+      "total_prompt_tokens_including_probes": 1033184,
+      "total_completion_tokens_including_probes": 33018,
+      "maximum_completion_tokens": 547,
+      "responses_with_16384_completion_tokens": 0,
+      "api_calls": 258,
+      "repair_calls": 0,
+      "valid_final_patches": 6,
+      "final_patch_validity": 0.03333333333333333,
+      "valid_first_attempts": 6,
+      "total_attempts": 180,
+      "self_check_agreement": 0.12222222222222222,
+      "self_check_false_pass": 158,
+      "violation_codes": {
+        "S3": 43,
+        "P1": 84,
+        "R3": 19,
+        "R4": 8,
+        "R2": 13,
+        "L6": 4,
+        "L2": 1,
+        "S1": 21
+      }
+    },
+    {
+      "condition": "ctx_gatekeeper",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 58,
+      "probe_accuracy": 0.7435897435897436,
+      "replicate_accuracy": [
+        0.7692307692307693,
+        0.7307692307692307,
+        0.7307692307692307
+      ],
+      "maintenance_prompt_tokens": 8741634,
+      "maintenance_completion_tokens": 226123,
+      "total_prompt_tokens_including_probes": 10816999,
+      "total_completion_tokens_including_probes": 229105,
+      "maximum_completion_tokens": 16384,
+      "responses_with_16384_completion_tokens": 5,
+      "api_calls": 596,
+      "repair_calls": 338,
+      "valid_final_patches": 22,
+      "final_patch_validity": 0.12222222222222222,
+      "valid_first_attempts": 8,
+      "total_attempts": 518,
+      "self_check_agreement": 0.23938223938223938,
+      "self_check_false_pass": 394,
+      "violation_codes": {
+        "S3": 9,
+        "R3": 103,
+        "P1": 304,
+        "L6": 145,
+        "R2": 18,
+        "R4": 7,
+        "S1": 27,
+        "S5": 1,
+        "K3": 2
+      }
+    }
+  ],
+  "validation": {
+    "all_45_runs_replayed_exactly": true,
+    "complete_design": true,
+    "source_harness_sha256": "71fd6a893e008cb7f24493043f42287a2ea7afea40fb3422a4f68443e8567edd"
+  },
+  "limitations": [
+    "One model, three seeds, three authored scenarios; descriptive pilot only.",
+    "Correctness uses the unchanged regex-based scoring from the replication package.",
+    "Harness turn token counts exclude probe calls; transcript-derived totals include them.",
+    "The original chat() function does not expose finish_reason; possible truncation is not separately labeled.",
+    "Seeds do not guarantee deterministic remote API outputs."
+  ]
+}

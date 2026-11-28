@@ -1,0 +1,225 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 53,
+      "out": 286,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 370,
+      "out": 299,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 699,
+      "out": 384,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 1101,
+      "out": 305,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 1432,
+      "out": 337,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 1783,
+      "out": 357,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 2175,
+      "out": 254,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 2456,
+      "out": 492,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 2974,
+      "out": 422,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 3428,
+      "out": 262,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 3718,
+      "out": 258,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 4002,
+      "out": 308,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 4341,
+      "out": 364,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 4730,
+      "out": 405,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 5162,
+      "out": 311,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 5498,
+      "out": 244,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 5761,
+      "out": 441,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 6224,
+      "out": 289,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 6531,
+      "out": 156,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 6706,
+      "out": 104,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "For the pilot phase, an advanced-level scene may contain up to six hazards. This limit is set to ensure scenarios remain challenging but not overwhelming for trainees.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain up to six hazards, as determined by pilot results indicating that this number is challenging yet manageable for trainees. This limit ensures effective training without overwhelming participants.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain up to six hazards, as determined by pilot results indicating that this number is manageable for trainees without overwhelming them.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a frame rate of 72 frames per second on both the primary and secondary headset models, ensuring smooth performance and an optimal user experience.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects, using baked lighting to reduce real-time calculations, and optimizing assets and rendering techniques specifically for the weaker GPU.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers will use a standalone form-based editor that allows them to edit scene parameters such as room layout, object placement, and hazard types without needing to interact directly with Unity. This editor is designed to be user-friendly, featuring forms, dropdowns, checkboxes, and sliders for ease of use.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must maintain a minimum clearance of 1.5 meters from pedestrian walkways to ensure safety and compliance with the specified requirements.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented by using only synthetic avatars from the asset library, ensuring that all character models are generic and do not include real employee faces or names, thereby maintaining anonymity in all VR training scenes.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 75.209
+}

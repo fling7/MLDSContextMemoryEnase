@@ -1,0 +1,82 @@
+{
+  "completed_runs": 90,
+  "turns": 1800,
+  "probes": 780,
+  "successful_api_calls": 2705,
+  "exact_request_and_response_replay": true,
+  "all_input_files_unchanged": true,
+  "key_pattern_scan": "passed",
+  "truncated_calls": 0,
+  "finish_reasons_by_group": [
+    {
+      "model": "gpt-4o-mini",
+      "condition": "history",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "nl_summary",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "adhoc_json",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "ctx_inwindow",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "ctx_gatekeeper",
+      "reasons": {
+        "stop": 331
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "history",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "nl_summary",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "adhoc_json",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "ctx_inwindow",
+      "reasons": {
+        "stop": 258
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "ctx_gatekeeper",
+      "reasons": {
+        "stop": 310
+      }
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "ctx_inwindow",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 1604,
+      "out": 124,
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "turn": 2,
+      "in": 1768,
+      "out": 183,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 3,
+      "in": 1985,
+      "out": 255,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 4,
+      "in": 2267,
+      "out": 522,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 5,
+      "in": 2824,
+      "out": 159,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 6,
+      "in": 3017,
+      "out": 179,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3",
+            "R4"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 7,
+      "in": 3230,
+      "out": 180,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3",
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 8,
+      "in": 3434,
+      "out": 123,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R4"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 9,
+      "in": 3593,
+      "out": 301,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R2"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 10,
+      "in": 3930,
+      "out": 104,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R2"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 11,
+      "in": 4073,
+      "out": 112,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R2"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 12,
+      "in": 4217,
+      "out": 115,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R2"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 13,
+      "in": 4363,
+      "out": 101,
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "turn": 14,
+      "in": 4491,
+      "out": 151,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R4"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 15,
+      "in": 4677,
+      "out": 117,
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "turn": 16,
+      "in": 4824,
+      "out": 155,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 17,
+      "in": 5005,
+      "out": 94,
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "turn": 18,
+      "in": 5129,
+      "out": 171,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 19,
+      "in": 5330,
+      "out": 125,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 20,
+      "in": 5475,
+      "out": 300,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ, as confirmed in decision D1, due to the operations team's existing experience with it and the budget constraints limiting infrastructure to two VMs.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in the Frankfurt data centre due to the operator contract (K2).",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The currently decided ingestion broker is the managed Kafka service offered by the cloud provider (D5). This decision was made to leverage Kafka's high throughput capabilities and simplify operations.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the ingestion broker (D1) was superseded by the decision to switch to the managed Kafka service (D5) due to the availability of managed services within the budget and the operational simplification it provides.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on a managed cloud service in an EU region, as per the updated operator contract and budget considerations.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is to display data within 2 seconds (G1). This requirement ensures timely access to telemetry data for operational decision-making.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is every 10 seconds, as the charge points have been reconfigured to send meter values at this frequency via OCPP ChangeConfiguration.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is a managed PostgreSQL service with the TimescaleDB extension and compression enabled, which provides efficient time-series capabilities (D4).",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS is terminated in the OCPP gateway, which simplifies the architecture and ensures secure communication with charge points.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget for managed services is 1,500 EUR per month (K4). This budget allows for the use of a managed Kafka service and a managed PostgreSQL service with the Timescale extension.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 30,
+  "seconds": 70.818
+}

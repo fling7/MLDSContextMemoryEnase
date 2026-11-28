@@ -1,0 +1,68 @@
+ContextMLDS v3 – echte Modellstudie, 25.11.2026
+
+90 vollständige Durchläufe, 1.800 Dialogschritte, 780 Prüffragen.
+Je Modell: drei Szenarien, fünf Bedingungen, drei Wiederholungen.
+Temperatur 0,2; Seeds 1001–1003; maximal 4.096 Ausgabe-Token je Anfrage.
+Alle Anfragen, Antworten und Messwerte wurden exakt durch das v3-Harness nachgespielt.
+
+Modell | Bedingung | korrekte Prüffragen | Quote | gültige finale Patches | finale KV-/Wert-Abdeckung
+-------|-----------|--------------------|-------|------------------------|-------------------------
+gpt-4o-mini | history | 70/78 | 89,7 % | nicht erhoben | nicht erhoben
+gpt-4o-mini | nl_summary | 69/78 | 88,5 % | nicht erhoben | nicht erhoben
+gpt-4o-mini | adhoc_json | 62/78 | 79,5 % | nicht erhoben | nicht erhoben
+gpt-4o-mini | ctx_inwindow | 67/78 | 85,9 % | 113/180 (62,8 %) | 0,0 % / 8,3 %
+gpt-4o-mini | ctx_gatekeeper | 63/78 | 80,8 % | 160/180 (88,9 %) | 0,0 % / 7,2 %
+gpt-4o | history | 65/78 | 83,3 % | nicht erhoben | nicht erhoben
+gpt-4o | nl_summary | 48/78 | 61,5 % | nicht erhoben | nicht erhoben
+gpt-4o | adhoc_json | 58/78 | 74,4 % | nicht erhoben | nicht erhoben
+gpt-4o | ctx_inwindow | 66/78 | 84,6 % | 90/180 (50,0 %) | 0,0 % / 8,8 %
+gpt-4o | ctx_gatekeeper | 63/78 | 80,8 % | 176/180 (97,8 %) | 1,0 % / 8,5 %
+
+Vergleich zum Pilotlauf (gleiche gespeicherte alte Antworten):
+Bedingung | Pilot mit alten Prüfmustern | Pilot mit v3-Prüfmustern | neuer Mini-Lauf mit v3-Prüfmustern
+history | 62/78 (79,5 %) | 66/78 (84,6 %) | 70/78 (89,7 %)
+nl_summary | 65/78 (83,3 %) | 67/78 (85,9 %) | 69/78 (88,5 %)
+adhoc_json | 63/78 (80,8 %) | 63/78 (80,8 %) | 62/78 (79,5 %)
+ctx_inwindow | 60/78 (76,9 %) | 65/78 (83,3 %) | 67/78 (85,9 %)
+ctx_gatekeeper | 58/78 (74,4 %) | 65/78 (83,3 %) | 63/78 (80,8 %)
+
+Tokenverbrauch inklusive Prüffragen und Reparaturen (keine API-Abrechnung):
+gpt-4o-mini / history: 1485743 Eingabe-, 84751 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o-mini / nl_summary: 105513 Eingabe-, 118371 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o-mini / adhoc_json: 161825 Eingabe-, 169085 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o-mini / ctx_inwindow: 1128063 Eingabe-, 34131 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o-mini / ctx_gatekeeper: 2101766 Eingabe-, 48080 Ausgabe-Token; 331 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o / history: 1223685 Eingabe-, 67954 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o / nl_summary: 78921 Eingabe-, 90041 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o / adhoc_json: 131341 Eingabe-, 99687 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o / ctx_inwindow: 1146787 Eingabe-, 34902 Ausgabe-Token; 258 Aufrufe; 0 Antworten mit finish_reason=length.
+gpt-4o / ctx_gatekeeper: 1607739 Eingabe-, 41554 Ausgabe-Token; 310 Aufrufe; 0 Antworten mit finish_reason=length.
+
+Einordnung und Grenzen:
+Die Regeln und Bewertung von v3 wurden nach Kenntnis der Mini-Pilotantworten geändert.
+Der neue GPT-4o-Lauf prüft die Übertragbarkeit auf ein zweites Modell derselben Modellfamilie.
+Er ist keine Prüfung an neuen Szenarien oder an einer unabhängigen Modellfamilie.
+Die Cross-Auswertung trennt geänderte Prüfmuster von geänderten Antworten.
+Parser, Standardwerte, Prompts, Profile und Reparaturprotokoll wurden gemeinsam geändert:
+Ein Gesamtunterschied kann nicht kausal einer einzelnen Änderung zugeordnet werden.
+Die formale Patch-Gültigkeit ist wegen des toleranteren Parsers nicht direkt mit dem Pilot vergleichbar.
+Regex-Treffer sind keine menschliche Qualitätsbewertung. KV-/Wert-Abdeckung verwendet normalisierte
+exakte Zeichenketten; semantisch gleichwertige Formulierungen können als fehlend gezählt werden.
+Drei Seeds und drei handgeschriebene Szenarien liefern deskriptive Pilotbefunde, keinen allgemeinen
+Überlegenheitsnachweis. Ein Seed garantiert keine deterministischen API-Antworten.
+
+Dateien: results/llm_study.jsonl (beide Modelle), results/llm_study_gpt-4o-mini.jsonl,
+results/llm_study_gpt-4o.jsonl; Rohprotokolle unter logs/transcripts/.
+Methodik und Reproduktion: STUDIENPROTOKOLL.txt. API-Schlüssel sind nicht enthalten.
+
+Gezielte Prüfung der niedrigen KV-Abdeckung:
+Im GPT-4o-Architekturlauf mit Gatekeeper und Seed 1001 steht beispielsweise
+charge_points.meter_value_frequency = "every 10 seconds" im Modellzustand,
+während der Gold-Zustand chargepoint.meter_interval = "10s" enthält.
+Auch hosting.location hat inhaltlich ähnliche, aber nicht identische Werte.
+Solche Einträge zählen im exakten Vergleich als nicht getroffen. Zugleich
+fehlt in diesem Beispiel ein eigenes lebendes Schlüssel-Wert-Paar für das
+2-Sekunden-Latenzziel. Die niedrige Quote darf daher weder als reiner
+Informationsverlust noch als bloßer Formatierungseffekt interpretiert werden.
+Dies ist eine gezielte Einzelfallprüfung, keine vollständige semantische Bewertung.
+Die verglichenen Zustände stehen in logs/kv_recall_case_audit.json.

@@ -1,0 +1,492 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "ctx_inwindow",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 1923,
+      "out": 174,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 2,
+      "in": 2137,
+      "out": 182,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 3,
+      "in": 2353,
+      "out": 188,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 4,
+      "in": 2568,
+      "out": 324,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 5,
+      "in": 2927,
+      "out": 223,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [
+            "W1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 6,
+      "in": 3184,
+      "out": 178,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.09090909090909091
+    },
+    {
+      "turn": 7,
+      "in": 3396,
+      "out": 321,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.07142857142857142
+    },
+    {
+      "turn": 8,
+      "in": 3741,
+      "out": 197,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.06666666666666667
+    },
+    {
+      "turn": 9,
+      "in": 3974,
+      "out": 348,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R6"
+          ],
+          "advisory": [],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.0625
+    },
+    {
+      "turn": 10,
+      "in": 4358,
+      "out": 172,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R2"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.06666666666666667
+    },
+    {
+      "turn": 11,
+      "in": 4569,
+      "out": 124,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.06666666666666667
+    },
+    {
+      "turn": 12,
+      "in": 4725,
+      "out": 142,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.06666666666666667
+    },
+    {
+      "turn": 13,
+      "in": 4898,
+      "out": 127,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [
+            "W1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.058823529411764705
+    },
+    {
+      "turn": 14,
+      "in": 5052,
+      "out": 167,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K2",
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.1111111111111111
+    },
+    {
+      "turn": 15,
+      "in": 5254,
+      "out": 142,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K2"
+          ],
+          "advisory": [
+            "W1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.10526315789473684
+    },
+    {
+      "turn": 16,
+      "in": 5426,
+      "out": 183,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K2"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.1
+    },
+    {
+      "turn": 17,
+      "in": 5635,
+      "out": 122,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K2"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.09523809523809523
+    },
+    {
+      "turn": 18,
+      "in": 5787,
+      "out": 176,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K2",
+            "L2",
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.045454545454545456
+    },
+    {
+      "turn": 19,
+      "in": 5993,
+      "out": 166,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K2"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.043478260869565216
+    },
+    {
+      "turn": 20,
+      "in": 6179,
+      "out": 357,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "advisory": [],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.043478260869565216
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ, supported by an OCPP gateway in front of it (D1). This choice leverages existing infrastructure and the operations team's familiarity with RabbitMQ.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in the Frankfurt data centre due to the operator contract (REQ4).",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The current decision is to use a managed Kafka service as the ingestion broker, with mutual TLS termination handled by the OCPP gateway. This choice leverages managed services for efficiency and reduced operational overhead.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the ingestion broker (D1) was superseded by the decision to switch to a managed Kafka service (D3) due to the availability of managed services that provide greater efficiency and reduced operational overhead.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted using a managed cloud service in an EU region, as per the updated requirements following the renegotiation of the operator contract. This allows for efficient scalability and compliance with data protection regulations.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is set to 2 seconds, ensuring that data is displayed on the operations dashboard within this timeframe (REQ2). Current load test results indicate an end-to-end latency of 1.4 seconds at 600 messages per second, which meets this target.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "In production, the valid meter value interval is every 10 seconds, as the charge points have been reconfigured to send meter values at this frequency via OCPP ChangeConfiguration.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is a managed PostgreSQL service with the Timescale extension, allowing for efficient time-series data management. This decision leverages existing PostgreSQL know-how while utilizing managed services in the cloud.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS is terminated at the OCPP gateway, which is configured to handle secure communication with the charge points. This setup ensures that all telemetry data is encrypted in transit.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget is set at 1,500 EUR per month for managed services, allowing for the use of a managed Kafka service and a managed PostgreSQL service with the Timescale extension.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 30,
+  "seconds": 64.16
+}

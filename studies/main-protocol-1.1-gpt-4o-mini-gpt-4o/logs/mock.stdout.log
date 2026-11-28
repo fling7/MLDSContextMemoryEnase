@@ -1,0 +1,15 @@
+s1_architecture    history         run=0 probe_acc=1.00 integrity=None
+s1_architecture    nl_summary      run=0 probe_acc=1.00 integrity=None
+s1_architecture    adhoc_json      run=0 probe_acc=1.00 integrity=None
+s1_architecture    ctx_inwindow    run=0 probe_acc=1.00 integrity=1.0
+s1_architecture    ctx_gatekeeper  run=0 probe_acc=1.00 integrity=1.0
+s2_requirements    history         run=0 probe_acc=1.00 integrity=None
+s2_requirements    nl_summary      run=0 probe_acc=1.00 integrity=None
+s2_requirements    adhoc_json      run=0 probe_acc=1.00 integrity=None
+s2_requirements    ctx_inwindow    run=0 probe_acc=1.00 integrity=1.0
+s2_requirements    ctx_gatekeeper  run=0 probe_acc=1.00 integrity=1.0
+s3_security        history         run=0 probe_acc=1.00 integrity=None
+s3_security        nl_summary      run=0 probe_acc=1.00 integrity=None
+s3_security        adhoc_json      run=0 probe_acc=1.00 integrity=None
+s3_security        ctx_inwindow    run=0 probe_acc=1.00 integrity=1.0
+s3_security        ctx_gatekeeper  run=0 probe_acc=1.00 integrity=1.0

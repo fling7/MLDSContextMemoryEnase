@@ -1,0 +1,659 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "ctx_gatekeeper",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 1604,
+      "out": 119,
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true
+    },
+    {
+      "turn": 2,
+      "in": 6001,
+      "out": 691,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 3,
+      "in": 8588,
+      "out": 620,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 4,
+      "in": 11260,
+      "out": 944,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 5,
+      "in": 13842,
+      "out": 711,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 6,
+      "in": 16582,
+      "out": 1002,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 7,
+      "in": 19841,
+      "out": 746,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 8,
+      "in": 22485,
+      "out": 811,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 9,
+      "in": 25103,
+      "out": 540,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R2"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R2"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 10,
+      "in": 27035,
+      "out": 500,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R2"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 11,
+      "in": 28893,
+      "out": 445,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R2"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 12,
+      "in": 30642,
+      "out": 492,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R2"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 13,
+      "in": 32391,
+      "out": 431,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "S3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 14,
+      "in": 34389,
+      "out": 829,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 15,
+      "in": 36887,
+      "out": 459,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 16,
+      "in": 38767,
+      "out": 611,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 17,
+      "in": 40690,
+      "out": 394,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 18,
+      "in": 42565,
+      "out": 777,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 19,
+      "in": 44996,
+      "out": 483,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 20,
+      "in": 47112,
+      "out": 817,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ, as the operations team already runs it for billing and has no Kafka experience. An OCPP gateway will be placed in front of RabbitMQ to handle communication with the charge points.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in the Frankfurt data centre due to the operator contract.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The decision has been made to use a managed Kafka service as the ingestion broker for the telemetry backend. This choice simplifies operational overhead and provides scalability and high throughput.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the ingestion broker was superseded by the decision to switch to a managed Kafka service, as it allows for reduced operational overhead, scalability, and high throughput without the need for self-management.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on a managed cloud service in an EU region, as per the updated operator contract.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is set to 2 seconds. This target aims to ensure timely data presentation on the operations dashboard.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is 10 seconds, as the charge points have been reconfigured to send meter values at this frequency via OCPP ChangeConfiguration.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is a managed PostgreSQL service with the Timescale extension, which provides time-series capabilities for efficient data storage.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS is terminated in the OCPP gateway, simplifying the architecture and reducing the complexity of managing TLS at multiple layers.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget for managed services is set at 1,500 EUR per month. This budget allows for the use of a managed cloud service, including options like managed Kafka and PostgreSQL with Timescale extension.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 68,
+  "seconds": 227.048
+}

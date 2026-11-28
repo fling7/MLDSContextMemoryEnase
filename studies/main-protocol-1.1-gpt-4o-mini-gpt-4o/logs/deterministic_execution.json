@@ -1,0 +1,17 @@
+[
+  {
+    "step": "deterministic",
+    "returncode": 0,
+    "seconds": 45.769
+  },
+  {
+    "step": "latex",
+    "returncode": 0,
+    "seconds": 0.084
+  },
+  {
+    "step": "mock",
+    "returncode": 0,
+    "seconds": 0.972
+  }
+]

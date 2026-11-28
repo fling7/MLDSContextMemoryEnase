@@ -1,0 +1,129 @@
+{
+  "all_input_files_unchanged": true,
+  "files": [
+    {
+      "path": "harness/run_llm_study.py",
+      "sha256": "d9a815a3d7ac00d724fa7cd939acb50818b0956ae92d88b292975bcf8c7648bb"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a65fdc7fbd4f8b9cb6653e1ee3a34b74ea8fd44f69bf0bfefad0d5d5db3954fe"
+    },
+    {
+      "path": "scenarios/s2_requirements.ctx",
+      "sha256": "1e75c532b7be62a836ebb568505f5f8694524b9a39648dc9b10e4876377c3818"
+    },
+    {
+      "path": "scenarios/s3_security.ctx",
+      "sha256": "37c47f511a39db608b0af6a6bb068f37503bd05e2a84b35348323abff6f2575a"
+    },
+    {
+      "path": "scenarios/s1_architecture.ctx",
+      "sha256": "8353e9eea6a901c96e7f185466d4f4a3364448d2061f8a58dfa733557fc6b63a"
+    },
+    {
+      "path": "experiments/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/make_tex.py",
+      "sha256": "950abc0051d558ecd8ff1360c1b047436ff69ecf68c382d8c620b03b5983c019"
+    },
+    {
+      "path": "experiments/generator.py",
+      "sha256": "97a1381d83aa2f480e9ac518867ad47333e9240b372e3dc911f3271ebafd2f4a"
+    },
+    {
+      "path": "experiments/run_all.py",
+      "sha256": "3cea28f49dc1112b44ea0184a821c0ff77c8e16311eba2f74d3d47e3151a4225"
+    },
+    {
+      "path": "reference_results/rq4_evolution.json",
+      "sha256": "3678c96983a20c73ae39a7ce155eab089e04be942ebf2d187c3973933f1500ec"
+    },
+    {
+      "path": "reference_results/rq3_mutants.jsonl",
+      "sha256": "cb7755ed8af97df1f83dafc38b0d034fee42db4a71bbc2715fb8185f3a779d6e"
+    },
+    {
+      "path": "reference_results/rq1_scenarios.json",
+      "sha256": "26a59b8dd741fd444f2547d38249640eafb46d15a6bf3ace706fde613feef104"
+    },
+    {
+      "path": "reference_results/tex/tab_tokens.tex",
+      "sha256": "6c6c51afd3cd9a3b86c58a282a0dec2f57cf1d782eb3b2c5357fdbda2ff7946e"
+    },
+    {
+      "path": "reference_results/tex/tab_scenarios.tex",
+      "sha256": "b404f2bf5dfef23e0d6f89a46ec6c54279483403db398692a270b09975337fc9"
+    },
+    {
+      "path": "reference_results/tex/tokens_s1_architecture.dat",
+      "sha256": "ed6d88c137bc951ab46259b46b3ac90fe3f731ef6297215f59bf40a0892eb305"
+    },
+    {
+      "path": "reference_results/tex/tokens_s3_security.dat",
+      "sha256": "d75fd684f95fcbc27ce5b0e8c0fa84f51fc07d5bb126dee8ca58ab24ced3fd21"
+    },
+    {
+      "path": "reference_results/tex/tab_mutation.tex",
+      "sha256": "25ce9b7429a21288cae25ce36715495b0755bca589454fc55d664fc190417410"
+    },
+    {
+      "path": "reference_results/tex/tokens_s2_requirements.dat",
+      "sha256": "5efe9e7085e5508700f282bbb9de032bbcdd7fe088f53a070151d37c7c5aebf7"
+    },
+    {
+      "path": "reference_results/tex/scaling.dat",
+      "sha256": "4f7d09eebd29db58355ddaf610b349f5452c32cf0ae72e36d2f25ee6d776e150"
+    },
+    {
+      "path": "reference_results/rq2_tokens.json",
+      "sha256": "a37b2086bb173aafc25f2fa7b31b5c79520bff3aa917d196db380991eedd5645"
+    },
+    {
+      "path": "reference_results/rq3_mutation.json",
+      "sha256": "c5af0d96046c2941f9a9567b74eea0b507126a33f6faaedcbbb3f40c62227e09"
+    },
+    {
+      "path": "reference_results/rq2_scaling.json",
+      "sha256": "0f04a783e3495db007d8d14c24bebf4e7e735d1bcd82997c628059a91990dd28"
+    },
+    {
+      "path": "mldsi/protocol.mldsi",
+      "sha256": "1025044305a7d1ba6d09b4694ed450be856fa4674aa96752505b46fe987e9300"
+    },
+    {
+      "path": "analysis/pilot_diagnosis.py",
+      "sha256": "54fe076282ae65970b3b365a810bc9a6b47e7ad2dc1849358422a46b8989f6b2"
+    },
+    {
+      "path": "analysis/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "contextmlds/mutations.py",
+      "sha256": "539fa753c4ef6df61b84f0e8f88e88cf5f42a740d2421ec3f84fce7a9753171a"
+    },
+    {
+      "path": "contextmlds/notation.py",
+      "sha256": "35101fe09881c22de7e37b6d9640b0f246af36700d3fb3e02a832a35b0beee91"
+    },
+    {
+      "path": "contextmlds/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "contextmlds/mldsi.py",
+      "sha256": "303174253a99901da5add8ae74c2969cc3fd961ed1c5c3e402bd0cb7970b647f"
+    },
+    {
+      "path": "contextmlds/engine.py",
+      "sha256": "4bc82a0d4b8827596f1ac119bac1020ee67159035ffb623dcdace611e18d447e"
+    },
+    {
+      "path": "contextmlds/metamodel.py",
+      "sha256": "396e9a5d01129c69c229b7ca80209e16495c6499781140360ffc7e5963c82283"
+    }
+  ]
+}

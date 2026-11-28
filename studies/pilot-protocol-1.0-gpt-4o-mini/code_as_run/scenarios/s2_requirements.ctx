@@ -1,0 +1,172 @@
+TITLE: Iterative requirements refinement for a VR safety-training scene generator
+PROFILES: ctx.core@1.0
+
+### TURN 1
+USER: We want a tool that generates VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets.
+PATCH v0 -> v1
+ADD Source{ id:"S1", kind:"user_statement", title:"Product vision", trust:"high", turn:1, status:"active" }
+ADD Goal{ id:"G1", text:"Generate VR safety-training scenes for warehouse staff from text descriptions", status:"active" }
+ADD Claim{ id:"C1", key:"platform.engine", value:"Unity", text:"Scenes are built with the Unity engine.", confidence:"high", supportedBy:["S1"], status:"active" }
+ADD Claim{ id:"C2", key:"platform.device", value:"standalone headset", text:"Scenes run on standalone VR headsets.", confidence:"high", supportedBy:["S1"], status:"active" }
+
+### TURN 2
+USER: Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers.
+PATCH v1 -> v2
+ADD Source{ id:"S2", kind:"user_statement", title:"Performance and user profile", trust:"high", turn:2, status:"active" }
+ADD Constraint{ id:"K1", key:"performance.fps", value:">=72", text:"Scenes must render at 72 frames per second or more on the headset.", strength:"hard", source:"S2", status:"active" }
+ADD Claim{ id:"C3", key:"user.trainer_skill", value:"non-programmer", text:"Trainers using the tool are not programmers.", confidence:"high", supportedBy:["S2"], status:"active" }
+
+### TURN 3
+USER: A scene consists of a room, shelving, forklifts, pallets and hazards such as spills or blocked exits.
+PATCH v2 -> v3
+ADD Source{ id:"S3", kind:"user_statement", title:"Scene vocabulary", trust:"high", turn:3, status:"active" }
+ADD Concept{ id:"T1", term:"Hazard", definition:"A scene element that trainees must detect, for example a spill or a blocked exit.", status:"active" }
+ADD Claim{ id:"C4", key:"scene.element_types", value:"room, shelving, forklift, pallet, hazard", text:"Scenes are composed of rooms, shelving, forklifts, pallets and hazards.", confidence:"high", supportedBy:["S3"], status:"active" }
+LINK Claim("C4") uses Concept("T1")
+
+### TURN 4
+USER: Each scene should contain between three and five hazards.
+PATCH v3 -> v4
+ADD Source{ id:"S4", kind:"user_statement", title:"Hazard count", trust:"high", turn:4, status:"active" }
+ADD Claim{ id:"C5", key:"scene.hazard_count", value:"3-5", text:"Each scene contains three to five hazards.", confidence:"high", supportedBy:["S4"], status:"active" }
+
+### TURN 5
+USER: Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.
+PATCH v4 -> v5
+ADD Source{ id:"S5", kind:"user_statement", title:"Validation demand", trust:"high", turn:5, status:"active" }
+ADD Constraint{ id:"K2", key:"generation.validation", value:"automatic pre-check", text:"Generated scenes are validated automatically before release to trainers.", strength:"hard", source:"S5", status:"active" }
+ADD OpenQuestion{ id:"Q1", text:"Which checks define a valid object placement?", status:"open" }
+
+### TURN 6
+USER: Which checks would you propose?
+PATCH v5 -> v6
+ADD Source{ id:"S6", kind:"model_inference", title:"Assistant proposal of placement checks", trust:"medium", turn:6, status:"active" }
+ADD Claim{ id:"C6", key:"validation.checks", value:"collision-free, reachable, within room bounds", text:"Placements should be collision-free, reachable and within room bounds.", confidence:"medium", supportedBy:["S6"], status:"active" }
+LINK Claim("C6") addresses OpenQuestion("Q1")
+
+### TURN 7
+USER: Agreed on those three checks. The safety officer also says forklifts must keep 1.5 m clearance to pedestrian walkways.
+PATCH v6 -> v7
+ADD Source{ id:"S7", kind:"user_statement", title:"Safety officer input", trust:"high", turn:7, status:"active" }
+ADD Decision{ id:"D1", key:"validation.checks", value:"collision-free, reachable, within room bounds", rationale:"Covers the placement errors that make a scene unusable.", alternatives:["manual review only"], basedOn:["C6", "K2", "S7"], status:"confirmed" }
+UPDATE OpenQuestion{ id:"Q1", status:"resolved", resolvedBy:"D1" }
+ADD Constraint{ id:"K3", key:"safety.forklift_clearance", value:">=1.5m", text:"Forklifts keep at least 1.5 m clearance to pedestrian walkways.", strength:"hard", source:"S7", status:"active" }
+
+### TURN 8
+USER: Let us formalise all of this as requirements so that we can trace them in our backlog.
+PATCH v7 -> v8
+USE PROFILE ctx.req@1.0
+ADD Source{ id:"S8", kind:"user_statement", title:"Request to formalise requirements", trust:"high", turn:8, status:"active" }
+ADD Requirement{ id:"REQ1", text:"The tool shall generate Unity scenes for standalone headsets from text descriptions.", priority:"must", derivedFrom:["G1", "C1", "C2"], status:"accepted" }
+ADD Requirement{ id:"REQ2", text:"Generated scenes shall render at 72 fps or more on the target headset.", priority:"must", derivedFrom:["S2"], status:"accepted" }
+ADD Requirement{ id:"REQ3", text:"Each scene shall contain three to five hazards.", priority:"should", derivedFrom:["C5"], status:"accepted" }
+ADD Requirement{ id:"REQ4", text:"Scenes shall pass automatic placement checks before release.", priority:"must", derivedFrom:["S5", "C6"], status:"accepted" }
+ADD Requirement{ id:"REQ5", text:"Forklifts shall keep at least 1.5 m clearance to walkways.", priority:"must", derivedFrom:["S7"], status:"accepted" }
+LINK Decision("D1") satisfies Requirement("REQ4")
+
+### TURN 9
+USER: Trainers want to edit generated scenes in a simple form-based editor instead of in Unity.
+PATCH v8 -> v9
+ADD Source{ id:"S9", kind:"user_statement", title:"Editor wish of trainers", trust:"high", turn:9, status:"active" }
+ADD Requirement{ id:"REQ6", text:"Trainers shall be able to edit generated scenes in a form-based editor without Unity.", priority:"should", derivedFrom:["S9", "C3"], status:"proposed" }
+
+### TURN 10
+USER: Product management says three to five hazards is too few for advanced courses; allow up to eight hazards on the advanced level.
+PATCH v9 -> v10
+ADD Source{ id:"S10", kind:"user_statement", title:"Product management input", trust:"high", turn:10, status:"active" }
+ADD Claim{ id:"C7", key:"scene.hazard_count.advanced", value:"3-8", text:"Advanced-level scenes may contain up to eight hazards.", confidence:"medium", supportedBy:["S10"], status:"active" }
+ADD Requirement{ id:"REQ7", text:"Advanced-level scenes shall contain three to eight hazards.", priority:"should", derivedFrom:["C7"], status:"proposed" }
+LINK Requirement("REQ7") refines Requirement("REQ3")
+
+### TURN 11
+USER: The trainer team lead disagrees: according to their course evaluations, more than five hazards overwhelm trainees.
+PATCH v10 -> v11
+ADD Source{ id:"S11", kind:"document", title:"Course evaluation summary 2025", trust:"medium", turn:11, status:"active" }
+ADD Claim{ id:"C8", key:"scene.hazard_count.advanced", value:"3-5", text:"Course evaluations indicate that more than five hazards overwhelm trainees.", confidence:"medium", supportedBy:["S11"], status:"contested" }
+UPDATE Claim{ id:"C7", status:"contested" }
+LINK Claim("C8") contradicts Claim("C7")
+ADD OpenQuestion{ id:"Q2", text:"Should advanced-level scenes allow up to eight hazards?", status:"open" }
+
+### TURN 12
+USER: We will run a pilot. Until then, the advanced level is capped at six hazards.
+PATCH v11 -> v12
+ADD Source{ id:"S12", kind:"user_statement", title:"Pilot compromise", trust:"high", turn:12, status:"active" }
+ADD Decision{ id:"D2", key:"scene.hazard_count.advanced", value:"3-6 (pilot)", rationale:"Compromise until pilot results are available.", alternatives:["3-5", "3-8"], basedOn:["C7", "C8", "S12"], status:"confirmed" }
+LINK Decision("D2") addresses OpenQuestion("Q2")
+UPDATE Requirement{ id:"REQ7", text:"Advanced-level scenes shall contain three to six hazards during the pilot." }
+
+### TURN 13
+USER: We must also support a second headset model with a weaker GPU, and 72 fps must hold there as well.
+PATCH v12 -> v13
+ADD Source{ id:"S13", kind:"user_statement", title:"Second headset model", trust:"high", turn:13, status:"active" }
+ADD Claim{ id:"C9", key:"platform.device", value:"standalone headsets A and B", text:"Scenes run on two standalone headset models, A and B (weaker GPU).", confidence:"high", supportedBy:["S13"], status:"active" }
+LINK Claim("C9") supersedes Claim("C2")
+DEPRECATE Claim("C2") reason:"Extended to two headset models"
+LINK Claim("C9") supports Requirement("REQ2")
+
+### TURN 14
+USER: The performance test on headset B shows that complex warehouse scenes reach only 58 fps.
+PATCH v13 -> v14
+ADD Source{ id:"S14", kind:"tool_output", title:"Performance test headset B", ref:"perf-hsB.csv", trust:"high", turn:14, status:"active" }
+ADD Claim{ id:"C10", key:"performance.fps.headsetB", value:"58", text:"Complex scenes reach only 58 fps on headset B.", confidence:"high", supportedBy:["S14"], status:"active" }
+ADD OpenQuestion{ id:"Q3", text:"How can 72 fps be reached on headset B?", status:"open" }
+
+### TURN 15
+USER: Limit scenes on headset B to 150 dynamic objects and use baked lighting. That is decided.
+PATCH v14 -> v15
+ADD Source{ id:"S15", kind:"user_statement", title:"Performance decision", trust:"high", turn:15, status:"active" }
+ADD Decision{ id:"D3", key:"performance.headsetB_strategy", value:"max 150 dynamic objects and baked lighting", rationale:"Brings complex scenes on headset B back to the frame-rate target.", alternatives:["drop headset B", "reduce render resolution"], basedOn:["C10", "K1", "S15"], status:"confirmed" }
+UPDATE OpenQuestion{ id:"Q3", status:"resolved", resolvedBy:"D3" }
+LINK Decision("D3") satisfies Requirement("REQ2")
+
+### TURN 16
+USER: Pilot results are in: trainees handled six hazards well, but eight were too many.
+PATCH v15 -> v16
+ADD Source{ id:"S16", kind:"document", title:"Pilot evaluation report", trust:"high", turn:16, status:"active" }
+ADD Claim{ id:"C11", key:"scene.hazard_count.advanced", value:"3-6", text:"In the pilot, six hazards were handled well and eight were too many.", confidence:"high", supportedBy:["S16"], status:"active" }
+LINK Claim("C11") supersedes Claim("C7")
+LINK Claim("C11") supersedes Claim("C8")
+DEPRECATE Claim("C7") reason:"Refuted by pilot results"
+DEPRECATE Claim("C8") reason:"Superseded by pilot results"
+ADD Decision{ id:"D4", key:"scene.hazard_count.advanced", value:"3-6", rationale:"Pilot evidence supports six hazards as the upper bound.", alternatives:["3-8"], basedOn:["C11", "S16"], status:"confirmed" }
+LINK Decision("D4") supersedes Decision("D2")
+DEPRECATE Decision("D2") reason:"Pilot finished"
+UPDATE OpenQuestion{ id:"Q2", status:"resolved", resolvedBy:"D4" }
+UPDATE Requirement{ id:"REQ7", text:"Advanced-level scenes shall contain three to six hazards.", status:"accepted" }
+
+### TURN 17
+USER: The form-based editor is approved for the first release.
+PATCH v16 -> v17
+ADD Source{ id:"S17", kind:"user_statement", title:"Editor approval", trust:"high", turn:17, status:"active" }
+UPDATE Requirement{ id:"REQ6", status:"accepted" }
+ADD Decision{ id:"D5", key:"editor.type", value:"form-based web editor", rationale:"Trainers are not programmers and should not need Unity.", alternatives:["Unity editor plug-in"], basedOn:["C3", "REQ6", "S17"], status:"confirmed" }
+LINK Decision("D5") satisfies Requirement("REQ6")
+
+### TURN 18
+USER: Legal requires that no real employee faces or names appear in any scene.
+PATCH v17 -> v18
+ADD Source{ id:"S18", kind:"user_statement", title:"Legal requirement", trust:"high", turn:18, status:"active" }
+ADD Constraint{ id:"K4", key:"privacy.personal_data", value:"none in scenes", text:"Scenes contain no real employee faces or names.", strength:"hard", source:"S18", status:"active" }
+ADD Requirement{ id:"REQ8", text:"Scenes shall not contain real employee faces or names.", priority:"must", derivedFrom:["S18"], status:"accepted" }
+
+### TURN 19
+USER: Which requirements are not yet covered by a decision?
+PATCH v18 -> v19
+ADD OpenQuestion{ id:"Q4", text:"How is REQ8 (no real faces or names) enforced during generation?", status:"open" }
+
+### TURN 20
+USER: Use only synthetic avatars from our asset library. Done.
+PATCH v19 -> v20
+ADD Source{ id:"S19", kind:"user_statement", title:"Avatar decision", trust:"high", turn:20, status:"active" }
+ADD Decision{ id:"D6", key:"privacy.avatar_source", value:"synthetic avatars from the asset library", rationale:"Avoids personal data in scenes by construction.", alternatives:["face blurring"], basedOn:["K4", "REQ8", "S19"], status:"confirmed" }
+LINK Decision("D6") satisfies Requirement("REQ8")
+UPDATE OpenQuestion{ id:"Q4", status:"resolved", resolvedBy:"D6" }
+
+PROBE 12 | How many hazards may an advanced-level scene contain? | 6 ; pilot
+PROBE 20 | How many hazards may an advanced-level scene contain? | 3\s*(-|to|–)\s*6
+PROBE 20 | How many hazards may a standard scene contain? | 3\s*(-|to|–)\s*5
+PROBE 20 | Which frame rate must scenes achieve? | 72
+PROBE 20 | How is the frame rate on headset B achieved? | 150 ; bak
+PROBE 20 | Which editor do trainers use? | form
+PROBE 20 | What clearance must forklifts keep? | 1[.,]5\s*m
+PROBE 20 | How is the privacy requirement implemented? | synthetic

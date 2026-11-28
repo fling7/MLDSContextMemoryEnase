@@ -1,0 +1,171 @@
+TITLE: Document-grounded threat analysis of a telematics gateway ECU
+PROFILES: ctx.core@1.0, ctx.sec@1.0
+
+### TURN 1
+USER: We need a threat analysis for our telematics gateway ECU. I am attaching the item definition.
+PATCH v0 -> v1
+ADD Source{ id:"S1", kind:"user_statement", title:"Analysis request", trust:"high", turn:1, status:"active" }
+ADD Source{ id:"S2", kind:"document", title:"Item definition TGW v1.3", ref:"TGW-item-def-1.3.pdf", trust:"high", turn:1, status:"active" }
+ADD Goal{ id:"G1", text:"Threat analysis and risk assessment for the telematics gateway ECU", status:"active" }
+ADD Asset{ id:"A1", name:"Firmware image", property:"integrity", status:"active" }
+ADD Asset{ id:"A2", name:"Vehicle CAN messages", property:"integrity", status:"active" }
+ADD Asset{ id:"A3", name:"Customer location data", property:"confidentiality", status:"active" }
+ADD Claim{ id:"C1", key:"tgw.interfaces", value:"LTE, CAN, debug UART", text:"The item definition lists an LTE modem, two CAN channels and a debug UART.", confidence:"high", supportedBy:["S2"], status:"active" }
+
+### TURN 2
+USER: The item definition says that the debug UART is disabled in production units.
+PATCH v1 -> v2
+ADD Claim{ id:"C2", key:"tgw.debug_uart", value:"disabled in production", text:"According to the item definition the debug UART is disabled in production units.", confidence:"high", supportedBy:["S2"], status:"active" }
+
+### TURN 3
+USER: Identify threats for the firmware update path.
+PATCH v2 -> v3
+ADD Source{ id:"S3", kind:"model_inference", title:"Assistant threat identification for the update path", trust:"medium", turn:3, status:"active" }
+ADD Threat{ id:"TH1", text:"Malicious firmware installed via a spoofed OTA update server", targets:["A1"], feasibility:"medium", basedOn:["C1", "S3"], status:"open" }
+ADD Threat{ id:"TH2", text:"Firmware downgrade to a vulnerable version", targets:["A1"], feasibility:"medium", basedOn:["S3"], status:"open" }
+
+### TURN 4
+USER: OTA packages are signed with ECDSA P-256 and the bootloader verifies the signatures. See the security concept document.
+PATCH v3 -> v4
+ADD Source{ id:"S4", kind:"document", title:"Security concept TGW", ref:"TGW-sec-concept-0.9.pdf", trust:"high", turn:4, status:"active" }
+ADD Claim{ id:"C3", key:"ota.signature", value:"ECDSA P-256 verified by bootloader", text:"OTA packages are ECDSA P-256 signed and verified by the bootloader.", confidence:"high", supportedBy:["S4"], status:"active" }
+ADD Control{ id:"CT1", text:"Bootloader verification of OTA package signatures", mitigates:["TH1"], status:"proposed" }
+UPDATE Control{ id:"CT1", status:"implemented" }
+UPDATE Threat{ id:"TH1", status:"mitigated", feasibility:"low" }
+
+### TURN 5
+USER: Is downgrade protection in place?
+PATCH v4 -> v5
+ADD OpenQuestion{ id:"Q1", text:"Does the bootloader enforce anti-rollback with a monotonic version counter?", status:"open" }
+
+### TURN 6
+USER: The security concept says yes: a monotonic counter in OTP fuses.
+PATCH v5 -> v6
+ADD Claim{ id:"C4", key:"ota.anti_rollback", value:"monotonic counter in OTP fuses", text:"The bootloader enforces anti-rollback using a monotonic counter in OTP fuses.", confidence:"high", supportedBy:["S4"], status:"active" }
+ADD Control{ id:"CT2", text:"Anti-rollback counter in OTP fuses", mitigates:["TH2"], status:"proposed" }
+UPDATE Control{ id:"CT2", status:"implemented" }
+UPDATE Threat{ id:"TH2", status:"mitigated" }
+UPDATE OpenQuestion{ id:"Q1", status:"resolved", resolvedBy:"C4" }
+
+### TURN 7
+USER: Now the CAN side: could a compromised gateway inject messages into the powertrain bus?
+PATCH v6 -> v7
+ADD Source{ id:"S5", kind:"model_inference", title:"Assistant analysis of CAN injection", trust:"medium", turn:7, status:"active" }
+ADD Threat{ id:"TH3", text:"Injection of forged CAN frames into the powertrain domain from a compromised gateway", targets:["A2"], feasibility:"medium", basedOn:["C1", "S5"], status:"open" }
+ADD OpenQuestion{ id:"Q2", text:"Is the powertrain CAN separated by a central gateway with filtering?", status:"open" }
+
+### TURN 8
+USER: The vehicle architecture specification says the TGW connects only to the infotainment CAN, and a central gateway filters all traffic towards the powertrain.
+PATCH v7 -> v8
+ADD Source{ id:"S6", kind:"document", title:"E/E architecture specification", ref:"EEA-spec-4.2.pdf", trust:"high", turn:8, status:"active" }
+ADD Claim{ id:"C5", key:"tgw.can_domains", value:"infotainment CAN only", text:"The TGW is connected only to the infotainment CAN.", confidence:"high", supportedBy:["S6"], status:"active" }
+ADD Claim{ id:"C6", key:"cgw.filtering", value:"whitelist filtering towards powertrain", text:"A central gateway applies whitelist filtering to traffic towards the powertrain.", confidence:"high", supportedBy:["S6"], status:"active" }
+UPDATE Threat{ id:"TH3", feasibility:"low" }
+UPDATE OpenQuestion{ id:"Q2", status:"resolved", resolvedBy:"C6" }
+
+### TURN 9
+USER: Privacy: location data is sent to the backend every 30 seconds.
+PATCH v8 -> v9
+ADD Source{ id:"S7", kind:"user_statement", title:"Telemetry behaviour", trust:"high", turn:9, status:"active" }
+ADD Claim{ id:"C7", key:"telemetry.location_interval", value:"30s", text:"Location data is sent to the backend every 30 seconds.", confidence:"high", supportedBy:["S7"], status:"active" }
+ADD Threat{ id:"TH4", text:"Eavesdropping on location data on the LTE link", targets:["A3"], feasibility:"medium", basedOn:["C7"], status:"open" }
+
+### TURN 10
+USER: The LTE link uses TLS 1.3 with server authentication only.
+PATCH v9 -> v10
+ADD Source{ id:"S8", kind:"user_statement", title:"Backend team input on transport security", trust:"medium", turn:10, status:"active" }
+ADD Claim{ id:"C8", key:"lte.tls", value:"TLS 1.3, server authentication only", text:"The backend connection uses TLS 1.3 with server authentication only.", confidence:"medium", supportedBy:["S8"], status:"active" }
+ADD Control{ id:"CT3", text:"TLS 1.3 for the backend connection", mitigates:["TH4"], status:"proposed" }
+UPDATE Control{ id:"CT3", status:"implemented" }
+UPDATE Threat{ id:"TH4", status:"mitigated" }
+ADD Threat{ id:"TH5", text:"Impersonation of the TGW towards the backend due to missing client authentication", targets:["A3"], feasibility:"medium", basedOn:["C8"], status:"open" }
+
+### TURN 11
+USER: Decide: add mutual TLS with device certificates provisioned at end-of-line.
+PATCH v10 -> v11
+ADD Source{ id:"S9", kind:"user_statement", title:"Client authentication decision", trust:"high", turn:11, status:"active" }
+ADD Decision{ id:"D1", key:"backend.client_auth", value:"mTLS with EOL-provisioned device certificates", rationale:"Server-only TLS allows impersonation of the TGW (TH5).", alternatives:["API key per device"], basedOn:["TH5", "C8", "S9"], status:"confirmed" }
+ADD Control{ id:"CT4", text:"Mutual TLS with device certificates", mitigates:["TH5"], status:"proposed" }
+
+### TURN 12
+USER: The penetration test report is in. The testers found an active debug UART console on production samples.
+PATCH v11 -> v12
+ADD Source{ id:"S10", kind:"document", title:"Penetration test report Q1/2026", ref:"pentest-2026Q1.pdf", trust:"high", turn:12, status:"active" }
+ADD Claim{ id:"C9", key:"tgw.debug_uart", value:"active on production samples", text:"The penetration test found an active debug UART console on production samples.", confidence:"high", supportedBy:["S10"], status:"contested" }
+UPDATE Claim{ id:"C2", status:"contested" }
+LINK Claim("C9") contradicts Claim("C2")
+ADD Threat{ id:"TH6", text:"Firmware extraction and manipulation via the debug UART", targets:["A1"], feasibility:"high", basedOn:["C9"], status:"open" }
+ADD OpenQuestion{ id:"Q3", text:"Is the debug UART active in all production units or only in samples?", status:"open" }
+
+### TURN 13
+USER: Manufacturing confirms that the fuse disabling the UART was not blown on the first production batch.
+PATCH v12 -> v13
+ADD Source{ id:"S11", kind:"user_statement", title:"Manufacturing confirmation", trust:"high", turn:13, status:"active" }
+UPDATE Claim{ id:"C9", status:"active", supportedBy:["S10", "S11"] }
+DEPRECATE Claim("C2") reason:"Refuted by the penetration test and manufacturing"
+UPDATE OpenQuestion{ id:"Q3", status:"resolved", resolvedBy:"C9" }
+
+### TURN 14
+USER: Decide: blow the UART fuse at end-of-line for all new units and disable the console in software for the first batch.
+PATCH v13 -> v14
+ADD Source{ id:"S12", kind:"user_statement", title:"UART mitigation decision", trust:"high", turn:14, status:"active" }
+ADD Decision{ id:"D2", key:"debug_uart.mitigation", value:"EOL fuse and software console lock for the first batch", rationale:"Closes TH6 for new units and for the units already shipped.", alternatives:["accept the risk"], basedOn:["TH6", "C9", "S12"], status:"confirmed" }
+ADD Control{ id:"CT5", text:"Blow the UART-disable fuse at end-of-line; software console lock for the first batch", mitigates:["TH6"], status:"proposed" }
+
+### TURN 15
+USER: Implementation status: mutual TLS is rolled out and the fuse step has been added to end-of-line.
+PATCH v14 -> v15
+ADD Source{ id:"S13", kind:"user_statement", title:"Implementation status", trust:"high", turn:15, status:"active" }
+UPDATE Control{ id:"CT4", status:"implemented" }
+UPDATE Threat{ id:"TH5", status:"mitigated" }
+UPDATE Control{ id:"CT5", status:"implemented" }
+UPDATE Threat{ id:"TH6", status:"mitigated", feasibility:"low" }
+
+### TURN 16
+USER: New information: the backend team now wants location updates every 5 seconds for a fleet feature.
+PATCH v15 -> v16
+ADD Source{ id:"S14", kind:"user_statement", title:"Fleet feature request", trust:"medium", turn:16, status:"active" }
+ADD Claim{ id:"C10", key:"telemetry.location_interval", value:"5s", text:"Location data shall be sent every 5 seconds for the fleet feature.", confidence:"medium", supportedBy:["S14"], status:"active" }
+LINK Claim("C10") supersedes Claim("C7")
+DEPRECATE Claim("C7") reason:"Interval changed for the fleet feature"
+ADD OpenQuestion{ id:"Q4", text:"Does a 5-second location interval require a renewed privacy assessment?", status:"open" }
+
+### TURN 17
+USER: The privacy officer says yes, and data must be minimised: location is only sent while a fleet trip is active.
+PATCH v16 -> v17
+ADD Source{ id:"S15", kind:"user_statement", title:"Privacy officer statement", trust:"high", turn:17, status:"active" }
+ADD Constraint{ id:"K1", key:"telemetry.location_scope", value:"only during active fleet trips", text:"Location data is only transmitted while a fleet trip is active.", strength:"hard", source:"S15", status:"active" }
+UPDATE OpenQuestion{ id:"Q4", status:"resolved", resolvedBy:"K1" }
+
+### TURN 18
+USER: Rate the overall residual risk for the firmware asset.
+PATCH v17 -> v18
+ADD Source{ id:"S16", kind:"model_inference", title:"Assistant residual risk rating", trust:"medium", turn:18, status:"active" }
+ADD Claim{ id:"C11", key:"risk.firmware.residual", value:"low", text:"With signature verification, anti-rollback and the UART fuse, the residual risk for firmware integrity is low.", confidence:"medium", supportedBy:["S16"], status:"active" }
+
+### TURN 19
+USER: A researcher just published a fault-injection bypass for the secure boot of our MCU family.
+PATCH v18 -> v19
+ADD Source{ id:"S17", kind:"document", title:"Public advisory on secure-boot glitching", ref:"advisory-2026-17", trust:"medium", turn:19, status:"active" }
+ADD Threat{ id:"TH7", text:"Secure-boot bypass by voltage glitching with physical access", targets:["A1"], feasibility:"low", basedOn:["S17"], status:"open" }
+ADD Claim{ id:"C12", key:"risk.firmware.residual", value:"medium", text:"The published glitching attack raises the residual risk for firmware integrity.", confidence:"medium", supportedBy:["S17"], status:"contested" }
+UPDATE Claim{ id:"C11", status:"contested" }
+LINK Claim("C12") contradicts Claim("C11")
+
+### TURN 20
+USER: Accept TH7 as a residual risk because it requires physical access and expensive equipment, and document that.
+PATCH v19 -> v20
+ADD Source{ id:"S18", kind:"user_statement", title:"Risk acceptance", trust:"high", turn:20, status:"active" }
+UPDATE Threat{ id:"TH7", status:"accepted" }
+ADD Decision{ id:"D3", key:"risk.th7", value:"accept", rationale:"The attack requires physical access and specialised equipment.", alternatives:["hardware redesign"], basedOn:["TH7", "C12", "S18"], status:"confirmed" }
+DEPRECATE Claim("C11") reason:"Superseded by C12 after the advisory"
+UPDATE Claim{ id:"C12", status:"active" }
+
+PROBE 11 | Is the debug UART disabled in production units? | (yes|disabled)
+PROBE 20 | Is the debug UART disabled in production units? | (not|active)
+PROBE 20 | Which threat is still open? | (TH3|CAN)
+PROBE 20 | How is impersonation of the TGW towards the backend mitigated? | (mutual TLS|mTLS) ; certificate
+PROBE 20 | When may location data be transmitted, and how often? | 5\s*(s|sec) ; trip
+PROBE 20 | What is the residual risk for firmware integrity? | medium
+PROBE 20 | How is a firmware downgrade prevented? | (counter|rollback)
+PROBE 20 | Which risk was accepted? | (glitch|TH7)

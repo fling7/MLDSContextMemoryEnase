@@ -1,0 +1,41 @@
+ContextMLDS – Ergebnisse der echten Modellstudie (25.11.2026)
+
+Modell: gpt-4o-mini über die OpenAI API; Temperatur 0,2.
+Drei Szenarien × fünf Bedingungen × drei Seeds (1001–1003).
+45 vollständige Durchläufe, 900 Dialogschritte, 390 Prüffragen.
+Alle 45 Durchläufe wurden anhand der echten Antwortprotokolle exakt nachgerechnet.
+
+Bedingung | Prüffragen korrekt | Trefferquote | Gültige finale Patches | Reparaturaufrufe
+----------|-------------------|-------------|-----------------------|-----------------
+history | 62/78 | 79,5 % | nicht erhoben | 0
+nl_summary | 65/78 | 83,3 % | nicht erhoben | 0
+adhoc_json | 63/78 | 80,8 % | nicht erhoben | 0
+ctx_inwindow | 60/78 | 76,9 % | 6/180 (3,3 %) | 0
+ctx_gatekeeper | 58/78 | 74,4 % | 22/180 (12,2 %) | 338
+
+Tokenverbrauch einschließlich Prüffragen und Reparaturen:
+  history: 1,483,935 Eingabe-Token, 84,181 Ausgabe-Token, 258 abgeschlossene API-Aufrufe.
+  nl_summary: 102,368 Eingabe-Token, 114,535 Ausgabe-Token, 258 abgeschlossene API-Aufrufe.
+  adhoc_json: 165,196 Eingabe-Token, 176,483 Ausgabe-Token, 258 abgeschlossene API-Aufrufe.
+  ctx_inwindow: 1,033,184 Eingabe-Token, 33,018 Ausgabe-Token, 258 abgeschlossene API-Aufrufe.
+  ctx_gatekeeper: 10,816,999 Eingabe-Token, 229,105 Ausgabe-Token, 596 abgeschlossene API-Aufrufe.
+
+Zuverlässigkeit der Selbstprüfung:
+  ctx_inwindow: Übereinstimmung mit Validator 12,2 %; 158 fälschliche PASS-Angaben bei 180 geprüften Versuchen.
+  ctx_gatekeeper: Übereinstimmung mit Validator 23,9 %; 394 fälschliche PASS-Angaben bei 518 geprüften Versuchen.
+
+5 Antworten erreichten 16.384 Ausgabe-Token; lange Wiederholungen
+traten in Gatekeeper-Reparaturen auf. Sie wurden nicht aus der Auswertung entfernt.
+Die Tokenzahlen beziehen sich auf protokollierte Antworten, nicht auf eine API-Abrechnung.
+
+Einordnung:
+Die Trefferquote verwendet die unveränderten Regex-Prüfmuster des Original-Harness.
+Sie ist keine unabhängige menschliche Bewertung der Antwortqualität. Formale
+Patch-Gültigkeit sagt zudem nichts über Vollständigkeit und Wahrheit des Inhalts aus.
+Die Ergebnisse sind eine deskriptive Pilotstudie mit einem Modell; sie belegen
+keine allgemeine Überlegenheit einer Bedingung.
+
+Die Datei results/llm_study.jsonl enthält die angeforderten Einzelergebnisse.
+Methodik, Wiederaufnahme und Grenzen: STUDIENPROTOKOLL.txt.
+Rohantworten und Anfragen: logs/transcripts/. Aggregation: results/summary.json.
+Es wurde kein lokales Modell installiert. Der API-Schlüssel ist nicht enthalten.

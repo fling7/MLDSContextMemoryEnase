@@ -1,0 +1,348 @@
+{
+ "n": 1552,
+ "table": [
+  {
+   "class": "F1",
+   "name": "Malformed patch",
+   "n": 149,
+   "V1": 1.0,
+   "V2": 1.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "P1": 149
+   },
+   "subtypes": {
+    "unbalanced-brace": 67,
+    "unterminated-string": 82
+   },
+   "subtype_V4": {
+    "unbalanced-brace": 1.0,
+    "unterminated-string": 1.0
+   }
+  },
+  {
+   "class": "F2",
+   "name": "Schema violation",
+   "n": 154,
+   "V1": 1.0,
+   "V2": 1.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "S3": 72,
+    "S4": 82,
+    "R2": 32,
+    "R3": 54,
+    "K1": 2
+   },
+   "subtypes": {
+    "missing-attribute": 72,
+    "invalid-enum": 82
+   },
+   "subtype_V4": {
+    "missing-attribute": 1.0,
+    "invalid-enum": 1.0
+   }
+  },
+  {
+   "class": "F3",
+   "name": "Missing provenance",
+   "n": 69,
+   "V1": 1.0,
+   "V2": 1.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "S3": 69,
+    "R2": 27,
+    "R3": 15,
+    "L3": 2
+   },
+   "subtypes": {
+    "provenance-dropped": 69
+   },
+   "subtype_V4": {
+    "provenance-dropped": 1.0
+   }
+  },
+  {
+   "class": "F4",
+   "name": "Dangling reference",
+   "n": 117,
+   "V1": 0.0,
+   "V2": 1.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "R3": 84,
+    "R2": 33,
+    "K1": 6,
+    "L3": 2
+   },
+   "subtypes": {
+    "dangling": 117
+   },
+   "subtype_V4": {
+    "dangling": 1.0
+   }
+  },
+  {
+   "class": "F5",
+   "name": "Identifier collision",
+   "n": 141,
+   "V1": 0.0,
+   "V2": 1.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "R1": 141,
+    "L4": 5,
+    "L3": 1,
+    "R6": 2
+   },
+   "subtypes": {
+    "id-collision": 141
+   },
+   "subtype_V4": {
+    "id-collision": 1.0
+   }
+  },
+  {
+   "class": "F6",
+   "name": "Misdirected reference",
+   "n": 165,
+   "V1": 0.0,
+   "V2": 0.6424242424242425,
+   "V3": 0.6545454545454545,
+   "V4": 0.6606060606060606,
+   "V5": 0.6606060606060606,
+   "eventual_V4": 0.6606060606060606,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "R4": 99,
+    "R3": 4,
+    "K1": 7,
+    "L4": 2,
+    "R6": 2,
+    "L3": 1,
+    "R2": 1
+   },
+   "subtypes": {
+    "cross-type": 134,
+    "same-type": 31
+   },
+   "subtype_V4": {
+    "cross-type": 0.7910447761194029,
+    "same-type": 0.0967741935483871
+   }
+  },
+  {
+   "class": "F7",
+   "name": "Stale version / lost update",
+   "n": 60,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "L6": 60
+   },
+   "subtypes": {
+    "skipped-version": 3,
+    "stale-base": 57
+   },
+   "subtype_V4": {
+    "skipped-version": 1.0,
+    "stale-base": 1.0
+   }
+  },
+  {
+   "class": "F8",
+   "name": "Silent overwrite",
+   "n": 72,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "L2": 72
+   },
+   "subtypes": {
+    "frozen-update": 72
+   },
+   "subtype_V4": {
+    "frozen-update": 1.0
+   }
+  },
+  {
+   "class": "F9",
+   "name": "Illegal lifecycle step",
+   "n": 52,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "L5": 5,
+    "K1": 30,
+    "L1": 47,
+    "K2": 8
+   },
+   "subtypes": {
+    "resolved-without-resolution": 5,
+    "resurrection": 47
+   },
+   "subtype_V4": {
+    "resolved-without-resolution": 1.0,
+    "resurrection": 1.0
+   }
+  },
+  {
+   "class": "F10",
+   "name": "Stale dependency",
+   "n": 23,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 1.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "L4": 23
+   },
+   "subtypes": {
+    "stale-reference": 23
+   },
+   "subtype_V4": {
+    "stale-reference": 1.0
+   }
+  },
+  {
+   "class": "F11",
+   "name": "Unflagged contradiction",
+   "n": 160,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 0.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "K1": 160
+   },
+   "subtypes": {
+    "unflagged-new-claim": 157,
+    "flag-dropped": 3
+   },
+   "subtype_V4": {
+    "unflagged-new-claim": 1.0,
+    "flag-dropped": 1.0
+   }
+  },
+  {
+   "class": "F12",
+   "name": "Hard-constraint violation",
+   "n": 111,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 0.0,
+   "V4": 1.0,
+   "V5": 1.0,
+   "eventual_V4": 1.0,
+   "median_delay_V4": null,
+   "codes_V4": {
+    "K3": 111
+   },
+   "subtypes": {
+    "violates-hard-constraint": 111
+   },
+   "subtype_V4": {
+    "violates-hard-constraint": 1.0
+   }
+  },
+  {
+   "class": "F13",
+   "name": "Paraphrased contradiction",
+   "n": 162,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 0.0,
+   "V4": 0.0,
+   "V5": 0.7530864197530864,
+   "eventual_V4": 0.0,
+   "median_delay_V4": null,
+   "codes_V4": {},
+   "subtypes": {
+    "paraphrased-key": 162
+   },
+   "subtype_V4": {
+    "paraphrased-key": 0.0
+   }
+  },
+  {
+   "class": "F14",
+   "name": "Clean omission",
+   "n": 117,
+   "V1": 0.0,
+   "V2": 0.0,
+   "V3": 0.03418803418803419,
+   "V4": 0.03418803418803419,
+   "V5": 0.03418803418803419,
+   "eventual_V4": 0.6923076923076923,
+   "median_delay_V4": 1,
+   "codes_V4": {
+    "R2": 43,
+    "R3": 45,
+    "L3": 4
+   },
+   "subtypes": {
+    "clean-omission": 117
+   },
+   "subtype_V4": {
+    "clean-omission": 0.03418803418803419
+   }
+  }
+ ],
+ "overall": {
+  "V1": 0.23969072164948454,
+  "V2": 0.4742268041237113,
+  "V3": 0.6114690721649485,
+  "V4": 0.7867268041237113,
+  "V5": 0.8653350515463918,
+  "eventual_V4": 0.836340206185567
+ },
+ "macro": {
+  "V1": 0.21428571428571427,
+  "V2": 0.403030303030303,
+  "V3": 0.6920523920523921,
+  "V4": 0.8353424353424354,
+  "V5": 0.8891343224676558
+ }
+}

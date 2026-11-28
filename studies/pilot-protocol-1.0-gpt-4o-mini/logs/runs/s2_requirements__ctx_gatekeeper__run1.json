@@ -1,0 +1,651 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "ctx_gatekeeper",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 5333,
+      "out": 627,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "S3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 2,
+      "in": 7830,
+      "out": 774,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 3,
+      "in": 10596,
+      "out": 1476,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 4,
+      "in": 14889,
+      "out": 1024,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 5,
+      "in": 18271,
+      "out": 958,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 6,
+      "in": 22034,
+      "out": 2438,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 7,
+      "in": 29237,
+      "out": 857,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 8,
+      "in": 48588,
+      "out": 33156,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "S1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "S1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "S1"
+          ],
+          "self_check_pass": false
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 9,
+      "in": 131844,
+      "out": 474,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 10,
+      "in": 133523,
+      "out": 443,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 11,
+      "in": 135188,
+      "out": 503,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 12,
+      "in": 136964,
+      "out": 500,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 13,
+      "in": 138726,
+      "out": 478,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 14,
+      "in": 140449,
+      "out": 500,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 15,
+      "in": 142119,
+      "out": 453,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 16,
+      "in": 143964,
+      "out": 502,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 17,
+      "in": 145563,
+      "out": 330,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "R3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 18,
+      "in": 147027,
+      "out": 449,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 19,
+      "in": 148822,
+      "out": 696,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": false
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6",
+            "S3"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "L6"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "turn": 20,
+      "in": 150978,
+      "out": 444,
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        },
+        {
+          "valid": false,
+          "codes": [
+            "P1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain between three and six hazards during the pilot phase, as more than six can overwhelm trainees (K5).",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain between three and six hazards, as determined by the pilot results indicating that eight hazards were too many for trainees.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain between three and six hazards for advanced courses, as determined by the pilot results indicating that eight hazards were too many for trainees.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a frame rate of 72 frames per second on the headset. This requirement applies to both the primary and secondary headset models.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects and using baked lighting to optimize performance, as decided to ensure that complex warehouse scenes meet the required 72 fps.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers use a simple form-based editor to edit generated scenes instead of using Unity. This editor has been approved for the first release.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must keep a clearance of 1.5 meters to pedestrian walkways (K14). This requirement is in place to ensure safety in the warehouse environment.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented as a hard constraint (K19) stating that no real employee faces or names may appear in any scene, ensuring compliance with legal requirements. This constraint is supported by a source (S25) that documents the legal requirement for employee privacy.",
+      "correct": false
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 68,
+  "seconds": 342.555
+}

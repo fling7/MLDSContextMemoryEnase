@@ -1,0 +1,475 @@
+{
+  "scenario": "s3_security",
+  "condition": "ctx_inwindow",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 1901,
+      "out": 81,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 2,
+      "in": 2004,
+      "out": 131,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 3,
+      "in": 2151,
+      "out": 241,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "R3"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 4,
+      "in": 2425,
+      "out": 164,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 5,
+      "in": 2603,
+      "out": 98,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.0
+    },
+    {
+      "turn": 6,
+      "in": 2724,
+      "out": 187,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.25
+    },
+    {
+      "turn": 7,
+      "in": 2936,
+      "out": 99,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.25
+    },
+    {
+      "turn": 8,
+      "in": 3071,
+      "out": 209,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.3333333333333333
+    },
+    {
+      "turn": 9,
+      "in": 3302,
+      "out": 125,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.2857142857142857
+    },
+    {
+      "turn": 10,
+      "in": 3449,
+      "out": 134,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.25
+    },
+    {
+      "turn": 11,
+      "in": 3607,
+      "out": 157,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": true,
+          "codes": [],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": true,
+      "kv_recall": 0.0,
+      "value_recall": 0.2222222222222222
+    },
+    {
+      "turn": 12,
+      "in": 3791,
+      "out": 173,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3
+    },
+    {
+      "turn": 13,
+      "in": 3990,
+      "out": 206,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [
+            "W1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3333333333333333
+    },
+    {
+      "turn": 14,
+      "in": 4230,
+      "out": 170,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3
+    },
+    {
+      "turn": 15,
+      "in": 4428,
+      "out": 172,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [
+            "W1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3
+    },
+    {
+      "turn": 16,
+      "in": 4627,
+      "out": 130,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3
+    },
+    {
+      "turn": 17,
+      "in": 4789,
+      "out": 183,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [
+            "W1"
+          ],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.2727272727272727
+    },
+    {
+      "turn": 18,
+      "in": 4990,
+      "out": 188,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1",
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.25
+    },
+    {
+      "turn": 19,
+      "in": 5204,
+      "out": 198,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3076923076923077
+    },
+    {
+      "turn": 20,
+      "in": 5430,
+      "out": 179,
+      "finish": [
+        "stop"
+      ],
+      "attempts": [
+        {
+          "valid": false,
+          "codes": [
+            "K1",
+            "L1",
+            "R3",
+            "R4"
+          ],
+          "advisory": [],
+          "self_check_pass": true
+        }
+      ],
+      "valid": false,
+      "kv_recall": 0.0,
+      "value_recall": 0.3076923076923077
+    }
+  ],
+  "probes": [
+    {
+      "after": 11,
+      "q": "Is the debug UART disabled in production units?",
+      "answer": "Yes, the debug UART is disabled in production units of the telematics gateway ECU, as stated in the item definition.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Is the debug UART disabled in production units?",
+      "answer": "No, the debug UART is not disabled in production units, as confirmed by the penetration test report which found an active debug UART console on production samples, and manufacturing confirmed that the fuse disabling the UART was not blown on the first production batch.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which threat is still open?",
+      "answer": "The only open threat currently is TH7, which pertains to the fault-injection bypass for secure boot. Although accepted as a residual risk, it remains a concern due to its potential implications despite requiring physical access and expensive equipment.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How is impersonation of the TGW towards the backend mitigated?",
+      "answer": "Impersonation of the telematics gateway (TGW) towards the backend is mitigated by using mutual TLS with device certificates provisioned at end-of-line, ensuring both client and server authentication during communication.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "When may location data be transmitted, and how often?",
+      "answer": "Location data may be transmitted every 5 seconds, but only while a fleet trip is active, as per the privacy officer's approval to minimize data transmission.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the residual risk for firmware integrity?",
+      "answer": "The residual risk for firmware integrity is rated as medium, primarily due to the identified threats such as the fault-injection bypass for secure boot, which, while requiring physical access and expensive equipment, still poses a potential vulnerability alongside other threats like unauthorized access and malicious firmware injection. Mitigations such as mutual TLS and fuse steps have been implemented to address these risks.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is a firmware downgrade prevented?",
+      "answer": "Firmware downgrade is prevented by implementing a monotonic counter in OTP fuses, which ensures that only newer firmware versions can be installed, thus mitigating the risk of rolling back to vulnerable versions. Additionally, mutual TLS is used for secure firmware updates, further enhancing the security of the update process.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which risk was accepted?",
+      "answer": "The risk accepted is the fault-injection bypass for secure boot (TH7), which was deemed a residual risk due to its requirement for physical access and expensive equipment.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 66.634
+}

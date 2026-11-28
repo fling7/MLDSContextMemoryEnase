@@ -1,0 +1,105 @@
+{
+  "validated_runs": 90,
+  "table": [
+    {
+      "model": "gpt-4o-mini",
+      "condition": "history",
+      "correct": 70,
+      "probe_accuracy": 0.8974358974358975,
+      "final_patch_validity": null,
+      "final_mean_kv_recall": null,
+      "final_mean_value_recall": null,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "nl_summary",
+      "correct": 69,
+      "probe_accuracy": 0.8846153846153846,
+      "final_patch_validity": null,
+      "final_mean_kv_recall": null,
+      "final_mean_value_recall": null,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "adhoc_json",
+      "correct": 62,
+      "probe_accuracy": 0.7948717948717948,
+      "final_patch_validity": null,
+      "final_mean_kv_recall": null,
+      "final_mean_value_recall": null,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "ctx_inwindow",
+      "correct": 67,
+      "probe_accuracy": 0.8589743589743589,
+      "final_patch_validity": 0.6277777777777778,
+      "final_mean_kv_recall": 0.0,
+      "final_mean_value_recall": 0.08286882199925678,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "ctx_gatekeeper",
+      "correct": 63,
+      "probe_accuracy": 0.8076923076923077,
+      "final_patch_validity": 0.8888888888888888,
+      "final_mean_kv_recall": 0.0,
+      "final_mean_value_recall": 0.07206738511086337,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "history",
+      "correct": 65,
+      "probe_accuracy": 0.8333333333333334,
+      "final_patch_validity": null,
+      "final_mean_kv_recall": null,
+      "final_mean_value_recall": null,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "nl_summary",
+      "correct": 48,
+      "probe_accuracy": 0.6153846153846154,
+      "final_patch_validity": null,
+      "final_mean_kv_recall": null,
+      "final_mean_value_recall": null,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "adhoc_json",
+      "correct": 58,
+      "probe_accuracy": 0.7435897435897436,
+      "final_patch_validity": null,
+      "final_mean_kv_recall": null,
+      "final_mean_value_recall": null,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "ctx_inwindow",
+      "correct": 66,
+      "probe_accuracy": 0.8461538461538461,
+      "final_patch_validity": 0.5,
+      "final_mean_kv_recall": 0.0,
+      "final_mean_value_recall": 0.08844295800817539,
+      "truncated_calls": 0
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "ctx_gatekeeper",
+      "correct": 63,
+      "probe_accuracy": 0.8076923076923077,
+      "final_patch_validity": 0.9777777777777777,
+      "final_mean_kv_recall": 0.00966183574879227,
+      "final_mean_value_recall": 0.0850489285271894,
+      "truncated_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The initial smoke call to gpt-4o-mini succeeded. Direct use of the dated snapshot was rejected by the project with HTTP 403. No study calls succeeded in that setup attempt. The final study uses the allowed gpt-4o-mini alias, as in the original README.

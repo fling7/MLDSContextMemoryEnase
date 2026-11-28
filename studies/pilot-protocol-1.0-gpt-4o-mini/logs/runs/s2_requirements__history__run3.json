@@ -1,0 +1,163 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 53,
+      "out": 243
+    },
+    {
+      "turn": 2,
+      "in": 327,
+      "out": 296
+    },
+    {
+      "turn": 3,
+      "in": 653,
+      "out": 396
+    },
+    {
+      "turn": 4,
+      "in": 1067,
+      "out": 317
+    },
+    {
+      "turn": 5,
+      "in": 1410,
+      "out": 390
+    },
+    {
+      "turn": 6,
+      "in": 1814,
+      "out": 416
+    },
+    {
+      "turn": 7,
+      "in": 2265,
+      "out": 286
+    },
+    {
+      "turn": 8,
+      "in": 2578,
+      "out": 635
+    },
+    {
+      "turn": 9,
+      "in": 3239,
+      "out": 550
+    },
+    {
+      "turn": 10,
+      "in": 3821,
+      "out": 501
+    },
+    {
+      "turn": 11,
+      "in": 4350,
+      "out": 544
+    },
+    {
+      "turn": 12,
+      "in": 4920,
+      "out": 536
+    },
+    {
+      "turn": 13,
+      "in": 5487,
+      "out": 453
+    },
+    {
+      "turn": 14,
+      "in": 5965,
+      "out": 499
+    },
+    {
+      "turn": 15,
+      "in": 6491,
+      "out": 384
+    },
+    {
+      "turn": 16,
+      "in": 6900,
+      "out": 506
+    },
+    {
+      "turn": 17,
+      "in": 7425,
+      "out": 647
+    },
+    {
+      "turn": 18,
+      "in": 8094,
+      "out": 361
+    },
+    {
+      "turn": 19,
+      "in": 8473,
+      "out": 379
+    },
+    {
+      "turn": 20,
+      "in": 8871,
+      "out": 287
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain a maximum of six hazards during the pilot phase. This cap will be evaluated based on feedback from the pilot.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain a maximum of six hazards, as determined by the pilot results indicating that this number is manageable for trainees.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain between three and five hazards for basic courses and a maximum of six hazards for advanced courses.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a frame rate of 72 FPS on both headset models to ensure optimal performance and user experience during VR training.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by limiting scenes to a maximum of 150 dynamic objects, using baked lighting for performance optimization, and implementing Level of Detail (LOD) techniques to reduce the graphical load. Additionally, the form-based editor provides real-time validation and feedback to ensure compliance with these performance requirements.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers use a form-based editor to create and edit VR safety-training scenes, allowing them to select and customize elements such as rooms, shelving, forklifts, pallets, and synthetic avatars from the asset library. This editor provides real-time validation and feedback to ensure compliance with safety and legal requirements.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must maintain a minimum clearance of 1.5 meters from pedestrian walkways to ensure safety in the training scenes.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented by ensuring that the tool exclusively uses synthetic avatars from the asset library and includes content validation checks to prevent the use of real employee names or likenesses in any scenes, providing real-time feedback for compliance.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 28,
+  "seconds": 132.383
+}

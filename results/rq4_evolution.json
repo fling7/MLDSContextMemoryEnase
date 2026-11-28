@@ -1,0 +1,55 @@
+{
+ "extension_violations": {
+  "s1_architecture": 0,
+  "s2_requirements": 0,
+  "s3_security": 0
+ },
+ "refinement": {
+  "s1_architecture": {
+   "decisions": 5,
+   "missing_owner": 5,
+   "live_missing": 4,
+   "migration_patch_tokens": 63,
+   "snapshot_tokens": 2753,
+   "violations_after": 0
+  },
+  "s2_requirements": {
+   "decisions": 6,
+   "missing_owner": 6,
+   "live_missing": 5,
+   "migration_patch_tokens": 77,
+   "snapshot_tokens": 2396,
+   "violations_after": 0
+  },
+  "s3_security": {
+   "decisions": 3,
+   "missing_owner": 3,
+   "live_missing": 3,
+   "migration_patch_tokens": 49,
+   "snapshot_tokens": 2274,
+   "violations_after": 0
+  }
+ },
+ "decks": {
+  "core": {
+   "with_protocol": 1505,
+   "types_only": 939,
+   "cl100k_with_protocol": 1508
+  },
+  "core+req": {
+   "with_protocol": 1619,
+   "types_only": 1053,
+   "cl100k_with_protocol": 1621
+  },
+  "core+sec": {
+   "with_protocol": 1748,
+   "types_only": 1182,
+   "cl100k_with_protocol": 1752
+  },
+  "core+req+sec": {
+   "with_protocol": 1862,
+   "types_only": 1296,
+   "cl100k_with_protocol": 1865
+  }
+ }
+}

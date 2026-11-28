@@ -1,0 +1,237 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 66,
+      "out": 341,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 447,
+      "out": 425,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 906,
+      "out": 321,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 1254,
+      "out": 511,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 1800,
+      "out": 404,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 2238,
+      "out": 433,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 2705,
+      "out": 563,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 3292,
+      "out": 658,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 3986,
+      "out": 429,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 4451,
+      "out": 456,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 4946,
+      "out": 599,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 5577,
+      "out": 744,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 6352,
+      "out": 454,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 6833,
+      "out": 539,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 7407,
+      "out": 447,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 7884,
+      "out": 631,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 8541,
+      "out": 592,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 9163,
+      "out": 636,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 9829,
+      "out": 648,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 10497,
+      "out": 553,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ, which will be used to collect telemetry data from the charge points.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in your Frankfurt data center, as per the operator contract requirements for the EV charging network. This setup will ensure compliance while leveraging your existing infrastructure.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is a managed Kafka service, which will handle message ingestion from the charge points in the EV charging network.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the message broker was superseded by the choice to use a managed Kafka service, as Kafka offers better scalability, durability, and high-throughput capabilities, which are essential for handling the expected message load from the EV charging network.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on a managed cloud service in an EU region to comply with data residency requirements and ensure secure handling of telemetry data from the EV charging network.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is set at 2 seconds, ensuring that telemetry data is displayed to users within this timeframe. The system currently achieves an end-to-end latency of 1.4 seconds at a load of 600 messages per second.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is every **10 seconds**, as configured via OCPP ChangeConfiguration for the charge points.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is TimescaleDB, which is implemented on a managed PostgreSQL service, providing optimizations for time-series data handling and efficient querying.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS (mTLS) is terminated directly in the OCPP gateway, which handles the SSL/TLS handshake and validates client certificates from the charge points.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget is set at **1,500 EUR per month** for managed services, which includes costs for the managed Kafka service, TimescaleDB on managed PostgreSQL, and any additional resources needed for performance and scalability.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 30,
+  "seconds": 122.518
+}

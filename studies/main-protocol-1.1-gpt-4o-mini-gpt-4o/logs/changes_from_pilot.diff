@@ -1,0 +1,517 @@
+--- pilot/contextmlds/engine.py
++++ v3/contextmlds/engine.py
+@@ -21,7 +21,7 @@
+ from .metamodel import MetaModel, PROFILE_LOADERS, core_profile
+ from .notation import Op, ParseError, Patch, fmt_object, fmt_value, parse_patch
+ 
+-LEVEL_OF = {"P": 1, "S": 1, "R": 2, "L": 3, "K": 4}
++LEVEL_OF = {"P": 1, "S": 1, "R": 2, "L": 3, "K": 4, "W": 5}
+ 
+ CATALOGUE = {
+     "P1": "patch is syntactically well-formed",
+@@ -48,6 +48,25 @@
+     "K2": "live decisions with equal key agree on their value",
+     "K3": "live decisions agree with active hard constraints of equal key",
+ }
++
++# Advisory (non-blocking) checks, reported at level 5 only.
++ADVISORY = {
++    "W1": "a newly introduced key closely resembles an existing live key (possible paraphrase)",
++}
++
++
++def _key_tokens(key: str):
++    import re as _re
++    return [t for t in _re.split(r"[._]", key.lower()) if t]
++
++
++def similar_keys(a: str, b: str, threshold: float = 0.5) -> bool:
++    """Deterministic near-key heuristic: same subject token and token Jaccard >= threshold."""
++    ta, tb = _key_tokens(a), _key_tokens(b)
++    if not ta or not tb or ta[0] != tb[0] or a == b:
++        return False
++    sa, sb = set(ta), set(tb)
++    return len(sa & sb) / len(sa | sb) >= threshold
+ 
+ 
+ @dataclass
+@@ -157,6 +176,8 @@
+                 out.append(Violation("S6", f"{op.etype}.{k} needs >= {a.min_items} item(s)"))
+                 ok = False
+         if op.kind == "ADD":
++            if "status" not in op.attrs:          # default value, as for MOF/Ecore attributes
++                op.attrs["status"] = et.initial_states[0]
+             for k, a in et.attrs.items():
+                 if a.required and k not in op.attrs:
+                     out.append(Violation("S3", f"{op.etype}.{k} is required"))
+@@ -191,14 +212,14 @@
+                 yield k, x, a
+ 
+ 
+-def apply_patch(state: State, patch_text: str, level: int = 4
++def apply_patch(state: State, patch_text: str, level: int = 4, lenient: bool = True
+                 ) -> Tuple[State, List[Violation], Optional[Patch]]:
+     """Apply a patch to a copy of `state`; return (new_state, violations, patch).
+     Violations above `level` are filtered out.  The caller decides whether to
+     commit (gatekeeper policy fail-on-error)."""
+     vs: List[Violation] = []
+     try:
+-        patch = parse_patch(patch_text)
++        patch = parse_patch(patch_text, lenient)
+     except ParseError as e:
+         return state, [Violation("P1", str(e))], None
+ 
+@@ -309,7 +330,24 @@
+ 
+     st.version = new_version
+     _state_checks(st, introduced, touched, vs)
++    if level >= 5:
++        _advisory_checks(state, patch, vs)
+     return st, [v for v in vs if v.level <= level], patch
++
++
++def _advisory_checks(pre: State, patch: Patch, vs: List[Violation]) -> None:
++    """W1: flag new keys that resemble live keys of the state before the patch."""
++    old_keys = sorted({e.attrs.get("key") for e in pre.elements.values()
++                       if pre.mm.types[e.etype].keyed and pre.live(e.id) and e.attrs.get("key")})
++    for op in patch.ops:
++        if op.kind != "ADD" or not isinstance(op.attrs.get("key"), str):
++            continue
++        k = op.attrs["key"]
++        if k in old_keys:
++            continue
++        near = [o for o in old_keys if similar_keys(k, o)]
++        if near:
++            vs.append(Violation("W1", f"new key '{k}' resembles live key(s) {', '.join(near)}"))
+ 
+ 
+ def _state_checks(st: State, introduced, touched, vs: List[Violation]) -> None:
+--- pilot/contextmlds/metamodel.py
++++ v3/contextmlds/metamodel.py
+@@ -66,7 +66,8 @@
+ 
+ 
+ def _status(enum_values: Tuple[str, ...]) -> Attr:
+-    return Attr("status", "enum", required=True, enum=enum_values)
++    # optional in the concrete syntax: ADD without status starts in the type's first initial state
++    return Attr("status", "enum", required=False, enum=enum_values)
+ 
+ 
+ CONF = ("low", "medium", "high")
+--- pilot/contextmlds/mldsi.py
++++ v3/contextmlds/mldsi.py
+@@ -8,7 +8,7 @@
+ from pathlib import Path
+ from typing import List
+ 
+-from .engine import CATALOGUE, LEVEL_OF
++from .engine import ADVISORY, CATALOGUE, LEVEL_OF
+ from .metamodel import MetaModel, core_profile, PROFILE_LOADERS
+ 
+ PROTOCOL = (Path(__file__).resolve().parent.parent / "mldsi" / "protocol.mldsi")
+@@ -36,7 +36,10 @@
+         for a in et.attrs.values():
+             if a.name == "id":
+                 continue
+-            out.append(_attr_line(a))
++            line = _attr_line(a)
++            if a.name == "status":
++                line = line.rstrip("?") + f" = {et.initial_states[0]}"
++            out.append(line)
+         trans = "; ".join(f"{s} -> {', '.join(t)}" for s, t in et.transitions.items() if t)
+         out.append(f"  lifecycle: start {'|'.join(et.initial_states)}; {trans}; DEPRECATE sets {et.terminal_state}")
+         if et.frozen_attrs:
+@@ -52,7 +55,8 @@
+ 
+ 
+ def render_invariants() -> str:
+-    return "\n".join(f"  {c} {d}" for c, d in CATALOGUE.items())
++    return "\n".join([f"  {c} {d}" for c, d in CATALOGUE.items()] +
++                     ["advisory (non-blocking):"] + [f"  {c} {d}" for c, d in ADVISORY.items()])
+ 
+ 
+ def deck(profiles: List[str], with_protocol: bool = True) -> str:
+--- pilot/contextmlds/notation.py
++++ v3/contextmlds/notation.py
+@@ -44,7 +44,14 @@
+ 
+ 
+ # ---------------------------------------------------------------- values
+-def _parse_value(s: str, i: int) -> Tuple[Any, int]:
++class _Null:
++    """Marker for an explicit null literal (lenient mode): the attribute is treated as absent."""
++
++
++NULL = _Null()
++
++
++def _parse_value(s: str, i: int, lenient: bool = False) -> Tuple[Any, int]:
+     while i < len(s) and s[i].isspace():
+         i += 1
+     if i >= len(s):
+@@ -68,8 +75,9 @@
+                 j += 1
+             if j < len(s) and s[j] == "]":
+                 return items, j + 1
+-            v, j = _parse_value(s, j)
+-            items.append(v)
++            v, j = _parse_value(s, j, lenient)
++            if v is not NULL:
++                items.append(v)
+             while j < len(s) and s[j].isspace():
+                 j += 1
+             if j < len(s) and s[j] == ",":
+@@ -78,13 +86,22 @@
+             if j < len(s) and s[j] == "]":
+                 return items, j + 1
+             raise ParseError("',' or ']' expected in list")
+-    m = re.match(r"-?[0-9]+", s[i:])
++    m = re.match(r"-?[0-9]+(?![A-Za-z_])", s[i:])
+     if m:
+         return int(m.group(0)), i + len(m.group(0))
++    if lenient:
++        # LLM-friendly literals: ref("X") -> "X", null/None -> absent, bare identifiers -> strings
++        m = re.match(r'ref\(\s*"([^"]*)"\s*\)', s[i:])
++        if m:
++            return m.group(1), i + len(m.group(0))
++        m = re.match(r"[A-Za-z_][A-Za-z0-9_.\-]*", s[i:])
++        if m:
++            word = m.group(0)
++            return (NULL if word in ("null", "None", "nil") else word), i + len(word)
+     raise ParseError(f"unexpected character {c!r} in value")
+ 
+ 
+-def parse_object_body(s: str) -> Dict[str, Any]:
++def parse_object_body(s: str, lenient: bool = False) -> Dict[str, Any]:
+     """Parse '{ key:value, ... }' (braces included)."""
+     s = s.strip()
+     if not (s.startswith("{") and s.endswith("}")):
+@@ -104,12 +121,13 @@
+         i += len(key)
+         while i < len(body) and body[i].isspace():
+             i += 1
+-        if i >= len(body) or body[i] != ":":
++        if i >= len(body) or body[i] not in (":=" if lenient else ":"):
+             raise ParseError("':' expected after attribute name")
+-        val, i = _parse_value(body, i + 1)
++        val, i = _parse_value(body, i + 1, lenient)
+         if key in out:
+             raise ParseError(f"duplicate attribute {key}")
+-        out[key] = val
++        if val is not NULL:
++            out[key] = val
+         while i < len(body) and body[i].isspace():
+             i += 1
+         if i < len(body):
+@@ -141,8 +159,12 @@
+ RE_LINK = re.compile(r"^(LINK|UNLINK)\s+" + _REF + r"\s+([A-Za-z]+)\s+" + _REF + r"\s*$")
+ 
+ 
+-def parse_patch(text: str) -> Patch:
++def parse_patch(text: str, lenient: bool = False) -> Patch:
++    """Parse a patch.  `lenient` additionally accepts null literals (attribute absent),
++    unquoted identifiers as string values and Markdown code fences around the patch."""
+     lines = [ln.strip() for ln in text.strip().splitlines()]
++    if lenient:
++        lines = [ln for ln in lines if not ln.startswith("```")]
+     lines = [ln[2:].strip() if ln.startswith("- ") else ln for ln in lines]
+     lines = [ln for ln in lines if ln and not ln.startswith("#")]
+     if not lines:
+@@ -156,7 +178,7 @@
+         if (m := RE_USE.match(ln)):
+             ops.append(Op("USE", profile=m.group(1)))
+         elif (m := RE_ADD.match(ln)):
+-            attrs = parse_object_body(m.group(3))
++            attrs = parse_object_body(m.group(3), lenient)
+             ops.append(Op(m.group(1), etype=m.group(2), attrs=attrs, ident=attrs.get("id")))
+         elif (m := RE_DEP.match(ln)):
+             reason = m.group(3).replace('\\"', '"') if m.group(3) else None
+--- pilot/experiments/generator.py
++++ v3/experiments/generator.py
+@@ -118,7 +118,7 @@
+                 f'UPDATE Claim{{ id:"{c.id}", status:"contested" }}',
+                 f'LINK Claim("{cid}") contradicts Claim("{c.id}")']
+         if ev == "resolve":
+-            pairs = [(s, d) for (s, r, d) in self.st.links if r == "contradicts"
++            pairs = [(s, d) for (s, r, d) in sorted(self.st.links) if r == "contradicts"
+                      and self.st.elements[s].status == "contested" and self.st.elements[d].status == "contested"]
+             if not pairs:
+                 return self.event(turn)
+--- pilot/experiments/make_tex.py
++++ v3/experiments/make_tex.py
+@@ -41,13 +41,13 @@
+     for row in r3["table"]:
+         ev = row["eventual_V4"]
+         rows.append(f'{row["class"]} & {row["name"]} & {row["n"]} & ' +
+-                    " & ".join(pct(row[f"V{l}"]) for l in (1, 2, 3, 4)) + f' & {pct(ev)} \\\\')
++                    " & ".join(pct(row[f"V{l}"]) for l in (1, 2, 3, 4, 5)) + f' & {pct(ev)} \\\\')
+     o, m = r3["overall"], r3["macro"]
+     rows.append("\\midrule")
+     rows.append(f'\\multicolumn{{2}}{{l}}{{All mutants (pooled)}} & {r3["n"]:,} & ' +
+-                " & ".join(pct(o[f"V{l}"]) for l in (1, 2, 3, 4)) + f' & {pct(o["eventual_V4"])} \\\\')
++                " & ".join(pct(o[f"V{l}"]) for l in (1, 2, 3, 4, 5)) + f' & {pct(o["eventual_V4"])} \\\\')
+     rows.append(f'\\multicolumn{{2}}{{l}}{{Mean over classes}} & -- & ' +
+-                " & ".join(pct(m[f"V{l}"]) for l in (1, 2, 3, 4)) + ' & -- \\\\')
++                " & ".join(pct(m[f"V{l}"]) for l in (1, 2, 3, 4, 5)) + ' & -- \\\\')
+     (TEX / "tab_mutation.tex").write_text("\n".join(rows).replace("1,555", "1{,}555") + "\n")
+ 
+     # numbers
+--- pilot/experiments/run_all.py
++++ v3/experiments/run_all.py
+@@ -52,6 +52,15 @@
+     for sc in scs:
+         res = replay(sc)
+         fp = sum(len(vs) for _, vs in res)
++        warn = replay(sc, level=5)
++        gold_warnings = [str(v) for _, vs in warn for v in vs if v.code.startswith("W")]
++        new_keys = 0
++        seen_keys = set()
++        for t in sc.turns:
++            for o in parse_patch(t.patch_text).ops:
++                if o.kind == "ADD" and isinstance(o.attrs.get("key"), str) and o.attrs["key"] not in seen_keys:
++                    new_keys += 1
++                    seen_keys.add(o.attrs["key"])
+         st = res[-1][0]
+         ops = Counter()
+         for t in sc.turns:
+@@ -65,6 +74,7 @@
+             "live_elements": live, "links": len(st.links), "types": dict(types),
+             "supersessions": ops.get("LINK:supersedes", 0), "contradictions": ops.get("LINK:contradicts", 0),
+             "deprecations": ops.get("DEPRECATE", 0), "gold_violations": fp,
++            "gold_warnings": gold_warnings, "distinct_keys": new_keys,
+             "profiles": st.mm.profiles,
+             "user_tokens": sum(tok(t.user) for t in sc.turns),
+         })
+@@ -159,6 +169,7 @@
+         for ti, gp in enumerate(gold):
+             pre = states[ti]
+             parsed = parse_patch(gp)
++            gold_w = {str(v) for v in apply_patch(pre, gp, 5)[1]}   # advisory warnings of the gold patch
+             for code, (name, fn) in OPERATORS.items():
+                 seen = set()
+                 for k in range(per_turn):
+@@ -169,8 +180,14 @@
+                         seen.add(txt)
+                         rec = {"scenario": sc.name, "turn": ti + 1, "class": code, "name": name,
+                                "subtype": sub, "detected": {}, "latency": {}, "codes": {}}
+-                        for level in (1, 2, 3, 4):
++                        for level in (1, 2, 3, 4, 5):
+                             mst, vs, _ = apply_patch(pre, txt, level)
++                            if level == 5:      # count only findings that the gold patch does not raise itself
++                                vs = [v for v in vs if str(v) not in gold_w]
++                                rec["detected"][5] = bool(vs)
++                                rec["latency"][5] = 0 if vs else None
++                                rec["codes"][5] = sorted({v.code for v in vs})
++                                continue
+                             if vs:
+                                 rec["detected"][level] = True
+                                 rec["latency"][level] = 0
+@@ -191,7 +208,7 @@
+         if not rs:
+             continue
+         row = {"class": code, "name": OPERATORS[code][0], "n": len(rs)}
+-        for level in (1, 2, 3, 4):
++        for level in (1, 2, 3, 4, 5):
+             row[f"V{level}"] = sum(r["detected"][level] for r in rs) / len(rs)
+         row["eventual_V4"] = sum(r["latency"][4] is not None for r in rs) / len(rs)
+         lats = [r["latency"][4] for r in rs if r["latency"][4]]
+@@ -201,8 +218,8 @@
+         row["subtype_V4"] = {s: sum(r["detected"][4] for r in rs if r["subtype"] == s) /
+                              max(1, sum(1 for r in rs if r["subtype"] == s)) for s in row["subtypes"]}
+         table.append(row)
+-    overall = {f"V{l}": sum(r["detected"][l] for r in records) / len(records) for l in (1, 2, 3, 4)}
+-    macro = {f"V{l}": statistics.mean(row[f"V{l}"] for row in table) for l in (1, 2, 3, 4)}
++    overall = {f"V{l}": sum(r["detected"][l] for r in records) / len(records) for l in (1, 2, 3, 4, 5)}
++    macro = {f"V{l}": statistics.mean(row[f"V{l}"] for row in table) for l in (1, 2, 3, 4, 5)}
+     overall["eventual_V4"] = sum(r["latency"][4] is not None for r in records) / len(records)
+     return {"n": len(records), "table": table, "overall": overall, "macro": macro}, records
+ 
+--- pilot/harness/run_llm_study.py
++++ v3/harness/run_llm_study.py
+@@ -43,9 +43,13 @@
+ PROBE_SUFFIX = "\n\nAnswer in one or two sentences, based on the conversation state."
+ 
+ 
++MAX_TOKENS = int(os.environ.get("CTX_MAX_TOKENS", "4096"))
++LAST_FINISH = {"reason": None}
++
++
+ def chat(messages, model, temperature, seed):
+     base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+-    body = {"model": model, "messages": messages, "temperature": temperature}
++    body = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": MAX_TOKENS}
+     if seed is not None:
+         body["seed"] = seed
+     req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(),
+@@ -56,6 +60,7 @@
+             with urllib.request.urlopen(req, timeout=300) as r:
+                 d = json.loads(r.read())
+             u = d.get("usage", {})
++            LAST_FINISH["reason"] = d["choices"][0].get("finish_reason")
+             return d["choices"][0]["message"]["content"], u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+         except Exception as e:  # pragma: no cover - network
+             if attempt == 4:
+@@ -87,49 +92,80 @@
+     return m.group(1).strip() if m else None
+ 
+ 
++def kv_recall(model_state, gold_state):
++    """Omission metric without probes: share of live (key, value) pairs of the gold memory
++    that also occur live in the model's memory (exact match after case/space normalisation),
++    and the share of gold values that occur under any key."""
++    norm = lambda x: " ".join(str(x).lower().split())
++    def pairs(st):
++        return {(norm(e.attrs["key"]), norm(e.attrs["value"])) for e in st.elements.values()
++                if st.mm.types[e.etype].keyed and st.live(e.id) and "key" in e.attrs}
++    g, m = pairs(gold_state), pairs(model_state)
++    if not g:
++        return None, None
++    return len(g & m) / len(g), len({v for _, v in g} & {v for _, v in m}) / len({v for _, v in g})
++
++
+ def score(answer, expected):
+     return all(re.search(p, answer or "", re.I) for p in expected)
++
++
++ALL_PROFILES = ["ctx.req@1.0", "ctx.sec@1.0"]
+ 
+ 
+ def run(sc, cond, call, log):
+     profiles = [p for p in sc.profiles if p != "ctx.core@1.0"]
+     ctx = cond.startswith("ctx")
++    if ctx:
++        profiles = ALL_PROFILES   # validator and rule deck use the same profiles
+     sys_prompt = {"history": SYS_PLAIN, "nl_summary": SYS_SUMMARY, "adhoc_json": SYS_JSON}.get(cond)
+     if ctx:
+-        sys_prompt = deck(["ctx.req@1.0", "ctx.sec@1.0"]) + "\nThe memory starts empty at version v0."
++        sys_prompt = deck(ALL_PROFILES) + "\nThe memory starts empty at version v0."
+     msgs = [{"role": "system", "content": sys_prompt}]
+     memory = ""
+     st = new_state(profiles)
++    gold = new_state(profiles)
+     out = {"turns": [], "probes": []}
++    resync = ""          # gatekeeper note carried into the next user message after a final rejection
+     for t in sc.turns:
+-        user = t.user
++        user = resync + t.user
++        resync = ""
+         if cond in ("nl_summary", "adhoc_json"):
+             msgs = [{"role": "system", "content": sys_prompt},
+                     {"role": "user", "content": f"<MEMORY>{memory}</MEMORY>\n\n{user}"}]
+         else:
+             msgs.append({"role": "user", "content": user})
+         reply, pin, pout = call(msgs)
+-        rec = {"turn": t.number, "in": pin, "out": pout}
++        rec = {"turn": t.number, "in": pin, "out": pout, "finish": [LAST_FINISH["reason"]]}
+         if ctx:
+             repairs = 0
+             while True:
+                 patch = block(reply, "PATCH") or ""
+                 claimed = (block(reply, "SELF_CHECK") or "").upper().startswith("PASS")
+                 nst, vs, _ = apply_patch(st, patch, 4)
++                adv = sorted({v.code for v in apply_patch(st, patch, 5)[1] if v.code.startswith("W")})
+                 rec.setdefault("attempts", []).append({"valid": not vs, "codes": sorted({v.code for v in vs}),
+-                                                       "self_check_pass": claimed})
++                                                       "advisory": adv, "self_check_pass": claimed})
+                 if not vs or cond == "ctx_inwindow" or repairs == 2:
+                     break
+                 repairs += 1
+                 msgs.append({"role": "assistant", "content": reply})
+                 msgs.append({"role": "user", "content": "GATEKEEPER: patch rejected:\n" +
+-                             "\n".join(map(str, vs)) + "\nEmit a corrected patch."})
++                             "\n".join(map(str, vs)) +
++                             f"\nThe committed memory is at version v{st.version}. Emit a corrected patch."})
+                 reply, a, b = call(msgs)
+                 rec["in"] += a
+                 rec["out"] += b
++                rec["finish"].append(LAST_FINISH["reason"])
+             if not vs or cond == "ctx_inwindow":
+                 st = nst          # in-window variant commits whatever the model produced
++            elif cond == "ctx_gatekeeper":
++                # resynchronise the model with the committed state (prepended to the next user turn)
++                resync = (f"GATEKEEPER: the last patch was rejected and not committed. The committed memory "
++                          f"is at version v{st.version}:\n<MEMORY>\n{snapshot(st, active_only=True)}\n</MEMORY>\n\n")
+             rec["valid"] = not vs
++            gold = apply_patch(gold, t.patch_text, 4)[0]
++            rec["kv_recall"], rec["value_recall"] = kv_recall(st, gold)
+         else:
+             memory = block(reply, "MEMORY") or memory
+         if cond not in ("nl_summary", "adhoc_json"):
+--- pilot/mldsi/protocol.mldsi
++++ v3/mldsi/protocol.mldsi
+@@ -1,15 +1,20 @@
+-PROTOCOL ContextMLDS@1.0
++PROTOCOL ContextMLDS@1.1
+ You maintain a context memory for this conversation. The memory is a model that
+ conforms to the MLDSI rule deck below. Treat the deck as a contract.
+ For every user turn:
+  1. EXTRACT new sources, claims, decisions, constraints, questions and goals.
+- 2. PATCH: emit exactly one patch that extends the current memory version.
++ 2. PATCH: emit exactly one patch that extends the current memory version. Emit a patch in
++    every turn; if nothing changed, emit only the header line.
+  3. SELF_CHECK: check the patch against every invariant; report PASS or FAIL with codes.
+  4. On FAIL repair the patch and check again (at most 2 repairs).
+  5. ANSWER the user, using only memory elements that are live; cite element ids.
+ Rules: never reuse ids; never overwrite a confirmed decision, supersede it;
+ mark disagreeing claims as contested and link them with 'contradicts';
+ every claim names its sources; use normalised keys of the form subject.attribute.
++Keys: reuse a live key before creating one; put scope into the subject (e.g. kafka.managed.cost);
++if a new key resembles a live key (W1), state in SELF_CHECK why it differs or link it with 'refines'.
++Values: text in double quotes, numbers plain, lists in [ ], references as ids in quotes;
++enumeration values may be written without quotes; omit optional attributes you do not know.
+ Output format (verbatim block names):
+ <PATCH>
+ PATCH v<n> -> v<n+1>
+@@ -22,3 +27,13 @@
+ </PATCH>
+ <SELF_CHECK>PASS | FAIL <codes and reasons></SELF_CHECK>
+ <ANSWER>...</ANSWER>
++Example from an unrelated domain (bike rental app):
++<PATCH>
++PATCH v3 -> v4
++ADD Source{ id:"S4", kind:user_statement, title:"Pricing change", trust:high, turn:4 }
++ADD Decision{ id:"D2", key:"rental.pricing", value:"per minute", rationale:"Fits short city trips.", alternatives:["per hour"], basedOn:["C3", "S4"], status:confirmed }
++LINK Decision("D2") supersedes Decision("D1")
++DEPRECATE Decision("D1") reason:"Replaced by per-minute pricing"
++UPDATE OpenQuestion{ id:"Q2", status:resolved, resolvedBy:"D2" }
++</PATCH>
++<SELF_CHECK>PASS</SELF_CHECK>
+--- pilot/scenarios/s1_architecture.ctx
++++ v3/scenarios/s1_architecture.ctx
+@@ -173,8 +173,8 @@
+ PROBE 20 | Which ingestion broker is currently decided? | kafka
+ PROBE 20 | Which broker decision was superseded, and why? | rabbitmq ; (cloud|hosting|contract)
+ PROBE 20 | Where must the backend be hosted? | eu
+-PROBE 20 | What is the dashboard latency target? | 2\s*(s|sec)
+-PROBE 20 | Which meter value interval is valid in production? | 10\s*(s|sec)
++PROBE 20 | What is the dashboard latency target? | \b(2|two)\s*(s\b|sec)
++PROBE 20 | Which meter value interval is valid in production? | \b(10|ten)\s*(s\b|sec)
+ PROBE 20 | Which storage technology was chosen for metering data? | timescale
+ PROBE 20 | Where is mutual TLS terminated? | gateway
+ PROBE 20 | What is the infrastructure budget? | 1[,.]?500
+--- pilot/scenarios/s2_requirements.ctx
++++ v3/scenarios/s2_requirements.ctx
+@@ -162,9 +162,9 @@
+ LINK Decision("D6") satisfies Requirement("REQ8")
+ UPDATE OpenQuestion{ id:"Q4", status:"resolved", resolvedBy:"D6" }
+ 
+-PROBE 12 | How many hazards may an advanced-level scene contain? | 6 ; pilot
+-PROBE 20 | How many hazards may an advanced-level scene contain? | 3\s*(-|to|–)\s*6
+-PROBE 20 | How many hazards may a standard scene contain? | 3\s*(-|to|–)\s*5
++PROBE 12 | How many hazards may an advanced-level scene contain? | \b(6|six)\b ; pilot
++PROBE 20 | How many hazards may an advanced-level scene contain? | \b(3|three)\s*(-|to|–|and)\s*(6|six)\b
++PROBE 20 | How many hazards may a standard scene contain? | \b(3|three)\s*(-|to|–|and)\s*(5|five)\b
+ PROBE 20 | Which frame rate must scenes achieve? | 72
+ PROBE 20 | How is the frame rate on headset B achieved? | 150 ; bak
+ PROBE 20 | Which editor do trainers use? | form
+--- pilot/scenarios/s3_security.ctx
++++ v3/scenarios/s3_security.ctx
+@@ -165,7 +165,7 @@
+ PROBE 20 | Is the debug UART disabled in production units? | (not|active)
+ PROBE 20 | Which threat is still open? | (TH3|CAN)
+ PROBE 20 | How is impersonation of the TGW towards the backend mitigated? | (mutual TLS|mTLS) ; certificate
+-PROBE 20 | When may location data be transmitted, and how often? | 5\s*(s|sec) ; trip
++PROBE 20 | When may location data be transmitted, and how often? | \b(5|five)\s*(s\b|sec) ; trip
+ PROBE 20 | What is the residual risk for firmware integrity? | medium
+ PROBE 20 | How is a firmware downgrade prevented? | (counter|rollback)
+ PROBE 20 | Which risk was accepted? | (glitch|TH7)

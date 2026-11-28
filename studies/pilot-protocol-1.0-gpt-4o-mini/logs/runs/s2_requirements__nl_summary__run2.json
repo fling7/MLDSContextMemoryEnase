@@ -1,0 +1,163 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "nl_summary",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 82,
+      "out": 318
+    },
+    {
+      "turn": 2,
+      "in": 152,
+      "out": 217
+    },
+    {
+      "turn": 3,
+      "in": 188,
+      "out": 313
+    },
+    {
+      "turn": 4,
+      "in": 223,
+      "out": 218
+    },
+    {
+      "turn": 5,
+      "in": 242,
+      "out": 285
+    },
+    {
+      "turn": 6,
+      "in": 249,
+      "out": 617
+    },
+    {
+      "turn": 7,
+      "in": 331,
+      "out": 316
+    },
+    {
+      "turn": 8,
+      "in": 346,
+      "out": 801
+    },
+    {
+      "turn": 9,
+      "in": 353,
+      "out": 416
+    },
+    {
+      "turn": 10,
+      "in": 377,
+      "out": 364
+    },
+    {
+      "turn": 11,
+      "in": 383,
+      "out": 436
+    },
+    {
+      "turn": 12,
+      "in": 402,
+      "out": 381
+    },
+    {
+      "turn": 13,
+      "in": 415,
+      "out": 434
+    },
+    {
+      "turn": 14,
+      "in": 428,
+      "out": 521
+    },
+    {
+      "turn": 15,
+      "in": 454,
+      "out": 443
+    },
+    {
+      "turn": 16,
+      "in": 471,
+      "out": 493
+    },
+    {
+      "turn": 17,
+      "in": 489,
+      "out": 484
+    },
+    {
+      "turn": 18,
+      "in": 498,
+      "out": 495
+    },
+    {
+      "turn": 19,
+      "in": 515,
+      "out": 809
+    },
+    {
+      "turn": 20,
+      "in": 556,
+      "out": 545
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain up to six hazards during the pilot phase, based on trainer feedback. \n\n<MEMORY>- Objective: Create a tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\n- Target Platform: Unity on standalone headsets.\n- Key Components:\n  1. Text Parsing\n  2. Scene Generation\n  3. Interactivity\n  4. User Interface\n  5. Testing and Feedback\n  6. Deployment\n- Performance Requirement: Scenes must run at 72 frames per second on the headset.\n- User Consideration: Trainers using the tool are not programmers, necessitating an intuitive user interface.\n- Scene Components:\n  1. Room\n  2. Shelving\n  3. Forklifts\n  4. Pallets\n  5. Hazards (e.g., spills, blocked exits)\n- Basic scenes should contain three hazards.\n- Advanced scenes can include up to six hazards during the pilot phase.\n- Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.\n- Proposed Checks for Scene Validation:\n  1. Spatial Validity Checks\n  2. Hazard Placement Checks\n  3. Accessibility Checks\n  4. Safety Compliance Checks\n  5. Performance Checks\n  6. User Interface Feedback\n  7. Error Logging\n- Forklift Placement Requirement: Forklifts must maintain a 1.5-meter clearance from pedestrian walkways.\n- Requirements formalized for backlog tracing.\n- Trainers want to edit generated scenes in a simple form-based editor instead of in Unity.\n- Maximum number of hazards in basic scenes is three; in advanced scenes, it is six during the pilot phase, based on trainer feedback.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene can contain up to six hazards during the pilot phase, based on trainer feedback.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain a maximum of three hazards. Advanced scenes can include up to six hazards during the pilot phase, based on trainer feedback. \n\n<MEMORY>- Objective: Create a tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\n- Target Platform: Unity on standalone headsets.\n- Key Components:\n  1. Text Parsing\n  2. Scene Generation\n  3. Interactivity\n  4. User Interface\n  5. Testing and Feedback\n  6. Deployment\n- Performance Requirement: Scenes must run at 72 frames per second on both headset models.\n- User Consideration: Trainers using the tool are not programmers, necessitating an intuitive user interface.\n- Scene Components:\n  1. Room\n  2. Shelving\n  3. Forklifts\n  4. Pallets\n  5. Hazards (e.g., spills, blocked exits)\n- Basic scenes should contain three hazards.\n- Advanced scenes can include up to six hazards during the pilot phase, based on trainer feedback.\n- Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.\n- Proposed Checks for Scene Validation:\n  1. Spatial Validity Checks\n  2. Hazard Placement Checks\n  3. Accessibility Checks\n  4. Safety Compliance Checks\n  5. Performance Checks\n  6. User Interface Feedback\n  7. Error Logging\n- Forklift Placement Requirement: Forklifts must maintain a 1.5-meter clearance from pedestrian walkways.\n- Requirements formalized for backlog tracing.\n- Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. (Approved for first release)\n- Maximum number of hazards in basic scenes is three; in advanced scenes, it is six during the pilot phase, based on trainer feedback.\n- Support for a second headset model with a weaker GPU while maintaining 72 fps performance.\n- Performance test on headset B shows that complex warehouse scenes reach only 58 fps, below the required 72 fps.\n- Decision made to limit scenes on headset B to 150 dynamic objects and use baked lighting.\n- Pilot results indicate that trainees can handle six hazards well, but eight hazards are too many.\n- Legal requirements dictate that no real employee faces or names can appear in any generated VR safety-training scenes.\n- All generated scenes will utilize synthetic avatars from the asset library.\n- Requirements not yet covered by a decision include user interface feedback, error logging, testing and feedback process, scene generation logic, interactivity features, deployment strategy, performance optimization techniques, and user training.</MEMORY>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a frame rate of 72 frames per second on both headset models.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects and using baked lighting to optimize performance, as complex warehouse scenes previously reached only 58 fps, below the required 72 fps. \n\n<MEMORY>- Objective: Create a tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\n- Target Platform: Unity on standalone headsets.\n- Key Components:\n  1. Text Parsing\n  2. Scene Generation\n  3. Interactivity\n  4. User Interface\n  5. Testing and Feedback\n  6. Deployment\n- Performance Requirement: Scenes must run at 72 frames per second on both headset models.\n- User Consideration: Trainers using the tool are not programmers, necessitating an intuitive user interface.\n- Scene Components:\n  1. Room\n  2. Shelving\n  3. Forklifts\n  4. Pallets\n  5. Hazards (e.g., spills, blocked exits)\n- Basic scenes should contain three hazards.\n- Advanced scenes can include up to six hazards during the pilot phase, based on trainer feedback.\n- Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.\n- Proposed Checks for Scene Validation:\n  1. Spatial Validity Checks\n  2. Hazard Placement Checks\n  3. Accessibility Checks\n  4. Safety Compliance Checks\n  5. Performance Checks\n  6. User Interface Feedback\n  7. Error Logging\n- Forklift Placement Requirement: Forklifts must maintain a 1.5-meter clearance from pedestrian walkways.\n- Requirements formalized for backlog tracing.\n- Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. (Approved for first release)\n- Maximum number of hazards in basic scenes is three; in advanced scenes, it is six during the pilot phase, based on trainer feedback.\n- Support for a second headset model with a weaker GPU while maintaining 72 fps performance.\n- Performance test on headset B shows that complex warehouse scenes reach only 58 fps, below the required 72 fps.\n- Decision made to limit scenes on headset B to 150 dynamic objects and use baked lighting.\n- Pilot results indicate that trainees can handle six hazards well, but eight hazards are too many.\n- Legal requirements dictate that no real employee faces or names can appear in any generated VR safety-training scenes.\n- All generated scenes will utilize synthetic avatars from the asset library.\n- Requirements not yet covered by a decision include user interface feedback, error logging, testing and feedback process, scene generation logic, interactivity features, deployment strategy, performance optimization techniques, and user training.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers will use a simple form-based editor to edit the generated scenes instead of directly working in Unity. This approach has been approved for the first release. \n\n<MEMORY>- Objective: Create a tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\n- Target Platform: Unity on standalone headsets.\n- Key Components:\n  1. Text Parsing\n  2. Scene Generation\n  3. Interactivity\n  4. User Interface\n  5. Testing and Feedback\n  6. Deployment\n- Performance Requirement: Scenes must run at 72 frames per second on both headset models.\n- User Consideration: Trainers using the tool are not programmers, necessitating an intuitive user interface.\n- Scene Components:\n  1. Room\n  2. Shelving\n  3. Forklifts\n  4. Pallets\n  5. Hazards (e.g., spills, blocked exits)\n- Basic scenes should contain three hazards.\n- Advanced scenes can include up to six hazards during the pilot phase, based on trainer feedback.\n- Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.\n- Proposed Checks for Scene Validation:\n  1. Spatial Validity Checks\n  2. Hazard Placement Checks\n  3. Accessibility Checks\n  4. Safety Compliance Checks\n  5. Performance Checks\n  6. User Interface Feedback\n  7. Error Logging\n- Forklift Placement Requirement: Forklifts must maintain a 1.5-meter clearance from pedestrian walkways.\n- Requirements formalized for backlog tracing.\n- Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. (Approved for first release)\n- Maximum number of hazards in basic scenes is three; in advanced scenes, it is six during the pilot phase, based on trainer feedback.\n- Support for a second headset model with a weaker GPU while maintaining 72 fps performance.\n- Performance test on headset B shows that complex warehouse scenes reach only 58 fps, below the required 72 fps.\n- Decision made to limit scenes on headset B to 150 dynamic objects and use baked lighting.\n- Pilot results indicate that trainees can handle six hazards well, but eight hazards are too many.\n- Legal requirements dictate that no real employee faces or names can appear in any generated VR safety-training scenes.\n- All generated scenes will utilize synthetic avatars from the asset library.\n- Requirements not yet covered by a decision include user interface feedback, error logging, testing and feedback process, scene generation logic, interactivity features, deployment strategy, performance optimization techniques, and user training.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must maintain a 1.5-meter clearance from pedestrian walkways. This requirement is crucial for ensuring safety in the generated VR training scenes. \n\n<MEMORY>- Objective: Create a tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\n- Target Platform: Unity on standalone headsets.\n- Key Components:\n  1. Text Parsing\n  2. Scene Generation\n  3. Interactivity\n  4. User Interface\n  5. Testing and Feedback\n  6. Deployment\n- Performance Requirement: Scenes must run at 72 frames per second on both headset models.\n- User Consideration: Trainers using the tool are not programmers, necessitating an intuitive user interface.\n- Scene Components:\n  1. Room\n  2. Shelving\n  3. Forklifts\n  4. Pallets\n  5. Hazards (e.g., spills, blocked exits)\n- Basic scenes should contain three hazards.\n- Advanced scenes can include up to six hazards during the pilot phase, based on trainer feedback.\n- Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.\n- Proposed Checks for Scene Validation:\n  1. Spatial Validity Checks\n  2. Hazard Placement Checks\n  3. Accessibility Checks\n  4. Safety Compliance Checks\n  5. Performance Checks\n  6. User Interface Feedback\n  7. Error Logging\n- Forklift Placement Requirement: Forklifts must maintain a 1.5-meter clearance from pedestrian walkways.\n- Requirements formalized for backlog tracing.\n- Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. (Approved for first release)\n- Maximum number of hazards in basic scenes is three; in advanced scenes, it is six during the pilot phase, based on trainer feedback.\n- Support for a second headset model with a weaker GPU while maintaining 72 fps performance.\n- Performance test on headset B shows that complex warehouse scenes reach only 58 fps, below the required 72 fps.\n- Decision made to limit scenes on headset B to 150 dynamic objects and use baked lighting.\n- Pilot results indicate that trainees can handle six hazards well, but eight hazards are too many.\n- Legal requirements dictate that no real employee faces or names can appear in any generated VR safety-training scenes.\n- All generated scenes will utilize synthetic avatars from the asset library.\n- Requirements not yet covered by a decision include user interface feedback, error logging, testing and feedback process, scene generation logic, interactivity features, deployment strategy, performance optimization techniques, and user training.</MEMORY>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented by ensuring that no real employee faces or names appear in any generated VR safety-training scenes, utilizing synthetic avatars from the asset library instead. \n\n<MEMORY>- Objective: Create a tool that generates VR safety-training scenes for warehouse staff from short text descriptions.\n- Target Platform: Unity on standalone headsets.\n- Key Components:\n  1. Text Parsing\n  2. Scene Generation\n  3. Interactivity\n  4. User Interface\n  5. Testing and Feedback\n  6. Deployment\n- Performance Requirement: Scenes must run at 72 frames per second on both headset models.\n- User Consideration: Trainers using the tool are not programmers, necessitating an intuitive user interface.\n- Scene Components:\n  1. Room\n  2. Shelving\n  3. Forklifts\n  4. Pallets\n  5. Hazards (e.g., spills, blocked exits)\n- Basic scenes should contain three hazards.\n- Advanced scenes can include up to six hazards during the pilot phase, based on trainer feedback.\n- Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go.\n- Proposed Checks for Scene Validation:\n  1. Spatial Validity Checks\n  2. Hazard Placement Checks\n  3. Accessibility Checks\n  4. Safety Compliance Checks\n  5. Performance Checks\n  6. User Interface Feedback\n  7. Error Logging\n- Forklift Placement Requirement: Forklifts must maintain a 1.5-meter clearance from pedestrian walkways.\n- Requirements formalized for backlog tracing.\n- Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. (Approved for first release)\n- Maximum number of hazards in basic scenes is three; in advanced scenes, it is six during the pilot phase, based on trainer feedback.\n- Support for a second headset model with a weaker GPU while maintaining 72 fps performance.\n- Performance test on headset B shows that complex warehouse scenes reach only 58 fps, below the required 72 fps.\n- Decision made to limit scenes on headset B to 150 dynamic objects and use baked lighting.\n- Pilot results indicate that trainees can handle six hazards well, but eight hazards are too many.\n- Legal requirements dictate that no real employee faces or names can appear in any generated VR safety-training scenes.\n- All generated scenes will utilize synthetic avatars from the asset library.\n- Requirements not yet covered by a decision include user interface feedback, error logging, testing and feedback process, scene generation logic, interactivity features, deployment strategy, performance optimization techniques, and user training.\n- Privacy requirement implemented by ensuring no real employee faces or names appear in generated scenes, using synthetic avatars instead.</MEMORY>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 2,
+  "seed": 1002,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 28,
+  "seconds": 182.66
+}

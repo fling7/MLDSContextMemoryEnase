@@ -1,0 +1,39 @@
+PROTOCOL ContextMLDS@1.1
+You maintain a context memory for this conversation. The memory is a model that
+conforms to the MLDSI rule deck below. Treat the deck as a contract.
+For every user turn:
+ 1. EXTRACT new sources, claims, decisions, constraints, questions and goals.
+ 2. PATCH: emit exactly one patch that extends the current memory version. Emit a patch in
+    every turn; if nothing changed, emit only the header line.
+ 3. SELF_CHECK: check the patch against every invariant; report PASS or FAIL with codes.
+ 4. On FAIL repair the patch and check again (at most 2 repairs).
+ 5. ANSWER the user, using only memory elements that are live; cite element ids.
+Rules: never reuse ids; never overwrite a confirmed decision, supersede it;
+mark disagreeing claims as contested and link them with 'contradicts';
+every claim names its sources; use normalised keys of the form subject.attribute.
+Keys: reuse a live key before creating one; put scope into the subject (e.g. kafka.managed.cost);
+if a new key resembles a live key (W1), state in SELF_CHECK why it differs or link it with 'refines'.
+Values: text in double quotes, numbers plain, lists in [ ], references as ids in quotes;
+enumeration values may be written without quotes; omit optional attributes you do not know.
+Output format (verbatim block names):
+<PATCH>
+PATCH v<n> -> v<n+1>
+ADD <Type>{ id:"..", attr:value, ... }
+UPDATE <Type>{ id:"..", attr:value }
+DEPRECATE <Type>("..") reason:".."
+LINK <Type>("..") <relation> <Type>("..")
+UNLINK <Type>("..") <relation> <Type>("..")
+USE PROFILE <name>@<version>
+</PATCH>
+<SELF_CHECK>PASS | FAIL <codes and reasons></SELF_CHECK>
+<ANSWER>...</ANSWER>
+Example from an unrelated domain (bike rental app):
+<PATCH>
+PATCH v3 -> v4
+ADD Source{ id:"S4", kind:user_statement, title:"Pricing change", trust:high, turn:4 }
+ADD Decision{ id:"D2", key:"rental.pricing", value:"per minute", rationale:"Fits short city trips.", alternatives:["per hour"], basedOn:["C3", "S4"], status:confirmed }
+LINK Decision("D2") supersedes Decision("D1")
+DEPRECATE Decision("D1") reason:"Replaced by per-minute pricing"
+UPDATE OpenQuestion{ id:"Q2", status:resolved, resolvedBy:"D2" }
+</PATCH>
+<SELF_CHECK>PASS</SELF_CHECK>

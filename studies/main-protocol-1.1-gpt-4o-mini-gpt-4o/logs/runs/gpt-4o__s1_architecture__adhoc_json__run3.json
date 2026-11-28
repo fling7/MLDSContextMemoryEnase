@@ -1,0 +1,237 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "adhoc_json",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 95,
+      "out": 455,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 155,
+      "out": 309,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 186,
+      "out": 285,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 179,
+      "out": 416,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 187,
+      "out": 444,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 210,
+      "out": 164,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 233,
+      "out": 356,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 247,
+      "out": 330,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 303,
+      "out": 327,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 314,
+      "out": 269,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 317,
+      "out": 273,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 313,
+      "out": 352,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 316,
+      "out": 474,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 328,
+      "out": 413,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 365,
+      "out": 441,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 397,
+      "out": 613,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 431,
+      "out": 462,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 458,
+      "out": 477,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 458,
+      "out": 623,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 479,
+      "out": 246,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "<ANSWER>The current ingestion broker decided for the project is RabbitMQ.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "<ANSWER>The backend must be hosted on-premises at the Frankfurt data centre.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "<ANSWER>The current decision for the ingestion broker is to use Managed Kafka, chosen for its scalability, reliability, and robust data durability and fault tolerance.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "<ANSWER>The initial decision to use RabbitMQ as the message broker was superseded by the choice to switch to managed Kafka due to its superior scalability, reliability, and ability to handle high throughput and large data volumes with robust data durability and fault tolerance.</ANSWER>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "<ANSWER>The backend must be hosted on a managed cloud service in the EU region, specifically in the Frankfurt data centre.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "<ANSWER>The dashboard latency target is to update every 2 seconds.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "<MEMORY>{\n  \"project\": \"EV charging network telemetry backend\",\n  \"requirements\": {\n    \"charge_points\": 4000,\n    \"dashboard_update_time\": \"2 seconds\",\n    \"data_retention\": \"2 years\"\n  },\n  \"design_considerations\": [\n    \"data collection\",\n    \"data processing\",\n    \"data storage\",\n    \"dashboard integration\",\n    \"scalability and reliability\",\n    \"latency optimization\",\n    \"security and compliance\"\n  ],\n  \"protocol\": \"OCPP 1.6J\",\n  \"connection_type\": \"WebSockets\",\n  \"hosting\": \"managed cloud service in EU region\",\n  \"location\": \"Frankfurt data centre\",\n  \"existing_infrastructure\": {\n    \"message_broker\": \"RabbitMQ\",\n    \"budget\": \"1,500 EUR per month for managed services\"\n  },\n  \"architecture_decision\": {\n    \"ingestion_broker\": \"Managed Kafka\",\n    \"gateway\": \"OCPP gateway\",\n    \"time_series_database\": \"PostgreSQL with TimescaleDB extension\",\n    \"compression_enabled\": true\n  },\n  \"charge_point_data_frequency\": \"10 seconds\",\n  \"consideration\": \"Switching to managed Kafka for scalability and reliability\",\n  \"decision_rationale\": \"Kafka offers better scalability and reliability for high throughput and large data volumes, with robust data durability and fault tolerance.\",\n  \"database_choice_rationale\": \"TimescaleDB is suitable for time-series data, providing efficient storage, fast querying, and powerful analytics capabilities. A managed service reduces operational overhead.\",\n  \"security_requirements\": {\n    \"encryption_in_transit\": true,\n    \"client_certificate_authentication\": true,\n    \"ocpp_security_profile\": 3\n  },\n  \"gateway_tls_termination\": \"The OCPP gateway will terminate mutual TLS, supporting client certificate authentication directly.\",\n  \"load_test_results\": {\n    \"latency\": \"1.4 seconds\",\n    \"message_rate\": \"600 messages per second\"\n  }\n}</MEMORY>\n\n<ANSWER>The valid meter value interval in production is every 10 seconds, as specified by the charge point data frequency.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "<ANSWER>The storage technology chosen for metering data is PostgreSQL with the TimescaleDB extension, which is suitable for time-series data, providing efficient storage, fast querying, and powerful analytics capabilities.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "<ANSWER>The mutual TLS is terminated at the OCPP gateway, which supports client certificate authentication directly.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "<ANSWER>The infrastructure budget is 1,500 EUR per month for managed services.</ANSWER>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 30,
+  "seconds": 79.278
+}

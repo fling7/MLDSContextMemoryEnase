@@ -1,0 +1,225 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "adhoc_json",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 82,
+      "out": 392,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 183,
+      "out": 360,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 210,
+      "out": 351,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 230,
+      "out": 226,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 262,
+      "out": 433,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 351,
+      "out": 402,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 372,
+      "out": 341,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 382,
+      "out": 925,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 689,
+      "out": 741,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 729,
+      "out": 704,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 747,
+      "out": 782,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 745,
+      "out": 700,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 750,
+      "out": 763,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 754,
+      "out": 1034,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 835,
+      "out": 836,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 859,
+      "out": 945,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 893,
+      "out": 937,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 915,
+      "out": 1004,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 951,
+      "out": 223,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 952,
+      "out": 941,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "<ANSWER>An advanced-level scene may contain up to 6 hazards.</ANSWER>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "<ANSWER>An advanced-level scene may contain up to 6 hazards according to the hazard requirements specified in the project details.</ANSWER>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "<ANSWER>A standard scene may contain between 3 and 5 hazards, with an advanced scene allowing up to 6 hazards.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "<ANSWER>The scenes must achieve a frame rate of 72 FPS on all supported headsets.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "<ANSWER>The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects and using baked lighting to optimize performance.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "<ANSWER>Trainers use a form-based scene editor, which has been approved for the first release, to create and edit VR safety-training scenes.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "<ANSWER>Forklifts must maintain a clearance of 1.5 meters to pedestrian walkways.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented by ensuring that no real employee faces or names are used, and by utilizing synthetic avatars in the VR scenes. \n\n<MEMORY>{\n  \"project\": {\n    \"goal\": \"Generate VR safety-training scenes for warehouse staff from short text descriptions\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"key_components\": [\n      \"NLP for text interpretation\",\n      \"Scene generation engine in Unity\",\n      \"Integration with Unity for dynamic scene creation\",\n      \"User interface for input and preview\",\n      \"Testing and iteration with feedback\",\n      \"Deployment on standalone VR headsets\",\n      \"Automatic scene validation system\",\n      \"Form-based scene editor for trainers\"\n    ],\n    \"technologies\": [\n      \"Unity\",\n      \"C#\",\n      \"NLP models like GPT or BERT\",\n      \"XR Interaction Toolkit\"\n    ],\n    \"performance_requirements\": {\n      \"frame_rate\": \"72 FPS on all supported headsets\"\n    },\n    \"user_requirements\": {\n      \"non_programmer_friendly_UI\": true,\n      \"form_based_editor\": true\n    },\n    \"scene_components\": [\n      \"room\",\n      \"shelving\",\n      \"forklifts\",\n      \"pallets\",\n      \"hazards such as spills or blocked exits\"\n    ],\n    \"hazard_requirements\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": 5,\n      \"advanced_max_hazards\": 6\n    ],\n    \"validation_requirements\": {\n      \"automatic_check\": true,\n      \"criteria\": [\n        \"no overlapping objects\",\n        \"accessible hazard placements\",\n        \"adherence to safety standards\",\n        \"forklifts must maintain 1.5 m clearance to pedestrian walkways\"\n      ]\n    },\n    \"legal_requirements\": {\n      \"no_real_employee_faces_or_names\": true,\n      \"use_synthetic_avatars\": true\n    }\n  },\n  \"requirements\": {\n    \"goal\": \"Generate VR safety-training scenes for warehouse staff from short text descriptions\",\n    \"target_platform\": \"Unity on standalone headsets\",\n    \"key_components\": [\n      \"NLP for text interpretation\",\n      \"Scene generation engine in Unity\",\n      \"Integration with Unity for dynamic scene creation\",\n      \"User interface for input and preview\",\n      \"Testing and iteration with feedback\",\n      \"Deployment on standalone VR headsets\",\n      \"Automatic scene validation system\",\n      \"Form-based scene editor for trainers\"\n    ],\n    \"technologies\": [\n      \"Unity\",\n      \"C#\",\n      \"NLP models like GPT or BERT\",\n      \"XR Interaction Toolkit\"\n    ],\n    \"performance_requirements\": {\n      \"frame_rate\": \"72 FPS on all supported headsets\"\n    },\n    \"user_requirements\": {\n      \"non_programmer_friendly_UI\": true,\n      \"form_based_editor\": true\n    },\n    \"scene_components\": [\n      \"room\",\n      \"shelving\",\n      \"forklifts\",\n      \"pallets\",\n      \"hazards such as spills or blocked exits\"\n    ],\n    \"hazard_requirements\": {\n      \"min_hazards\": 3,\n      \"max_hazards\": 5,\n      \"advanced_max_hazards\": 6\n    ],\n    \"validation_requirements\": {\n      \"automatic_check\": true,\n      \"criteria\": [\n        \"no overlapping objects\",\n        \"accessible hazard placements\",\n        \"adherence to safety standards\",\n        \"forklifts must maintain 1.5 m clearance to pedestrian walkways\"\n      ]\n    },\n    \"legal_requirements\": {\n      \"no_real_employee_faces_or_names\": true,\n      \"use_synthetic_avatars\": true\n    }\n  },\n  \"performance_issue\": {\n    \"headset\": \"B\",\n    \"current_fps\": 58,\n    \"target_fps\": 72,\n    \"suggested_solutions\": [\n      \"Optimize scene complexity\",\n      \"Improve asset management\",\n      \"Code optimization\",\n      \"Adjust Unity settings\",\n      \"Testing and iteration\",\n      \"Consider alternative technologies\"\n    ],\n    \"decided_solutions\": [\n      \"Limit scenes to 150 dynamic objects\",\n      \"Use baked lighting\"\n    ]\n  },\n  \"pilot_results\": {\n    \"trainee_performance\": {\n      \"effective_hazards\": 6,\n      \"overwhelming_hazards\": 8\n    }\n  },\n  \"form_based_editor\": {\n    \"status\": \"approved for first release\"\n  }\n}</MEMORY>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 3,
+  "seed": 1003,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 113.053
+}

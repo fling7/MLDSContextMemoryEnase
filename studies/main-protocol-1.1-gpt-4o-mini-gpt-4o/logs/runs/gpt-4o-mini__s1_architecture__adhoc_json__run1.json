@@ -1,0 +1,237 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "adhoc_json",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 95,
+      "out": 539,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 86,
+      "out": 88,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 115,
+      "out": 367,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 133,
+      "out": 591,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 227,
+      "out": 247,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 212,
+      "out": 168,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 206,
+      "out": 339,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 196,
+      "out": 194,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 227,
+      "out": 190,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 234,
+      "out": 189,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 237,
+      "out": 207,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 236,
+      "out": 200,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 238,
+      "out": 465,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 234,
+      "out": 295,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 269,
+      "out": 295,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 271,
+      "out": 290,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 287,
+      "out": 367,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 316,
+      "out": 290,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 329,
+      "out": 345,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 340,
+      "out": 703,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The currently decided ingestion broker is RabbitMQ, as it is listed as the only option in the ingestion layer. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\"},\"hosting\":{\"location\":\"Frankfurt data centre\",\"reason\":\"operator contract\"},\"ingestion_layer\":{\"options\":[\"RabbitMQ\"],\"trade_offs\":{\"RabbitMQ\":{\"pros\":[\"Reliable Messaging\",\"Flexible Routing\",\"Multiple Messaging Protocols\",\"High Availability\"],\"cons\":[\"Higher Overhead Compared to MQTT\",\"Complex Configuration\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"2 VMs\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\"},\"ingestion_broker\":\"RabbitMQ\"}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted in the Frankfurt data centre due to the operator contract. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\"},\"hosting\":{\"location\":\"Frankfurt data centre\",\"reason\":\"operator contract\"},\"ingestion_layer\":{\"options\":[\"RabbitMQ\"],\"trade_offs\":{\"RabbitMQ\":{\"pros\":[\"Reliable Messaging\",\"Flexible Routing\",\"Multiple Messaging Protocols\",\"High Availability\"],\"cons\":[\"Higher Overhead Compared to MQTT\",\"Complex Configuration\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"2 VMs\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\"},\"backend_hosting\":{\"location\":\"Frankfurt data centre\",\"reason\":\"operator contract\"}}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The currently decided ingestion broker is a Managed Kafka Service, chosen for its scalability, high throughput, durability, and fault tolerance, despite the potential learning curve and higher costs. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\",\"security\":{\"encryption\":\"enabled\",\"authentication\":\"client certificates (OCPP security profile 3)\"},\"load_test_results\":{\"latency\":\"1.4 seconds\",\"throughput\":\"600 messages per second\"}},\"hosting\":{\"location\":\"Managed cloud service in an EU region\",\"reason\":\"operator contract renegotiation\"},\"ingestion_layer\":{\"options\":[\"Managed Kafka Service\"],\"trade_offs\":{\"Managed Kafka\":{\"pros\":[\"Scalability\",\"High Throughput\",\"Durability\",\"Fault Tolerance\"],\"cons\":[\"Potentially Higher Cost\",\"Learning Curve for Team\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"1,500 EUR per month\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\",\"managed_service\":\"available in region\"},\"reason_for_switch\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\",\"mutual_tls_termination\":{\"gateway_support\":\"Yes\",\"load_balancer_recommendation\":\"Consider for performance and management benefits.\",\"termination_location\":\"gateway\"},\"dashboard_latency_target\":\"2 seconds\",\"open_issues\":[\"None explicitly mentioned, but potential considerations include the learning curve for the team regarding Managed Kafka and the budget constraints in relation to the existing RabbitMQ system.\"],\"ingestion_broker\":\"Managed Kafka Service\"}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the existing system was superseded by the choice of a Managed Kafka Service due to the need for improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\",\"security\":{\"encryption\":\"enabled\",\"authentication\":\"client certificates (OCPP security profile 3)\"},\"load_test_results\":{\"latency\":\"1.4 seconds\",\"throughput\":\"600 messages per second\"}},\"hosting\":{\"location\":\"Managed cloud service in an EU region\",\"reason\":\"operator contract renegotiation\"},\"ingestion_layer\":{\"options\":[\"Managed Kafka Service\"],\"trade_offs\":{\"Managed Kafka\":{\"pros\":[\"Scalability\",\"High Throughput\",\"Durability\",\"Fault Tolerance\"],\"cons\":[\"Potentially Higher Cost\",\"Learning Curve for Team\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"1,500 EUR per month\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\",\"managed_service\":\"available in region\"},\"reason_for_switch\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\",\"mutual_tls_termination\":{\"gateway_support\":\"Yes\",\"load_balancer_recommendation\":\"Consider for performance and management benefits.\",\"termination_location\":\"gateway\"},\"dashboard_latency_target\":\"2 seconds\",\"open_issues\":[\"None explicitly mentioned, but potential considerations include the learning curve for the team regarding Managed Kafka and the budget constraints in relation to the existing RabbitMQ system.\"],\"superseded_broker_decision\":{\"previous_broker\":\"RabbitMQ\",\"new_broker\":\"Managed Kafka Service\",\"reason\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\"}} </MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted in a managed cloud service located in an EU region due to operator contract renegotiation. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\",\"security\":{\"encryption\":\"enabled\",\"authentication\":\"client certificates (OCPP security profile 3)\"},\"load_test_results\":{\"latency\":\"1.4 seconds\",\"throughput\":\"600 messages per second\"}},\"hosting\":{\"location\":\"Managed cloud service in an EU region\",\"reason\":\"operator contract renegotiation\"},\"ingestion_layer\":{\"options\":[\"Managed Kafka Service\"],\"trade_offs\":{\"Managed Kafka\":{\"pros\":[\"Scalability\",\"High Throughput\",\"Durability\",\"Fault Tolerance\"],\"cons\":[\"Potentially Higher Cost\",\"Learning Curve for Team\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"1,500 EUR per month\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\",\"managed_service\":\"available in region\"},\"reason_for_switch\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\",\"mutual_tls_termination\":{\"gateway_support\":\"Yes\",\"load_balancer_recommendation\":\"Consider for performance and management benefits.\",\"termination_location\":\"gateway\"},\"dashboard_latency_target\":\"2 seconds\",\"open_issues\":[\"None explicitly mentioned, but potential considerations include the learning curve for the team regarding Managed Kafka and the budget constraints in relation to the existing RabbitMQ system.\"]}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "<ANSWER>The dashboard latency target is set at 2 seconds. This target aims to ensure timely data presentation for users. </ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is every 10 seconds, as specified in the charge points configuration. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\",\"security\":{\"encryption\":\"enabled\",\"authentication\":\"client certificates (OCPP security profile 3)\"},\"load_test_results\":{\"latency\":\"1.4 seconds\",\"throughput\":\"600 messages per second\"}},\"hosting\":{\"location\":\"Managed cloud service in an EU region\",\"reason\":\"operator contract renegotiation\"},\"ingestion_layer\":{\"options\":[\"Managed Kafka Service\"],\"trade_offs\":{\"Managed Kafka\":{\"pros\":[\"Scalability\",\"High Throughput\",\"Durability\",\"Fault Tolerance\"],\"cons\":[\"Potentially Higher Cost\",\"Learning Curve for Team\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"1,500 EUR per month\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\",\"managed_service\":\"available in region\"},\"reason_for_switch\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\",\"mutual_tls_termination\":{\"gateway_support\":\"Yes\",\"load_balancer_recommendation\":\"Consider for performance and management benefits.\",\"termination_location\":\"gateway\"},\"dashboard_latency_target\":\"2 seconds\",\"open_issues\":[\"None explicitly mentioned, but potential considerations include the learning curve for the team regarding Managed Kafka and the budget constraints in relation to the existing RabbitMQ system.\"]}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is TimescaleDB, which is based on PostgreSQL and has compression enabled. This choice supports improved scalability and durability for handling high-throughput data streams. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\",\"security\":{\"encryption\":\"enabled\",\"authentication\":\"client certificates (OCPP security profile 3)\"},\"load_test_results\":{\"latency\":\"1.4 seconds\",\"throughput\":\"600 messages per second\"}},\"hosting\":{\"location\":\"Managed cloud service in an EU region\",\"reason\":\"operator contract renegotiation\"},\"ingestion_layer\":{\"options\":[\"Managed Kafka Service\"],\"trade_offs\":{\"Managed Kafka\":{\"pros\":[\"Scalability\",\"High Throughput\",\"Durability\",\"Fault Tolerance\"],\"cons\":[\"Potentially Higher Cost\",\"Learning Curve for Team\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"1,500 EUR per month\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\",\"managed_service\":\"available in region\"},\"reason_for_switch\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\",\"mutual_tls_termination\":{\"gateway_support\":\"Yes\",\"load_balancer_recommendation\":\"Consider for performance and management benefits.\",\"termination_location\":\"gateway\"},\"dashboard_latency_target\":\"2 seconds\",\"open_issues\":[\"None explicitly mentioned, but potential considerations include the learning curve for the team regarding Managed Kafka and the budget constraints in relation to the existing RabbitMQ system.\"]}</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS is terminated at the gateway.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget is limited to 1,500 EUR per month. This budget constraint is relevant in the context of the existing RabbitMQ system and the potential costs associated with switching to a Managed Kafka Service. \n\n<MEMORY>{\"charge_points\":{\"protocol\":\"OCPP 1.6J\",\"communication_method\":\"WebSockets\",\"message_rate_estimate\":\"6 + S messages per minute per charge point, where S is the average status changes per minute.\",\"meter_value_frequency\":\"10 seconds\",\"security\":{\"encryption\":\"enabled\",\"authentication\":\"client certificates (OCPP security profile 3)\"},\"load_test_results\":{\"latency\":\"1.4 seconds\",\"throughput\":\"600 messages per second\"}},\"hosting\":{\"location\":\"Managed cloud service in an EU region\",\"reason\":\"operator contract renegotiation\"},\"ingestion_layer\":{\"options\":[\"Managed Kafka Service\"],\"trade_offs\":{\"Managed Kafka\":{\"pros\":[\"Scalability\",\"High Throughput\",\"Durability\",\"Fault Tolerance\"],\"cons\":[\"Potentially Higher Cost\",\"Learning Curve for Team\"]}}},\"infrastructure_constraints\":{\"existing_system\":\"RabbitMQ\",\"budget_limit\":\"1,500 EUR per month\"},\"database\":{\"type\":\"TimescaleDB\",\"base\":\"PostgreSQL\",\"compression\":\"enabled\",\"managed_service\":\"available in region\"},\"reason_for_switch\":\"Improved scalability, better handling of high-throughput data streams, and enhanced durability and fault tolerance.\",\"mutual_tls_termination\":{\"gateway_support\":\"Yes\",\"load_balancer_recommendation\":\"Consider for performance and management benefits.\",\"termination_location\":\"gateway\"},\"dashboard_latency_target\":\"2 seconds\",\"open_issues\":[\"None explicitly mentioned, but potential considerations include the learning curve for the team regarding Managed Kafka and the budget constraints in relation to the existing RabbitMQ system.\"]}</MEMORY>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 30,
+  "seconds": 151.183
+}

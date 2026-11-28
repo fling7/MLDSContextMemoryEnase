@@ -1,0 +1,99 @@
+ContextMLDS – Studie mit echtem Sprachmodell, 25.11.2026
+
+Versuchsplan
+------------
+Backend: OpenAI API, https://api.openai.com/v1
+Angefordertes Modell: gpt-4o-mini
+Beim API-Verbindungstest zurückgemeldeter Snapshot: gpt-4o-mini-2024-07-18
+Temperatur: 0,2
+Drei Wiederholungen mit Seeds 1001, 1002 und 1003
+Drei Szenarien: Architektur, Anforderungen, Sicherheit
+Jeweils 20 Dialogschritte und 10, 8 bzw. 8 Prüffragen
+Fünf Bedingungen: history, nl_summary, adhoc_json, ctx_inwindow, ctx_gatekeeper
+Gesamt: 45 Durchläufe, 900 Dialogschritte, 390 Prüffragen
+Gatekeeper: höchstens zwei Reparaturversuche pro Dialogschritt, wie im Original
+
+Die Ausführung verwendet die Originalfunktionen chat(), run(), die Prompts,
+den Validator und die regexbasierte Bewertung aus dem Replikationspaket.
+Wie im Original übernimmt ctx_inwindow den vom Validator gelieferten Zustand
+auch bei Verstößen. ctx_gatekeeper behält nach einer abgelehnten Änderung den
+vorherigen Zustand. Abgelehnte Antworten und Reparaturen bleiben im Dialog.
+Die Gold-Patches und erwarteten Prüfmuster werden nicht an das Modell gesendet.
+run_live_study.py ergänzt Protokollierung, Wiederaufnahme und parallele
+Ausführung unabhängiger Durchläufe. Der vollständige Versuchsplan bleibt gleich.
+Die geprüften Originalquelltexte sind in logs/source_verification.json verzeichnet.
+
+Ausführung
+----------
+Die Modellanfragen wurden mit dem vom Nutzer bereitgestellten API-Zugang
+ausgeführt. Es wurde kein lokales Modell und kein Ollama installiert.
+Der Schlüssel wurde nur im Arbeitsspeicher an den Prozess übergeben.
+Er ist nicht Bestandteil der Quelltexte, Ergebnisdaten oder Protokolle.
+
+Die direkte Verwendung des beim Verbindungstest genannten Snapshots wurde
+vom API-Projekt abgewiesen. Die Studie verwendet deshalb den zugelassenen
+Alias gpt-4o-mini, wie in der Original-README. Der fehlgeschlagene Einrichtungslauf
+ist in logs/setup_failed_* und logs/setup_note.txt separat dokumentiert.
+
+Die Parallelität wurde nach dem Start von 3 auf 15 unabhängige Durchläufe erhöht.
+Nach 39 vollständigen Durchläufen wurde der Hintergrundprozess durch einen
+Reset der Ausführungsumgebung beendet und für die sechs offenen Durchläufe
+erneut gestartet. Die gespeicherten vollständigen Durchläufe blieben erhalten.
+Bereits vollständig protokollierte Antworten wurden bei der Wiederaufnahme
+unverändert verwendet; die zugehörigen Anfragen wurden exakt abgeglichen.
+Unvollständige HTTP-Anfragen beim Neustart zählen nicht als auswertbare Antworten.
+Die Tokenzählungen des Datensatzes erfassen protokollierte Antworten; sie sind
+kein Abrechnungsnachweis für gegebenenfalls angefallene abgebrochene Anfragen.
+
+Ergebnisdateien
+--------------
+results/llm_study.jsonl: Ein JSON-Objekt pro Szenario/Bedingung/Wiederholung.
+Die Originalfelder scenario, condition, turns und probes bleiben erhalten.
+Ergänzt sind model, run, seed, temperature, backend, api_calls und seconds.
+Das Feld seconds misst die Laufzeit seit dem letzten Start des jeweiligen
+Durchlaufs; es ist keine standardisierte Latenzmessung für Modellvergleiche.
+
+results/summary.json: Aggregierte Kennzahlen und Prüfstatus.
+logs/transcripts/: Tatsächlich gesendete Nachrichten, Modellantworten, gemeldete
+Tokenzahlen und Dauer jedes abgeschlossenen API-Aufrufs.
+logs/runs/: Einzelne abgeschlossene Durchläufe.
+logs/execution.json: Ausführungsumgebung und Versuchsparameter.
+logs/api_smoke_test.json: Antwort des vorbereitenden Verbindungstests.
+
+Prüfung und Grenzen
+------------------
+analyze_results.py spielt alle protokollierten Antworten erneut durch das
+Original-Harness ab und prüft die vollständige Übereinstimmung der Messdaten.
+Dieser Prüf-Schritt benötigt keine API-Aufrufe und erzeugt keine neuen Antworten.
+
+Die Erkennungsquote der Prüffragen basiert auf unveränderten regulären Ausdrücken,
+nicht auf einer unabhängigen menschlichen Qualitätsbewertung. Einzelne falsch
+negative oder falsch positive Bewertungen sind damit möglich.
+Patch-Gültigkeit misst die formale Gültigkeit laut Validator, nicht die
+Vollständigkeit oder sachliche Richtigkeit des gespeicherten Kontextes.
+Die Selbstprüfung wird so interpretiert, wie es das Original-Harness vorsieht.
+
+Die Tokenfelder in turns enthalten Hauptantworten und Reparaturversuche,
+aber keine Prüffragen. Die zusätzlichen Gesamtsummen in summary.json beziehen
+die Prüffragen ein. Der vorbereitende Verbindungstest ist nicht Teil der Studie.
+Ein API-Seed garantiert keine identischen Antworten bei erneuten Aufrufen.
+Einige Reparaturantworten enthalten lange Wiederholungen und erreichen
+16.384 Output-Token. Die Anzahl solcher Antworten wird separat ausgewiesen.
+Das Original-Harness gibt den API-Wert finish_reason nicht weiter; mögliche
+Abschneidungen sind deshalb nicht als eigenes Merkmal im Datensatz verfügbar.
+Ein Modell, drei Szenarien und drei Wiederholungen erlauben eine deskriptive
+Pilotstudie; daraus folgt kein allgemeiner Überlegenheitsnachweis.
+
+Wiederholen
+-----------
+Python 3.12.8 wurde verwendet; das Live-Harness benötigt nur die Standardbibliothek.
+OPENAI_API_KEY sicher in der Prozessumgebung bereitstellen und
+OPENAI_BASE_URL=https://api.openai.com/v1 setzen. In einer frischen Kopie ohne
+bereits vorhandene logs/runs- und logs/transcripts-Dateien ausführen:
+
+  python -X utf8 run_live_study.py
+  python -X utf8 analyze_results.py
+
+Bei vorhandenem Ergebnisstand nimmt der Runner die bisherige Studie wieder auf.
+Das Original-Harness kann alternativ wie in README_original.md direkt ausgeführt
+werden; zusätzliche Metadaten und Antwortprotokolle fehlen dann.

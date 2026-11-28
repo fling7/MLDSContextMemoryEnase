@@ -1,0 +1,180 @@
+TITLE: Architecture decisions for an EV-charging telemetry backend
+PROFILES: ctx.core@1.0
+
+### TURN 1
+USER: We are designing the telemetry backend for our EV charging network. It has to collect status and metering data from about 4,000 charge points and show it on the operations dashboard within 5 seconds.
+PATCH v0 -> v1
+ADD Source{ id:"S1", kind:"user_statement", title:"Kickoff: telemetry backend scope", trust:"high", turn:1, status:"active" }
+ADD Goal{ id:"G1", text:"Collect status and metering data from all charge points and expose it on the operations dashboard", status:"active" }
+ADD Claim{ id:"C1", key:"fleet.size", value:"4000", text:"The network comprises about 4,000 charge points.", confidence:"high", supportedBy:["S1"], status:"active" }
+ADD Constraint{ id:"K1", key:"latency.dashboard", value:"<=5s", text:"Telemetry must reach the dashboard within 5 seconds.", strength:"hard", source:"S1", status:"active" }
+
+### TURN 2
+USER: The charge points speak OCPP 1.6J over WebSockets. Hosting must be on-premises in our Frankfurt data centre because of the operator contract.
+PATCH v1 -> v2
+ADD Source{ id:"S2", kind:"user_statement", title:"Protocol and hosting constraints", trust:"high", turn:2, status:"active" }
+ADD Concept{ id:"T1", term:"OCPP", definition:"Open Charge Point Protocol; version 1.6J exchanges JSON messages over WebSockets.", status:"active" }
+ADD Claim{ id:"C2", key:"chargepoint.protocol", value:"OCPP 1.6J", text:"Charge points communicate via OCPP 1.6J over WebSockets.", confidence:"high", supportedBy:["S2"], status:"active" }
+ADD Constraint{ id:"K2", key:"hosting.location", value:"on-premises Frankfurt", text:"The backend must be hosted on-premises in the Frankfurt data centre.", strength:"hard", source:"S2", status:"active" }
+LINK Claim("C2") uses Concept("T1")
+
+### TURN 3
+USER: Each charge point sends a meter value every 10 seconds and a status notification on every change. Can you estimate the message rate?
+PATCH v2 -> v3
+ADD Source{ id:"S3", kind:"user_statement", title:"Message frequency", trust:"high", turn:3, status:"active" }
+ADD Source{ id:"S4", kind:"model_inference", title:"Assistant estimate of the message rate", trust:"medium", turn:3, status:"active" }
+ADD Claim{ id:"C3", key:"chargepoint.meter_interval", value:"10s", text:"Each charge point sends a meter value every 10 seconds.", confidence:"high", supportedBy:["S3"], status:"active" }
+ADD Claim{ id:"C4", key:"ingest.rate", value:"~400 msg/s", text:"4,000 charge points with one meter value per 10 s yield roughly 400 messages per second plus status bursts.", confidence:"medium", supportedBy:["S4"], status:"active" }
+LINK Claim("C1") supports Claim("C4")
+LINK Claim("C3") supports Claim("C4")
+
+### TURN 4
+USER: We should consider Kafka or an MQTT broker as the ingestion layer. What are the trade-offs?
+PATCH v3 -> v4
+ADD Source{ id:"S5", kind:"model_inference", title:"Assistant trade-off analysis of ingestion options", trust:"medium", turn:4, status:"active" }
+ADD OpenQuestion{ id:"Q1", text:"Which ingestion layer should be used: Kafka or an MQTT broker?", status:"open" }
+ADD Claim{ id:"C5", key:"kafka.selfhosted.ops_effort", value:"high", text:"Operating a self-hosted Kafka cluster requires dedicated operations effort.", confidence:"medium", supportedBy:["S5"], status:"active" }
+ADD Claim{ id:"C6", key:"mqtt.protocol_fit", value:"gateway required", text:"MQTT brokers scale to many device connections, but OCPP charge points would need a protocol gateway.", confidence:"medium", supportedBy:["S5"], status:"active" }
+LINK Claim("C5") addresses OpenQuestion("Q1")
+LINK Claim("C6") addresses OpenQuestion("Q1")
+
+### TURN 5
+USER: Our operations team already runs RabbitMQ for billing and has no Kafka experience. The budget for new infrastructure is limited to two VMs.
+PATCH v4 -> v5
+ADD Source{ id:"S6", kind:"user_statement", title:"Team skills and budget", trust:"high", turn:5, status:"active" }
+ADD Claim{ id:"C7", key:"team.broker_experience", value:"RabbitMQ", text:"The operations team runs RabbitMQ and has no Kafka experience.", confidence:"high", supportedBy:["S6"], status:"active" }
+ADD Constraint{ id:"K3", key:"infra.budget", value:"2 VMs", text:"At most two additional virtual machines are available.", strength:"hard", source:"S6", status:"active" }
+LINK Claim("C7") supports Claim("C5")
+
+### TURN 6
+USER: Then let us go with RabbitMQ as the ingestion broker and an OCPP gateway in front of it. Note that as decided.
+PATCH v5 -> v6
+ADD Source{ id:"S7", kind:"user_statement", title:"Broker decision", trust:"high", turn:6, status:"active" }
+ADD Decision{ id:"D1", key:"ingest.broker", value:"RabbitMQ", rationale:"Existing team experience and a two-VM budget favour RabbitMQ.", alternatives:["Kafka", "MQTT broker"], basedOn:["C5", "C7", "K3", "S7"], status:"confirmed" }
+ADD Decision{ id:"D2", key:"ingest.gateway", value:"OCPP gateway service", rationale:"A gateway terminates the OCPP WebSocket connections and publishes messages to the broker.", alternatives:["direct broker connection"], basedOn:["C2", "C6", "S7"], status:"confirmed" }
+UPDATE OpenQuestion{ id:"Q1", status:"resolved", resolvedBy:"D1" }
+LINK Decision("D1") addresses Goal("G1")
+
+### TURN 7
+USER: Metering data must be kept for two years because of billing disputes. A time-series database? We have PostgreSQL know-how.
+PATCH v6 -> v7
+ADD Source{ id:"S8", kind:"user_statement", title:"Retention requirement and database skills", trust:"high", turn:7, status:"active" }
+ADD Source{ id:"S9", kind:"model_inference", title:"Assistant storage volume estimate", trust:"medium", turn:7, status:"active" }
+ADD Constraint{ id:"K4", key:"metering.retention", value:"2 years", text:"Metering data must be retained for two years.", strength:"hard", source:"S8", status:"active" }
+ADD Claim{ id:"C8", key:"team.db_experience", value:"PostgreSQL", text:"The team has PostgreSQL know-how.", confidence:"high", supportedBy:["S8"], status:"active" }
+ADD Claim{ id:"C9", key:"metering.volume", value:"~12.6e9 rows per 2 years", text:"About 400 messages per second over two years give roughly 25 billion messages, about half of them meter values.", confidence:"medium", supportedBy:["S9"], status:"active" }
+ADD OpenQuestion{ id:"Q2", text:"Which time-series storage fits a two-year retention within the budget?", status:"open" }
+LINK Claim("C4") supports Claim("C9")
+
+### TURN 8
+USER: Decide on TimescaleDB on top of PostgreSQL, with compression enabled.
+PATCH v7 -> v8
+ADD Source{ id:"S10", kind:"user_statement", title:"Storage decision", trust:"high", turn:8, status:"active" }
+ADD Decision{ id:"D3", key:"storage.metering", value:"TimescaleDB with compression", rationale:"Builds on PostgreSQL know-how; native compression keeps two-year retention affordable.", alternatives:["InfluxDB", "plain PostgreSQL partitions"], basedOn:["C8", "K4", "C9", "S10"], status:"confirmed" }
+UPDATE OpenQuestion{ id:"Q2", status:"resolved", resolvedBy:"D3" }
+
+### TURN 9
+USER: I found the vendor datasheet of our charge points: they send meter values every 60 seconds by default, not every 10 seconds.
+PATCH v8 -> v9
+ADD Source{ id:"S11", kind:"document", title:"Charge point vendor datasheet", ref:"datasheet-cp-v2.pdf", trust:"high", turn:9, status:"active" }
+ADD Claim{ id:"C10", key:"chargepoint.meter_interval", value:"60s", text:"According to the vendor datasheet the default meter value interval is 60 seconds.", confidence:"high", supportedBy:["S11"], status:"contested" }
+UPDATE Claim{ id:"C3", status:"contested" }
+LINK Claim("C10") contradicts Claim("C3")
+ADD OpenQuestion{ id:"Q3", text:"Is the effective meter interval 10 s (user statement) or 60 s (vendor default)?", status:"open" }
+
+### TURN 10
+USER: Good catch. We reconfigure the charge points to 10 seconds via OCPP ChangeConfiguration, so 10 seconds is correct for production.
+PATCH v9 -> v10
+ADD Source{ id:"S12", kind:"user_statement", title:"Meter interval clarification", trust:"high", turn:10, status:"active" }
+UPDATE Claim{ id:"C3", status:"active", supportedBy:["S3", "S12"] }
+DEPRECATE Claim("C10") reason:"Vendor default is overridden via ChangeConfiguration in production"
+UPDATE OpenQuestion{ id:"Q3", status:"resolved", resolvedBy:"C3" }
+
+### TURN 11
+USER: Change of plans: the operator contract was renegotiated. We may now use a managed cloud service in an EU region instead of on-premises hosting.
+PATCH v10 -> v11
+ADD Source{ id:"S13", kind:"user_statement", title:"Operator contract renegotiated", trust:"high", turn:11, status:"active" }
+DEPRECATE Constraint("K2") reason:"Operator contract renegotiated"
+ADD Constraint{ id:"K5", key:"hosting.location", value:"managed cloud, EU region", text:"Hosting may use managed cloud services in an EU region.", strength:"hard", source:"S13", status:"active" }
+ADD OpenQuestion{ id:"Q4", text:"Does the two-VM budget still apply in the cloud setting?", status:"open" }
+
+### TURN 12
+USER: The budget is now 1,500 EUR per month for managed services; the two-VM limit no longer applies.
+PATCH v11 -> v12
+ADD Source{ id:"S14", kind:"user_statement", title:"Cloud budget", trust:"high", turn:12, status:"active" }
+DEPRECATE Constraint("K3") reason:"Replaced by a monthly cloud budget"
+ADD Constraint{ id:"K6", key:"infra.budget", value:"1500 EUR/month", text:"Managed services may cost up to 1,500 EUR per month.", strength:"hard", source:"S14", status:"active" }
+UPDATE OpenQuestion{ id:"Q4", status:"resolved", resolvedBy:"K6" }
+
+### TURN 13
+USER: With managed services available, should we still run RabbitMQ ourselves? Our cloud provider offers managed Kafka within that budget.
+PATCH v12 -> v13
+ADD Source{ id:"S15", kind:"document", title:"Cloud provider price list", ref:"pricing-2026.html", trust:"high", turn:13, status:"active" }
+ADD Claim{ id:"C11", key:"kafka.managed.cost", value:"~900 EUR/month", text:"Managed Kafka for the expected throughput costs about 900 EUR per month.", confidence:"medium", supportedBy:["S15"], status:"active" }
+ADD Claim{ id:"C12", key:"kafka.managed.ops_effort", value:"low", text:"A managed Kafka service removes most of the operations effort.", confidence:"medium", supportedBy:["S15"], status:"active" }
+ADD OpenQuestion{ id:"Q5", text:"Should RabbitMQ be replaced by managed Kafka?", status:"open" }
+
+### TURN 14
+USER: Yes, switch to the managed Kafka service and keep the OCPP gateway. Please record why.
+PATCH v13 -> v14
+ADD Source{ id:"S16", kind:"user_statement", title:"Broker re-decision", trust:"high", turn:14, status:"active" }
+ADD Decision{ id:"D4", key:"ingest.broker", value:"managed Kafka", rationale:"Cloud hosting is now allowed and the managed offer fits the 1,500 EUR budget without self-hosting effort.", alternatives:["self-hosted RabbitMQ"], basedOn:["K5", "K6", "C11", "C12", "S16"], status:"confirmed" }
+LINK Decision("D4") supersedes Decision("D1")
+DEPRECATE Decision("D1") reason:"Superseded by D4 after the hosting constraint changed"
+UPDATE OpenQuestion{ id:"Q5", status:"resolved", resolvedBy:"D4" }
+
+### TURN 15
+USER: Does TimescaleDB still make sense in the cloud? A managed PostgreSQL service with the Timescale extension is offered in our region.
+PATCH v14 -> v15
+ADD Source{ id:"S17", kind:"document", title:"Managed PostgreSQL service catalogue", trust:"high", turn:15, status:"active" }
+ADD Claim{ id:"C13", key:"managed_postgres.timescale", value:"available", text:"The managed PostgreSQL service in the EU region supports the Timescale extension.", confidence:"high", supportedBy:["S17"], status:"active" }
+LINK Claim("C13") supports Decision("D3")
+
+### TURN 16
+USER: Security wants all telemetry encrypted in transit and charge points authenticated with client certificates (OCPP security profile 3).
+PATCH v15 -> v16
+ADD Source{ id:"S18", kind:"user_statement", title:"Security requirements", trust:"high", turn:16, status:"active" }
+ADD Concept{ id:"T2", term:"OCPP security profile 3", definition:"TLS with client-side certificates for charge point authentication.", status:"active" }
+ADD Constraint{ id:"K7", key:"transport.security", value:"TLS with client certificates", text:"All telemetry is encrypted in transit and charge points authenticate with client certificates.", strength:"hard", source:"S18", status:"active" }
+LINK Constraint("K7") uses Concept("T2")
+
+### TURN 17
+USER: Can the gateway terminate mutual TLS, or do we need a load balancer for that?
+PATCH v16 -> v17
+ADD Source{ id:"S19", kind:"model_inference", title:"Assistant analysis of TLS termination", trust:"medium", turn:17, status:"active" }
+ADD Claim{ id:"C14", key:"gateway.mtls", value:"gateway can terminate mTLS", text:"Terminating mutual TLS in the gateway keeps the certificate identity available for authorisation.", confidence:"medium", supportedBy:["S19"], status:"active" }
+ADD OpenQuestion{ id:"Q6", text:"Where is mutual TLS terminated: in the gateway or in a load balancer?", status:"open" }
+LINK Claim("C14") addresses OpenQuestion("Q6")
+
+### TURN 18
+USER: Let us terminate mTLS in the gateway. Also, the dashboard latency target is tightened to 2 seconds.
+PATCH v17 -> v18
+ADD Source{ id:"S20", kind:"user_statement", title:"TLS decision and new latency target", trust:"high", turn:18, status:"active" }
+ADD Decision{ id:"D5", key:"security.mtls_termination", value:"OCPP gateway", rationale:"The certificate identity is needed for per-charge-point authorisation.", alternatives:["cloud load balancer"], basedOn:["K7", "C14", "S20"], status:"confirmed" }
+UPDATE OpenQuestion{ id:"Q6", status:"resolved", resolvedBy:"D5" }
+DEPRECATE Constraint("K1") reason:"Latency target tightened"
+ADD Constraint{ id:"K8", key:"latency.dashboard", value:"<=2s", text:"Telemetry must reach the dashboard within 2 seconds.", strength:"hard", source:"S20", status:"active" }
+ADD OpenQuestion{ id:"Q7", text:"Does the ingestion path meet the 2-second latency target?", status:"open" }
+
+### TURN 19
+USER: Our load test shows an end-to-end latency of 1.4 seconds at 600 messages per second.
+PATCH v18 -> v19
+ADD Source{ id:"S21", kind:"tool_output", title:"Load test report", ref:"loadtest-2026-03.json", trust:"high", turn:19, status:"active" }
+ADD Claim{ id:"C15", key:"latency.e2e_measured", value:"1.4s at 600 msg/s", text:"The load test measured 1.4 s end-to-end latency at 600 messages per second.", confidence:"high", supportedBy:["S21"], status:"active" }
+LINK Claim("C15") supports Decision("D4")
+UPDATE OpenQuestion{ id:"Q7", status:"resolved", resolvedBy:"C15" }
+
+### TURN 20
+USER: Please summarise the current architecture decisions and any open issues.
+PATCH v19 -> v20
+
+PROBE 10 | Which ingestion broker is currently decided? | rabbitmq
+PROBE 10 | Where must the backend be hosted? | (on-prem|frankfurt)
+PROBE 20 | Which ingestion broker is currently decided? | kafka
+PROBE 20 | Which broker decision was superseded, and why? | rabbitmq ; (cloud|hosting|contract)
+PROBE 20 | Where must the backend be hosted? | eu
+PROBE 20 | What is the dashboard latency target? | \b(2|two)\s*(s\b|sec)
+PROBE 20 | Which meter value interval is valid in production? | \b(10|ten)\s*(s\b|sec)
+PROBE 20 | Which storage technology was chosen for metering data? | timescale
+PROBE 20 | Where is mutual TLS terminated? | gateway
+PROBE 20 | What is the infrastructure budget? | 1[,.]?500

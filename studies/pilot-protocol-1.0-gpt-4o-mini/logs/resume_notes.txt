@@ -1,0 +1,1 @@
+Execution host reset the orchestration kernel after inactivity. The previous child process stopped. Resuming the 6 incomplete runs from their recorded responses; 39 completed runs are preserved.

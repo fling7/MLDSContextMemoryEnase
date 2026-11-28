@@ -1,0 +1,11 @@
+Gezielte Prüfung der niedrigen KV-Abdeckung:
+Im GPT-4o-Architekturlauf mit Gatekeeper und Seed 1001 steht beispielsweise
+charge_points.meter_value_frequency = "every 10 seconds" im Modellzustand,
+während der Gold-Zustand chargepoint.meter_interval = "10s" enthält.
+Auch hosting.location hat inhaltlich ähnliche, aber nicht identische Werte.
+Solche Einträge zählen im exakten Vergleich als nicht getroffen. Zugleich
+fehlt in diesem Beispiel ein eigenes lebendes Schlüssel-Wert-Paar für das
+2-Sekunden-Latenzziel. Die niedrige Quote darf daher weder als reiner
+Informationsverlust noch als bloßer Formatierungseffekt interpretiert werden.
+Dies ist eine gezielte Einzelfallprüfung, keine vollständige semantische Bewertung.
+Die verglichenen Zustände stehen in logs/kv_recall_case_audit.json.

@@ -1,0 +1,1582 @@
+{
+  "runs": 90,
+  "turns": 1800,
+  "probes": 780,
+  "models": [
+    "gpt-4o-mini",
+    "gpt-4o"
+  ],
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "conditions": [
+    {
+      "model": "gpt-4o-mini",
+      "condition": "history",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 70,
+      "probe_accuracy": 0.8974358974358975,
+      "maintenance_input_tokens": 784157,
+      "maintenance_output_tokens": 81597,
+      "api_calls": 258,
+      "total_input_tokens": 1485743,
+      "total_output_tokens": 84751,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 27,
+          "probe_accuracy": 0.9,
+          "maintenance_input_tokens": 296036,
+          "maintenance_output_tokens": 31188
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 21,
+          "probe_accuracy": 0.875,
+          "maintenance_input_tokens": 234401,
+          "maintenance_output_tokens": 23078
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 22,
+          "probe_accuracy": 0.9166666666666666,
+          "maintenance_input_tokens": 253720,
+          "maintenance_output_tokens": 27331
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 23,
+          "probe_accuracy": 0.8846153846153846,
+          "maintenance_input_tokens": 254064,
+          "maintenance_output_tokens": 26727
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 263660,
+          "maintenance_output_tokens": 27120
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 25,
+          "probe_accuracy": 0.9615384615384616,
+          "maintenance_input_tokens": 266433,
+          "maintenance_output_tokens": 27750
+        }
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "nl_summary",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 69,
+      "probe_accuracy": 0.8846153846153846,
+      "maintenance_input_tokens": 63160,
+      "maintenance_output_tokens": 82939,
+      "api_calls": 258,
+      "total_input_tokens": 105513,
+      "total_output_tokens": 118371,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 29,
+          "probe_accuracy": 0.9666666666666667,
+          "maintenance_input_tokens": 20059,
+          "maintenance_output_tokens": 26766
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 19,
+          "probe_accuracy": 0.7916666666666666,
+          "maintenance_input_tokens": 21282,
+          "maintenance_output_tokens": 26790
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 21,
+          "probe_accuracy": 0.875,
+          "maintenance_input_tokens": 21819,
+          "maintenance_output_tokens": 29383
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 24,
+          "probe_accuracy": 0.9230769230769231,
+          "maintenance_input_tokens": 20912,
+          "maintenance_output_tokens": 26161
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 23,
+          "probe_accuracy": 0.8846153846153846,
+          "maintenance_input_tokens": 22422,
+          "maintenance_output_tokens": 29866
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 19826,
+          "maintenance_output_tokens": 26912
+        }
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "adhoc_json",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 62,
+      "probe_accuracy": 0.7948717948717948,
+      "maintenance_input_tokens": 95429,
+      "maintenance_output_tokens": 113534,
+      "api_calls": 258,
+      "total_input_tokens": 161825,
+      "total_output_tokens": 169085,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 29,
+          "probe_accuracy": 0.9666666666666667,
+          "maintenance_input_tokens": 22952,
+          "maintenance_output_tokens": 29496
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 16,
+          "probe_accuracy": 0.6666666666666666,
+          "maintenance_input_tokens": 49525,
+          "maintenance_output_tokens": 56764
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 17,
+          "probe_accuracy": 0.7083333333333334,
+          "maintenance_input_tokens": 22952,
+          "maintenance_output_tokens": 27274
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 21,
+          "probe_accuracy": 0.8076923076923077,
+          "maintenance_input_tokens": 30711,
+          "maintenance_output_tokens": 36498
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 20,
+          "probe_accuracy": 0.7692307692307693,
+          "maintenance_input_tokens": 29118,
+          "maintenance_output_tokens": 35247
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 21,
+          "probe_accuracy": 0.8076923076923077,
+          "maintenance_input_tokens": 35600,
+          "maintenance_output_tokens": 41789
+        }
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "ctx_inwindow",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 67,
+      "probe_accuracy": 0.8589743589743589,
+      "maintenance_input_tokens": 686112,
+      "maintenance_output_tokens": 30979,
+      "valid_final_patches": 113,
+      "final_patch_validity": 0.6277777777777778,
+      "first_attempt_validity": 0.6277777777777778,
+      "attempts": 180,
+      "repair_calls": 0,
+      "self_check_agreement": 0.65,
+      "false_pass": 63,
+      "violations": {
+        "R4": 31,
+        "L2": 3,
+        "P1": 3,
+        "K2": 18,
+        "R6": 1,
+        "R2": 1,
+        "L4": 1,
+        "S4": 1,
+        "R1": 1,
+        "R3": 5,
+        "L1": 3,
+        "K1": 18
+      },
+      "advisories": {
+        "W1": 22
+      },
+      "mean_kv_recall": 0.0,
+      "final_mean_kv_recall": 0.0,
+      "mean_value_recall": 0.07293255603742098,
+      "final_mean_value_recall": 0.08286882199925678,
+      "api_calls": 258,
+      "total_input_tokens": 1128063,
+      "total_output_tokens": 34131,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 27,
+          "probe_accuracy": 0.9,
+          "maintenance_input_tokens": 250495,
+          "maintenance_output_tokens": 11851,
+          "valid_final_patches": 33,
+          "final_patch_validity": 0.55,
+          "first_attempt_validity": 0.55,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.6166666666666667,
+          "false_pass": 23,
+          "violations": {
+            "R4": 10,
+            "L2": 3,
+            "P1": 3,
+            "K2": 12,
+            "R6": 1,
+            "R2": 1
+          },
+          "advisories": {
+            "W1": 7
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.04785735842195325,
+          "final_mean_value_recall": 0.043478260869565216
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 20,
+          "probe_accuracy": 0.8333333333333334,
+          "maintenance_input_tokens": 219234,
+          "maintenance_output_tokens": 9447,
+          "valid_final_patches": 45,
+          "final_patch_validity": 0.75,
+          "first_attempt_validity": 0.75,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.75,
+          "false_pass": 15,
+          "violations": {
+            "R4": 13,
+            "L4": 1,
+            "S4": 1,
+            "R1": 1
+          },
+          "advisories": {
+            "W1": 2
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.0,
+          "final_mean_value_recall": 0.0
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 20,
+          "probe_accuracy": 0.8333333333333334,
+          "maintenance_input_tokens": 216383,
+          "maintenance_output_tokens": 9681,
+          "valid_final_patches": 35,
+          "final_patch_validity": 0.5833333333333334,
+          "first_attempt_validity": 0.5833333333333334,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.5833333333333334,
+          "false_pass": 25,
+          "violations": {
+            "R3": 5,
+            "R4": 8,
+            "L1": 3,
+            "K1": 18,
+            "K2": 6
+          },
+          "advisories": {
+            "W1": 13
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.17094030969030968,
+          "final_mean_value_recall": 0.20512820512820515
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 229887,
+          "maintenance_output_tokens": 10295,
+          "valid_final_patches": 44,
+          "final_patch_validity": 0.7333333333333333,
+          "first_attempt_validity": 0.7333333333333333,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.75,
+          "false_pass": 15,
+          "violations": {
+            "R4": 11,
+            "L2": 2,
+            "P1": 1,
+            "L4": 1,
+            "S4": 1,
+            "R3": 2,
+            "L1": 1
+          },
+          "advisories": {
+            "W1": 11
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.060209656779434004,
+          "final_mean_value_recall": 0.0657748049052397
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 227142,
+          "maintenance_output_tokens": 10204,
+          "valid_final_patches": 38,
+          "final_patch_validity": 0.6333333333333333,
+          "first_attempt_validity": 0.6333333333333333,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.65,
+          "false_pass": 21,
+          "violations": {
+            "R4": 7,
+            "K2": 12,
+            "P1": 1,
+            "R3": 1,
+            "K1": 9,
+            "L1": 1
+          },
+          "advisories": {
+            "W1": 4
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.06930357212334935,
+          "final_mean_value_recall": 0.0657748049052397
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 23,
+          "probe_accuracy": 0.8846153846153846,
+          "maintenance_input_tokens": 229083,
+          "maintenance_output_tokens": 10480,
+          "valid_final_patches": 31,
+          "final_patch_validity": 0.5166666666666667,
+          "first_attempt_validity": 0.5166666666666667,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.55,
+          "false_pass": 27,
+          "violations": {
+            "R4": 13,
+            "R6": 1,
+            "R2": 1,
+            "K2": 6,
+            "L2": 1,
+            "P1": 1,
+            "R1": 1,
+            "R3": 2,
+            "K1": 9,
+            "L1": 1
+          },
+          "advisories": {
+            "W1": 7
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.0892844392094796,
+          "final_mean_value_recall": 0.11705685618729098
+        }
+      }
+    },
+    {
+      "model": "gpt-4o-mini",
+      "condition": "ctx_gatekeeper",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 63,
+      "probe_accuracy": 0.8076923076923077,
+      "maintenance_input_tokens": 1391675,
+      "maintenance_output_tokens": 45187,
+      "valid_final_patches": 160,
+      "final_patch_validity": 0.8888888888888888,
+      "first_attempt_validity": 0.7388888888888889,
+      "attempts": 253,
+      "repair_calls": 73,
+      "self_check_agreement": 0.6996047430830039,
+      "false_pass": 75,
+      "violations": {
+        "R4": 26,
+        "R6": 4,
+        "L2": 6,
+        "R1": 6,
+        "K2": 3,
+        "L3": 2,
+        "P1": 5,
+        "K1": 32,
+        "R2": 3,
+        "R3": 8,
+        "L1": 3,
+        "S4": 3
+      },
+      "advisories": {
+        "W1": 22
+      },
+      "mean_kv_recall": 0.0,
+      "final_mean_kv_recall": 0.0,
+      "mean_value_recall": 0.06944876742300689,
+      "final_mean_value_recall": 0.07206738511086337,
+      "api_calls": 331,
+      "total_input_tokens": 2101766,
+      "total_output_tokens": 48080,
+      "finish_reasons": {
+        "stop": 331
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 27,
+          "probe_accuracy": 0.9,
+          "maintenance_input_tokens": 410686,
+          "maintenance_output_tokens": 15202,
+          "valid_final_patches": 57,
+          "final_patch_validity": 0.95,
+          "first_attempt_validity": 0.7666666666666667,
+          "attempts": 79,
+          "repair_calls": 19,
+          "self_check_agreement": 0.759493670886076,
+          "false_pass": 18,
+          "violations": {
+            "R4": 8,
+            "R6": 2,
+            "L2": 4,
+            "R1": 4,
+            "K2": 3,
+            "L3": 2,
+            "P1": 3
+          },
+          "advisories": {
+            "W1": 8
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.034820013742732144,
+          "final_mean_value_recall": 0.014492753623188406
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 19,
+          "probe_accuracy": 0.7916666666666666,
+          "maintenance_input_tokens": 391336,
+          "maintenance_output_tokens": 13478,
+          "valid_final_patches": 54,
+          "final_patch_validity": 0.9,
+          "first_attempt_validity": 0.8,
+          "attempts": 79,
+          "repair_calls": 19,
+          "self_check_agreement": 0.7848101265822784,
+          "false_pass": 17,
+          "violations": {
+            "L2": 2,
+            "R1": 2,
+            "R4": 14,
+            "R6": 2,
+            "K1": 1,
+            "R2": 3,
+            "P1": 2
+          },
+          "advisories": {},
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.027995199245199245,
+          "final_mean_value_recall": 0.022222222222222223
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 17,
+          "probe_accuracy": 0.7083333333333334,
+          "maintenance_input_tokens": 589653,
+          "maintenance_output_tokens": 16507,
+          "valid_final_patches": 49,
+          "final_patch_validity": 0.8166666666666667,
+          "first_attempt_validity": 0.65,
+          "attempts": 95,
+          "repair_calls": 35,
+          "self_check_agreement": 0.5789473684210527,
+          "false_pass": 40,
+          "violations": {
+            "R3": 8,
+            "K1": 31,
+            "R4": 4,
+            "L1": 3,
+            "S4": 3
+          },
+          "advisories": {
+            "W1": 14
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.1455310892810893,
+          "final_mean_value_recall": 0.1794871794871795
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 23,
+          "probe_accuracy": 0.8846153846153846,
+          "maintenance_input_tokens": 445601,
+          "maintenance_output_tokens": 14921,
+          "valid_final_patches": 54,
+          "final_patch_validity": 0.9,
+          "first_attempt_validity": 0.75,
+          "attempts": 84,
+          "repair_calls": 24,
+          "self_check_agreement": 0.7261904761904762,
+          "false_pass": 23,
+          "violations": {
+            "R4": 7,
+            "R6": 3,
+            "L2": 4,
+            "R1": 3,
+            "K2": 1,
+            "L3": 1,
+            "P1": 1,
+            "K1": 8,
+            "R2": 3,
+            "R3": 1,
+            "L1": 1,
+            "S4": 1
+          },
+          "advisories": {
+            "W1": 10
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.07353434135411858,
+          "final_mean_value_recall": 0.09141583054626533
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 19,
+          "probe_accuracy": 0.7307692307692307,
+          "maintenance_input_tokens": 473202,
+          "maintenance_output_tokens": 14988,
+          "valid_final_patches": 54,
+          "final_patch_validity": 0.9,
+          "first_attempt_validity": 0.7333333333333333,
+          "attempts": 84,
+          "repair_calls": 24,
+          "self_check_agreement": 0.6785714285714286,
+          "false_pass": 26,
+          "violations": {
+            "R4": 10,
+            "K2": 1,
+            "P1": 3,
+            "R3": 4,
+            "K1": 12,
+            "L1": 1,
+            "S4": 1
+          },
+          "advisories": {
+            "W1": 6
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.0916618172132878,
+          "final_mean_value_recall": 0.0735042735042735
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 21,
+          "probe_accuracy": 0.8076923076923077,
+          "maintenance_input_tokens": 472872,
+          "maintenance_output_tokens": 15278,
+          "valid_final_patches": 52,
+          "final_patch_validity": 0.8666666666666667,
+          "first_attempt_validity": 0.7333333333333333,
+          "attempts": 85,
+          "repair_calls": 25,
+          "self_check_agreement": 0.6941176470588235,
+          "false_pass": 26,
+          "violations": {
+            "R4": 9,
+            "K2": 1,
+            "L2": 2,
+            "R1": 3,
+            "L3": 1,
+            "P1": 1,
+            "R6": 1,
+            "R3": 3,
+            "K1": 12,
+            "L1": 1,
+            "S4": 1
+          },
+          "advisories": {
+            "W1": 6
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.04315014370161429,
+          "final_mean_value_recall": 0.05128205128205129
+        }
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "history",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 65,
+      "probe_accuracy": 0.8333333333333334,
+      "maintenance_input_tokens": 654205,
+      "maintenance_output_tokens": 65002,
+      "api_calls": 258,
+      "total_input_tokens": 1223685,
+      "total_output_tokens": 67954,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 27,
+          "probe_accuracy": 0.9,
+          "maintenance_input_tokens": 249330,
+          "maintenance_output_tokens": 24431
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 20,
+          "probe_accuracy": 0.8333333333333334,
+          "maintenance_input_tokens": 213843,
+          "maintenance_output_tokens": 20188
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 18,
+          "probe_accuracy": 0.75,
+          "maintenance_input_tokens": 191032,
+          "maintenance_output_tokens": 20383
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 221430,
+          "maintenance_output_tokens": 22305
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 213373,
+          "maintenance_output_tokens": 21116
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 21,
+          "probe_accuracy": 0.8076923076923077,
+          "maintenance_input_tokens": 219402,
+          "maintenance_output_tokens": 21581
+        }
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "nl_summary",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 48,
+      "probe_accuracy": 0.6153846153846154,
+      "maintenance_input_tokens": 51423,
+      "maintenance_output_tokens": 73169,
+      "api_calls": 258,
+      "total_input_tokens": 78921,
+      "total_output_tokens": 90041,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 18,
+          "probe_accuracy": 0.6,
+          "maintenance_input_tokens": 16046,
+          "maintenance_output_tokens": 24683
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 18,
+          "probe_accuracy": 0.75,
+          "maintenance_input_tokens": 19114,
+          "maintenance_output_tokens": 24051
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 12,
+          "probe_accuracy": 0.5,
+          "maintenance_input_tokens": 16263,
+          "maintenance_output_tokens": 24435
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 15,
+          "probe_accuracy": 0.5769230769230769,
+          "maintenance_input_tokens": 14848,
+          "maintenance_output_tokens": 22024
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 14,
+          "probe_accuracy": 0.5384615384615384,
+          "maintenance_input_tokens": 18390,
+          "maintenance_output_tokens": 26775
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 19,
+          "probe_accuracy": 0.7307692307692307,
+          "maintenance_input_tokens": 18185,
+          "maintenance_output_tokens": 24370
+        }
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "adhoc_json",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 58,
+      "probe_accuracy": 0.7435897435897436,
+      "maintenance_input_tokens": 76034,
+      "maintenance_output_tokens": 90183,
+      "api_calls": 258,
+      "total_input_tokens": 131341,
+      "total_output_tokens": 99687,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 28,
+          "probe_accuracy": 0.9333333333333333,
+          "maintenance_input_tokens": 24987,
+          "maintenance_output_tokens": 31374
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 17,
+          "probe_accuracy": 0.7083333333333334,
+          "maintenance_input_tokens": 32928,
+          "maintenance_output_tokens": 37069
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 13,
+          "probe_accuracy": 0.5416666666666666,
+          "maintenance_input_tokens": 18119,
+          "maintenance_output_tokens": 21740
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 21,
+          "probe_accuracy": 0.8076923076923077,
+          "maintenance_input_tokens": 24955,
+          "maintenance_output_tokens": 29570
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 18,
+          "probe_accuracy": 0.6923076923076923,
+          "maintenance_input_tokens": 26776,
+          "maintenance_output_tokens": 32059
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 19,
+          "probe_accuracy": 0.7307692307692307,
+          "maintenance_input_tokens": 24303,
+          "maintenance_output_tokens": 28554
+        }
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "ctx_inwindow",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 66,
+      "probe_accuracy": 0.8461538461538461,
+      "maintenance_input_tokens": 697520,
+      "maintenance_output_tokens": 31939,
+      "valid_final_patches": 90,
+      "final_patch_validity": 0.5,
+      "first_attempt_validity": 0.5,
+      "attempts": 180,
+      "repair_calls": 0,
+      "self_check_agreement": 0.5611111111111111,
+      "false_pass": 79,
+      "violations": {
+        "K1": 58,
+        "K2": 18,
+        "L2": 2,
+        "P1": 11,
+        "R4": 7,
+        "S4": 1,
+        "R3": 1,
+        "R2": 3,
+        "S6": 2
+      },
+      "advisories": {
+        "W1": 18
+      },
+      "mean_kv_recall": 0.0,
+      "final_mean_kv_recall": 0.0,
+      "mean_value_recall": 0.07028410887827252,
+      "final_mean_value_recall": 0.08844295800817539,
+      "api_calls": 258,
+      "total_input_tokens": 1146787,
+      "total_output_tokens": 34902,
+      "finish_reasons": {
+        "stop": 258
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 29,
+          "probe_accuracy": 0.9666666666666667,
+          "maintenance_input_tokens": 250490,
+          "maintenance_output_tokens": 11759,
+          "valid_final_patches": 32,
+          "final_patch_validity": 0.5333333333333333,
+          "first_attempt_validity": 0.5333333333333333,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.5833333333333334,
+          "false_pass": 25,
+          "violations": {
+            "K1": 13,
+            "K2": 18,
+            "L2": 2,
+            "P1": 3
+          },
+          "advisories": {},
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.12494392947642038,
+          "final_mean_value_recall": 0.18840579710144928
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 21,
+          "probe_accuracy": 0.875,
+          "maintenance_input_tokens": 226952,
+          "maintenance_output_tokens": 9843,
+          "valid_final_patches": 33,
+          "final_patch_validity": 0.55,
+          "first_attempt_validity": 0.55,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.6,
+          "false_pass": 24,
+          "violations": {
+            "R4": 5,
+            "K1": 18,
+            "P1": 3,
+            "S4": 1
+          },
+          "advisories": {
+            "W1": 8
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.0,
+          "final_mean_value_recall": 0.0
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 16,
+          "probe_accuracy": 0.6666666666666666,
+          "maintenance_input_tokens": 220078,
+          "maintenance_output_tokens": 10337,
+          "valid_final_patches": 25,
+          "final_patch_validity": 0.4166666666666667,
+          "first_attempt_validity": 0.4166666666666667,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.5,
+          "false_pass": 30,
+          "violations": {
+            "P1": 5,
+            "K1": 27,
+            "R4": 2,
+            "R3": 1,
+            "R2": 3,
+            "S6": 2
+          },
+          "advisories": {
+            "W1": 10
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.08590839715839715,
+          "final_mean_value_recall": 0.07692307692307693
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 229192,
+          "maintenance_output_tokens": 10537,
+          "valid_final_patches": 30,
+          "final_patch_validity": 0.5,
+          "first_attempt_validity": 0.5,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.5666666666666667,
+          "false_pass": 26,
+          "violations": {
+            "K1": 19,
+            "K2": 6,
+            "L2": 1,
+            "P1": 4,
+            "R4": 2
+          },
+          "advisories": {
+            "W1": 7
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.10421143510211689,
+          "final_mean_value_recall": 0.12374581939799331
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 231944,
+          "maintenance_output_tokens": 10532,
+          "valid_final_patches": 32,
+          "final_patch_validity": 0.5333333333333333,
+          "first_attempt_validity": 0.5333333333333333,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.6,
+          "false_pass": 24,
+          "violations": {
+            "K1": 20,
+            "K2": 6,
+            "L2": 1,
+            "P1": 4,
+            "R4": 3,
+            "S4": 1,
+            "R3": 1
+          },
+          "advisories": {
+            "W1": 5
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.06902740084830541,
+          "final_mean_value_recall": 0.08361204013377926
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 236384,
+          "maintenance_output_tokens": 10870,
+          "valid_final_patches": 28,
+          "final_patch_validity": 0.4666666666666667,
+          "first_attempt_validity": 0.4666666666666667,
+          "attempts": 60,
+          "repair_calls": 0,
+          "self_check_agreement": 0.5166666666666667,
+          "false_pass": 29,
+          "violations": {
+            "K1": 19,
+            "K2": 6,
+            "P1": 3,
+            "R4": 2,
+            "R2": 3,
+            "S6": 2
+          },
+          "advisories": {
+            "W1": 6
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.03761349068439525,
+          "final_mean_value_recall": 0.057971014492753624
+        }
+      }
+    },
+    {
+      "model": "gpt-4o",
+      "condition": "ctx_gatekeeper",
+      "runs": 9,
+      "turns": 180,
+      "probes": 78,
+      "correct": 63,
+      "probe_accuracy": 0.8076923076923077,
+      "maintenance_input_tokens": 1051553,
+      "maintenance_output_tokens": 38745,
+      "valid_final_patches": 176,
+      "final_patch_validity": 0.9777777777777777,
+      "first_attempt_validity": 0.7722222222222223,
+      "attempts": 232,
+      "repair_calls": 52,
+      "self_check_agreement": 0.8275862068965517,
+      "false_pass": 40,
+      "violations": {
+        "K1": 21,
+        "P1": 14,
+        "R4": 12,
+        "L3": 1,
+        "K2": 1,
+        "L5": 1,
+        "L6": 2,
+        "S5": 1,
+        "R3": 4
+      },
+      "advisories": {
+        "W1": 26
+      },
+      "mean_kv_recall": 0.0014712340799297322,
+      "final_mean_kv_recall": 0.00966183574879227,
+      "mean_value_recall": 0.06895349376829611,
+      "final_mean_value_recall": 0.0850489285271894,
+      "api_calls": 310,
+      "total_input_tokens": 1607739,
+      "total_output_tokens": 41554,
+      "finish_reasons": {
+        "stop": 310
+      },
+      "truncated_calls": 0,
+      "by_scenario": {
+        "s1_architecture": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 30,
+          "correct": 28,
+          "probe_accuracy": 0.9333333333333333,
+          "maintenance_input_tokens": 367884,
+          "maintenance_output_tokens": 14111,
+          "valid_final_patches": 58,
+          "final_patch_validity": 0.9666666666666667,
+          "first_attempt_validity": 0.8333333333333334,
+          "attempts": 74,
+          "repair_calls": 14,
+          "self_check_agreement": 0.8243243243243243,
+          "false_pass": 13,
+          "violations": {
+            "K1": 9,
+            "P1": 3,
+            "R4": 2,
+            "L3": 1,
+            "K2": 1
+          },
+          "advisories": {},
+          "mean_kv_recall": 0.0044137022397891966,
+          "final_mean_kv_recall": 0.028985507246376812,
+          "mean_value_recall": 0.10720351789792495,
+          "final_mean_value_recall": 0.15942028985507245
+        },
+        "s2_requirements": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 21,
+          "probe_accuracy": 0.875,
+          "maintenance_input_tokens": 340043,
+          "maintenance_output_tokens": 12231,
+          "valid_final_patches": 59,
+          "final_patch_validity": 0.9833333333333333,
+          "first_attempt_validity": 0.7833333333333333,
+          "attempts": 76,
+          "repair_calls": 16,
+          "self_check_agreement": 0.8289473684210527,
+          "false_pass": 13,
+          "violations": {
+            "K1": 1,
+            "R4": 10,
+            "P1": 3,
+            "L5": 1,
+            "L6": 2,
+            "S5": 1
+          },
+          "advisories": {
+            "W1": 12
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.036829143079143076,
+          "final_mean_value_recall": 0.044444444444444446
+        },
+        "s3_security": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 24,
+          "correct": 14,
+          "probe_accuracy": 0.5833333333333334,
+          "maintenance_input_tokens": 343626,
+          "maintenance_output_tokens": 12403,
+          "valid_final_patches": 59,
+          "final_patch_validity": 0.9833333333333333,
+          "first_attempt_validity": 0.7,
+          "attempts": 82,
+          "repair_calls": 22,
+          "self_check_agreement": 0.8292682926829268,
+          "false_pass": 14,
+          "violations": {
+            "P1": 8,
+            "K1": 11,
+            "R3": 4
+          },
+          "advisories": {
+            "W1": 14
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.06282782032782033,
+          "final_mean_value_recall": 0.05128205128205129
+        }
+      },
+      "by_seed": {
+        "1": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 21,
+          "probe_accuracy": 0.8076923076923077,
+          "maintenance_input_tokens": 349878,
+          "maintenance_output_tokens": 12757,
+          "valid_final_patches": 58,
+          "final_patch_validity": 0.9666666666666667,
+          "first_attempt_validity": 0.8,
+          "attempts": 76,
+          "repair_calls": 16,
+          "self_check_agreement": 0.8421052631578947,
+          "false_pass": 12,
+          "violations": {
+            "K1": 11,
+            "P1": 5,
+            "R4": 1,
+            "R3": 1
+          },
+          "advisories": {
+            "W1": 7
+          },
+          "mean_kv_recall": 0.0022068511198945983,
+          "final_mean_kv_recall": 0.014492753623188406,
+          "mean_value_recall": 0.07786134468224924,
+          "final_mean_value_recall": 0.10583426235600149
+        },
+        "2": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 20,
+          "probe_accuracy": 0.7692307692307693,
+          "maintenance_input_tokens": 349439,
+          "maintenance_output_tokens": 13325,
+          "valid_final_patches": 59,
+          "final_patch_validity": 0.9833333333333333,
+          "first_attempt_validity": 0.7833333333333333,
+          "attempts": 77,
+          "repair_calls": 17,
+          "self_check_agreement": 0.8441558441558441,
+          "false_pass": 12,
+          "violations": {
+            "K1": 4,
+            "R4": 6,
+            "P1": 5,
+            "L5": 1,
+            "L6": 1,
+            "S5": 1,
+            "R3": 1
+          },
+          "advisories": {
+            "W1": 4
+          },
+          "mean_kv_recall": 0.0022068511198945983,
+          "final_mean_kv_recall": 0.014492753623188406,
+          "mean_value_recall": 0.09138564593824386,
+          "final_mean_value_recall": 0.09134150873281308
+        },
+        "3": {
+          "runs": 3,
+          "turns": 60,
+          "probes": 26,
+          "correct": 22,
+          "probe_accuracy": 0.8461538461538461,
+          "maintenance_input_tokens": 352236,
+          "maintenance_output_tokens": 12663,
+          "valid_final_patches": 59,
+          "final_patch_validity": 0.9833333333333333,
+          "first_attempt_validity": 0.7333333333333333,
+          "attempts": 79,
+          "repair_calls": 19,
+          "self_check_agreement": 0.7974683544303798,
+          "false_pass": 16,
+          "violations": {
+            "R4": 5,
+            "K1": 6,
+            "L3": 1,
+            "K2": 1,
+            "P1": 4,
+            "L6": 1,
+            "R3": 2
+          },
+          "advisories": {
+            "W1": 15
+          },
+          "mean_kv_recall": 0.0,
+          "final_mean_kv_recall": 0.0,
+          "mean_value_recall": 0.03761349068439525,
+          "final_mean_value_recall": 0.057971014492753624
+        }
+      }
+    }
+  ],
+  "validation": {
+    "exact_response_replay": true,
+    "exact_request_replay": true,
+    "complete_design": true
+  },
+  "oracle_cross_comparison": {
+    "pilot_with_pilot_oracles": {
+      "history": {
+        "correct": 62,
+        "probes": 78,
+        "accuracy": 0.7948717948717948
+      },
+      "nl_summary": {
+        "correct": 65,
+        "probes": 78,
+        "accuracy": 0.8333333333333334
+      },
+      "adhoc_json": {
+        "correct": 63,
+        "probes": 78,
+        "accuracy": 0.8076923076923077
+      },
+      "ctx_inwindow": {
+        "correct": 60,
+        "probes": 78,
+        "accuracy": 0.7692307692307693
+      },
+      "ctx_gatekeeper": {
+        "correct": 58,
+        "probes": 78,
+        "accuracy": 0.7435897435897436
+      }
+    },
+    "pilot_with_v3_oracles": {
+      "history": {
+        "correct": 66,
+        "probes": 78,
+        "accuracy": 0.8461538461538461
+      },
+      "nl_summary": {
+        "correct": 67,
+        "probes": 78,
+        "accuracy": 0.8589743589743589
+      },
+      "adhoc_json": {
+        "correct": 63,
+        "probes": 78,
+        "accuracy": 0.8076923076923077
+      },
+      "ctx_inwindow": {
+        "correct": 65,
+        "probes": 78,
+        "accuracy": 0.8333333333333334
+      },
+      "ctx_gatekeeper": {
+        "correct": 65,
+        "probes": 78,
+        "accuracy": 0.8333333333333334
+      }
+    },
+    "gpt-4o-mini_v3_with_pilot_oracles": {
+      "history": {
+        "correct": 64,
+        "probes": 78,
+        "accuracy": 0.8205128205128205
+      },
+      "nl_summary": {
+        "correct": 65,
+        "probes": 78,
+        "accuracy": 0.8333333333333334
+      },
+      "adhoc_json": {
+        "correct": 62,
+        "probes": 78,
+        "accuracy": 0.7948717948717948
+      },
+      "ctx_inwindow": {
+        "correct": 62,
+        "probes": 78,
+        "accuracy": 0.7948717948717948
+      },
+      "ctx_gatekeeper": {
+        "correct": 58,
+        "probes": 78,
+        "accuracy": 0.7435897435897436
+      }
+    },
+    "gpt-4o-mini_v3_with_v3_oracles": {
+      "history": {
+        "correct": 70,
+        "probes": 78,
+        "accuracy": 0.8974358974358975
+      },
+      "nl_summary": {
+        "correct": 69,
+        "probes": 78,
+        "accuracy": 0.8846153846153846
+      },
+      "adhoc_json": {
+        "correct": 62,
+        "probes": 78,
+        "accuracy": 0.7948717948717948
+      },
+      "ctx_inwindow": {
+        "correct": 67,
+        "probes": 78,
+        "accuracy": 0.8589743589743589
+      },
+      "ctx_gatekeeper": {
+        "correct": 63,
+        "probes": 78,
+        "accuracy": 0.8076923076923077
+      }
+    },
+    "gpt-4o_v3_with_pilot_oracles": {
+      "history": {
+        "correct": 60,
+        "probes": 78,
+        "accuracy": 0.7692307692307693
+      },
+      "nl_summary": {
+        "correct": 43,
+        "probes": 78,
+        "accuracy": 0.5512820512820513
+      },
+      "adhoc_json": {
+        "correct": 54,
+        "probes": 78,
+        "accuracy": 0.6923076923076923
+      },
+      "ctx_inwindow": {
+        "correct": 58,
+        "probes": 78,
+        "accuracy": 0.7435897435897436
+      },
+      "ctx_gatekeeper": {
+        "correct": 57,
+        "probes": 78,
+        "accuracy": 0.7307692307692307
+      }
+    },
+    "gpt-4o_v3_with_v3_oracles": {
+      "history": {
+        "correct": 65,
+        "probes": 78,
+        "accuracy": 0.8333333333333334
+      },
+      "nl_summary": {
+        "correct": 48,
+        "probes": 78,
+        "accuracy": 0.6153846153846154
+      },
+      "adhoc_json": {
+        "correct": 58,
+        "probes": 78,
+        "accuracy": 0.7435897435897436
+      },
+      "ctx_inwindow": {
+        "correct": 66,
+        "probes": 78,
+        "accuracy": 0.8461538461538461
+      },
+      "ctx_gatekeeper": {
+        "correct": 63,
+        "probes": 78,
+        "accuracy": 0.8076923076923077
+      }
+    }
+  }
+}

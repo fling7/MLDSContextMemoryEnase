@@ -1,0 +1,175 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 66,
+      "out": 405
+    },
+    {
+      "turn": 2,
+      "in": 511,
+      "out": 488
+    },
+    {
+      "turn": 3,
+      "in": 1033,
+      "out": 330
+    },
+    {
+      "turn": 4,
+      "in": 1390,
+      "out": 533
+    },
+    {
+      "turn": 5,
+      "in": 1958,
+      "out": 358
+    },
+    {
+      "turn": 6,
+      "in": 2350,
+      "out": 451
+    },
+    {
+      "turn": 7,
+      "in": 2835,
+      "out": 506
+    },
+    {
+      "turn": 8,
+      "in": 3365,
+      "out": 684
+    },
+    {
+      "turn": 9,
+      "in": 4085,
+      "out": 494
+    },
+    {
+      "turn": 10,
+      "in": 4615,
+      "out": 509
+    },
+    {
+      "turn": 11,
+      "in": 5163,
+      "out": 618
+    },
+    {
+      "turn": 12,
+      "in": 5813,
+      "out": 631
+    },
+    {
+      "turn": 13,
+      "in": 6475,
+      "out": 470
+    },
+    {
+      "turn": 14,
+      "in": 6972,
+      "out": 494
+    },
+    {
+      "turn": 15,
+      "in": 7501,
+      "out": 599
+    },
+    {
+      "turn": 16,
+      "in": 8130,
+      "out": 583
+    },
+    {
+      "turn": 17,
+      "in": 8739,
+      "out": 610
+    },
+    {
+      "turn": 18,
+      "in": 9379,
+      "out": 612
+    },
+    {
+      "turn": 19,
+      "in": 10021,
+      "out": 648
+    },
+    {
+      "turn": 20,
+      "in": 10689,
+      "out": 565
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ, which will handle the telemetry data from the charge points.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in your Frankfurt data center to comply with the operator contract. This includes the RabbitMQ broker, TimescaleDB, and the OCPP gateway.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is a managed Kafka service, which will handle message ingestion from charge points for the telemetry backend.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the ingestion broker was superseded by the choice to adopt a managed Kafka service, as Kafka offers higher throughput, better scalability, and reduced operational overhead, aligning more effectively with the performance and growth requirements of the telemetry backend.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend should be hosted on a managed cloud service in an EU region to comply with data residency requirements and leverage the benefits of managed services for Kafka and TimescaleDB. This setup ensures scalability, security, and reduced operational overhead.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is set at 2 seconds for real-time updates, ensuring that telemetry data is displayed promptly to users.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is every **10 seconds**, as configured via the OCPP ChangeConfiguration for the charge points.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is a managed PostgreSQL service with the TimescaleDB extension, optimized for time-series data storage and querying. This setup allows for efficient handling of telemetry data with features like hypertables and compression.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS (mTLS) is terminated at the OCPP gateway, which handles WebSocket connections from charge points and validates client certificates for authentication.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget is set at **1,500 EUR per month** for managed services, which includes the costs associated with the managed Kafka service and the managed PostgreSQL service with the TimescaleDB extension.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 30,
+  "seconds": 74.601
+}

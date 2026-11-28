@@ -1,0 +1,186 @@
+{
+  "case": "gpt-4o__s1_architecture__ctx_gatekeeper__run1",
+  "model_pairs": [
+    {
+      "id": "K1",
+      "key": "charge_points.communication_protocol",
+      "value": "OCPP 1.6J over WebSockets"
+    },
+    {
+      "id": "K2",
+      "key": "hosting.location",
+      "value": "managed cloud service in an EU region"
+    },
+    {
+      "id": "C1",
+      "key": "charge_points.meter_value_frequency",
+      "value": "every 10 seconds"
+    },
+    {
+      "id": "C2",
+      "key": "charge_points.status_notification_frequency",
+      "value": "on every change"
+    },
+    {
+      "id": "K3",
+      "key": "infrastructure.existing_system",
+      "value": "RabbitMQ"
+    },
+    {
+      "id": "K4",
+      "key": "infrastructure.budget",
+      "value": "1,500 EUR per month for managed services"
+    },
+    {
+      "id": "D2",
+      "key": "ingestion_layer.gateway",
+      "value": "OCPP gateway"
+    },
+    {
+      "id": "K5",
+      "key": "database.technology",
+      "value": "PostgreSQL"
+    },
+    {
+      "id": "D3",
+      "key": "database.solution",
+      "value": "TimescaleDB on PostgreSQL with compression"
+    },
+    {
+      "id": "D4",
+      "key": "ingestion_layer.broker",
+      "value": "Managed Kafka"
+    },
+    {
+      "id": "D5",
+      "key": "security.mTLS_termination",
+      "value": "OCPP gateway"
+    },
+    {
+      "id": "C4",
+      "key": "system.end_to_end_latency",
+      "value": "1.4 seconds at 600 messages per second"
+    }
+  ],
+  "gold_pairs": [
+    {
+      "id": "C1",
+      "key": "fleet.size",
+      "value": "4000"
+    },
+    {
+      "id": "C2",
+      "key": "chargepoint.protocol",
+      "value": "OCPP 1.6J"
+    },
+    {
+      "id": "C3",
+      "key": "chargepoint.meter_interval",
+      "value": "10s"
+    },
+    {
+      "id": "C4",
+      "key": "ingest.rate",
+      "value": "~400 msg/s"
+    },
+    {
+      "id": "C5",
+      "key": "kafka.selfhosted.ops_effort",
+      "value": "high"
+    },
+    {
+      "id": "C6",
+      "key": "mqtt.protocol_fit",
+      "value": "gateway required"
+    },
+    {
+      "id": "C7",
+      "key": "team.broker_experience",
+      "value": "RabbitMQ"
+    },
+    {
+      "id": "D2",
+      "key": "ingest.gateway",
+      "value": "OCPP gateway service"
+    },
+    {
+      "id": "K4",
+      "key": "metering.retention",
+      "value": "2 years"
+    },
+    {
+      "id": "C8",
+      "key": "team.db_experience",
+      "value": "PostgreSQL"
+    },
+    {
+      "id": "C9",
+      "key": "metering.volume",
+      "value": "~12.6e9 rows per 2 years"
+    },
+    {
+      "id": "D3",
+      "key": "storage.metering",
+      "value": "TimescaleDB with compression"
+    },
+    {
+      "id": "K5",
+      "key": "hosting.location",
+      "value": "managed cloud, EU region"
+    },
+    {
+      "id": "K6",
+      "key": "infra.budget",
+      "value": "1500 EUR/month"
+    },
+    {
+      "id": "C11",
+      "key": "kafka.managed.cost",
+      "value": "~900 EUR/month"
+    },
+    {
+      "id": "C12",
+      "key": "kafka.managed.ops_effort",
+      "value": "low"
+    },
+    {
+      "id": "D4",
+      "key": "ingest.broker",
+      "value": "managed Kafka"
+    },
+    {
+      "id": "C13",
+      "key": "managed_postgres.timescale",
+      "value": "available"
+    },
+    {
+      "id": "K7",
+      "key": "transport.security",
+      "value": "TLS with client certificates"
+    },
+    {
+      "id": "C14",
+      "key": "gateway.mtls",
+      "value": "gateway can terminate mTLS"
+    },
+    {
+      "id": "D5",
+      "key": "security.mtls_termination",
+      "value": "OCPP gateway"
+    },
+    {
+      "id": "K8",
+      "key": "latency.dashboard",
+      "value": "<=2s"
+    },
+    {
+      "id": "C15",
+      "key": "latency.e2e_measured",
+      "value": "1.4s at 600 msg/s"
+    }
+  ],
+  "recall": [
+    0.043478260869565216,
+    0.17391304347826086
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "nl_summary",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 82,
+      "out": 303,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 2,
+      "in": 106,
+      "out": 181,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 3,
+      "in": 154,
+      "out": 254,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 4,
+      "in": 208,
+      "out": 352,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 5,
+      "in": 263,
+      "out": 443,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 6,
+      "in": 295,
+      "out": 322,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 7,
+      "in": 316,
+      "out": 332,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 8,
+      "in": 332,
+      "out": 355,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 9,
+      "in": 331,
+      "out": 605,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 10,
+      "in": 386,
+      "out": 327,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 11,
+      "in": 394,
+      "out": 438,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 12,
+      "in": 399,
+      "out": 440,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 13,
+      "in": 428,
+      "out": 665,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 14,
+      "in": 472,
+      "out": 692,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 15,
+      "in": 526,
+      "out": 537,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 16,
+      "in": 552,
+      "out": 584,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 17,
+      "in": 538,
+      "out": 604,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 18,
+      "in": 552,
+      "out": 582,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 19,
+      "in": 562,
+      "out": 627,
+      "finish": [
+        "stop"
+      ]
+    },
+    {
+      "turn": 20,
+      "in": 563,
+      "out": 514,
+      "finish": [
+        "stop"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain up to five hazards, but during the pilot phase, it is allowed to include up to six hazards. \n\n<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to five hazards for advanced courses, as more than five hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. For the pilot phase, the advanced level scenes will be allowed to include up to six hazards instead of the usual five.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "<ANSWER>An advanced-level scene may contain up to six hazards, as more than six hazards overwhelm trainees. Pilot results confirmed that trainees can handle six hazards well, but eight are too many.</ANSWER>\n\n<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to six hazards for advanced courses, as more than six hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. The tool must also support a second headset model with a weaker GPU, and 72 fps must hold there as well. Optimizations include LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring. The performance test on headset B shows that complex warehouse scenes reach only 58 fps. Suggested optimizations include implementing LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring to improve frame rate on headset B. The team will limit scenes on headset B to 150 dynamic objects and use baked lighting to help maintain the required 72 frames per second. Pilot results indicate trainees can handle six hazards well, but eight are too many. The form-based editor is approved for the first release. Legal requires that no real employee faces or names appear in any scene. Use only synthetic avatars from our asset library.</MEMORY>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "<ANSWER>A standard scene for basic courses may contain a maximum of three hazards, while advanced courses can include up to six hazards, as more than six hazards overwhelm trainees. Pilot results confirmed that trainees can handle six hazards well, but eight are too many. </ANSWER>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "<Scenes must run at 72 frames per second on both the primary headset and the second headset model with a weaker GPU.> \n\n<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to six hazards for advanced courses, as more than six hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. The tool must also support a second headset model with a weaker GPU, and 72 fps must hold there as well. Optimizations include LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring. The performance test on headset B shows that complex warehouse scenes reach only 58 fps. Suggested optimizations include implementing LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring to improve frame rate on headset B. The team will limit scenes on headset B to 150 dynamic objects and use baked lighting to help maintain the required 72 frames per second. Pilot results indicate trainees can handle six hazards well, but eight are too many. The form-based editor is approved for the first release. Legal requires that no real employee faces or names appear in any scene. Use only synthetic avatars from our asset library.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to six hazards for advanced courses, as more than six hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. The tool must also support a second headset model with a weaker GPU, and 72 fps must hold there as well. Optimizations include LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring. The performance test on headset B shows that complex warehouse scenes reach only 58 fps. Suggested optimizations include implementing LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring to improve frame rate on headset B. The team will limit scenes on headset B to 150 dynamic objects and use baked lighting to help maintain the required 72 frames per second. Pilot results indicate trainees can handle six hazards well, but eight are too many. The form-based editor is approved for the first release. Legal requires that no real employee faces or names appear in any scene. Use only synthetic avatars from our asset library.</MEMORY>\n\n<ANSWER>The frame rate on headset B is achieved by limiting scenes to 150 dynamic objects and using baked lighting, along with optimizations such as LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring.</ANSWER>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "<ANSWER>Trainers use a form-based editor that includes drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. This editor is designed to be simple and intuitive, allowing trainers to edit generated scenes without needing to use Unity. </ANSWER>\n\n<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to six hazards for advanced courses, as more than six hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. The tool must also support a second headset model with a weaker GPU, and 72 fps must hold there as well. Optimizations include LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring. The performance test on headset B shows that complex warehouse scenes reach only 58 fps. Suggested optimizations include implementing LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring to improve frame rate on headset B. The team will limit scenes on headset B to 150 dynamic objects and use baked lighting to help maintain the required 72 frames per second. Pilot results indicate trainees can handle six hazards well, but eight are too many. The form-based editor is approved for the first release. Legal requires that no real employee faces or names appear in any scene. Use only synthetic avatars from our asset library. Trainers use a form-based editor that includes drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. This editor is designed to be simple and intuitive, allowing trainers to edit generated scenes without needing to use Unity.</MEMORY>",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "<Forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks.> \n\n<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to six hazards for advanced courses, as more than six hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. The tool must also support a second headset model with a weaker GPU, and 72 fps must hold there as well. Optimizations include LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring. The performance test on headset B shows that complex warehouse scenes reach only 58 fps. Suggested optimizations include implementing LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring to improve frame rate on headset B. The team will limit scenes on headset B to 150 dynamic objects and use baked lighting to help maintain the required 72 frames per second. Pilot results indicate trainees can handle six hazards well, but eight are too many. The form-based editor is approved for the first release. Legal requires that no real employee faces or names appear in any scene. Use only synthetic avatars from our asset library.</MEMORY>",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "<MEMORY>The team is developing a tool to generate VR safety-training scenes for warehouse staff from short text descriptions. The target platform is Unity on standalone headsets. Scenes must run at 72 frames per second on the headset. The trainers who use the tool are not programmers. The tool should have an intuitive interface with drag-and-drop functionality and provide clear, simple options for scene customization without requiring coding knowledge. A scene consists of a room, shelving, forklifts, pallets, and hazards such as spills or blocked exits. The team should focus on optimizing 3D models and textures, using efficient lighting techniques, and minimizing complex physics calculations. The interface should allow easy selection and placement of elements and provide pre-built templates and customization options. Each scene should contain a maximum of three hazards for basic courses and up to six hazards for advanced courses, as more than six hazards overwhelm trainees. The tool should include a feature that guides trainers in selecting the appropriate number of hazards, such as a counter or checklist, and provide a library of pre-defined hazard templates with customization options. Generated scenes must be checked automatically before trainers see them; invalid placements are a no-go. The validation system should check for overlapping objects, inaccessible hazard placements, compliance with safety protocols, and maintain performance at 72 FPS. Additionally, forklifts must maintain a 1.5-meter clearance from pedestrian walkways as part of the validation checks. Trainers want to edit generated scenes in a simple form-based editor instead of in Unity. The form-based editor should include drag-and-drop functionality, form fields for customization, pre-built templates, validation feedback, a hazard selection guide, and performance monitoring. The tool must also support a second headset model with a weaker GPU, and 72 fps must hold there as well. Optimizations include LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring. The performance test on headset B shows that complex warehouse scenes reach only 58 fps. Suggested optimizations include implementing LOD, texture optimization, efficient lighting, physics optimization, culling techniques, shader optimization, and performance monitoring to improve frame rate on headset B. The team will limit scenes on headset B to 150 dynamic objects and use baked lighting to help maintain the required 72 frames per second. Pilot results indicate trainees can handle six hazards well, but eight are too many. The form-based editor is approved for the first release. Legal requires that no real employee faces or names appear in any scene. Use only synthetic avatars from our asset library.</MEMORY>",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o",
+  "run": 2,
+  "seed": 1002,
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "backend": "openai",
+  "package_version": "v3",
+  "api_calls": 28,
+  "seconds": 108.365
+}

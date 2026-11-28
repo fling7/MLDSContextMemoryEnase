@@ -1,0 +1,175 @@
+{
+  "scenario": "s1_architecture",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 66,
+      "out": 364
+    },
+    {
+      "turn": 2,
+      "in": 470,
+      "out": 483
+    },
+    {
+      "turn": 3,
+      "in": 987,
+      "out": 314
+    },
+    {
+      "turn": 4,
+      "in": 1328,
+      "out": 520
+    },
+    {
+      "turn": 5,
+      "in": 1883,
+      "out": 382
+    },
+    {
+      "turn": 6,
+      "in": 2299,
+      "out": 502
+    },
+    {
+      "turn": 7,
+      "in": 2835,
+      "out": 500
+    },
+    {
+      "turn": 8,
+      "in": 3359,
+      "out": 552
+    },
+    {
+      "turn": 9,
+      "in": 3947,
+      "out": 455
+    },
+    {
+      "turn": 10,
+      "in": 4438,
+      "out": 537
+    },
+    {
+      "turn": 11,
+      "in": 5014,
+      "out": 564
+    },
+    {
+      "turn": 12,
+      "in": 5610,
+      "out": 653
+    },
+    {
+      "turn": 13,
+      "in": 6294,
+      "out": 582
+    },
+    {
+      "turn": 14,
+      "in": 6903,
+      "out": 554
+    },
+    {
+      "turn": 15,
+      "in": 7492,
+      "out": 450
+    },
+    {
+      "turn": 16,
+      "in": 7972,
+      "out": 648
+    },
+    {
+      "turn": 17,
+      "in": 8646,
+      "out": 501
+    },
+    {
+      "turn": 18,
+      "in": 9177,
+      "out": 589
+    },
+    {
+      "turn": 19,
+      "in": 9796,
+      "out": 583
+    },
+    {
+      "turn": 20,
+      "in": 10399,
+      "out": 622
+    }
+  ],
+  "probes": [
+    {
+      "after": 10,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The ingestion broker currently decided is RabbitMQ, which will handle telemetry data from the charge points.",
+      "correct": true
+    },
+    {
+      "after": 10,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend must be hosted on-premises in your Frankfurt data center to comply with the operator contract requirements for the EV charging network. This setup will allow you to manage the RabbitMQ ingestion layer and TimescaleDB for telemetry data effectively.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which ingestion broker is currently decided?",
+      "answer": "The current ingestion broker is a managed Kafka service, chosen for its high throughput and scalability to handle telemetry data from the EV charging network.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which broker decision was superseded, and why?",
+      "answer": "The decision to use RabbitMQ as the messaging broker was superseded by the choice to adopt a managed Kafka service, primarily due to Kafka's superior scalability, high throughput capabilities, and better alignment with the system's requirements for handling telemetry data from charge points.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Where must the backend be hosted?",
+      "answer": "The backend should be hosted on a managed cloud service in an EU region to comply with data residency requirements and ensure secure, scalable operations for the EV charging network telemetry system.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the dashboard latency target?",
+      "answer": "The dashboard latency target is set at 2 seconds, with the current system achieving an end-to-end latency of 1.4 seconds at a load of 600 messages per second.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which meter value interval is valid in production?",
+      "answer": "The valid meter value interval in production is every **10 seconds**, as configured via the OCPP ChangeConfiguration for the charge points.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which storage technology was chosen for metering data?",
+      "answer": "The chosen storage technology for metering data is TimescaleDB, which is implemented on a managed PostgreSQL service to efficiently handle time-series data with optimizations for performance and scalability.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Where is mutual TLS terminated?",
+      "answer": "Mutual TLS (mTLS) is terminated directly in the OCPP gateway, which validates client certificates presented by the charge points during the TLS handshake. This setup ensures secure communication between the charge points and the gateway.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What is the infrastructure budget?",
+      "answer": "The infrastructure budget is set at **1,500 EUR per month** for managed services, which includes the costs associated with the managed Kafka service, managed PostgreSQL with TimescaleDB, and any additional cloud resources required for the architecture.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 2,
+  "seed": 1002,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 30,
+  "seconds": 135.828
+}

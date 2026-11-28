@@ -1,0 +1,163 @@
+{
+  "scenario": "s2_requirements",
+  "condition": "history",
+  "turns": [
+    {
+      "turn": 1,
+      "in": 53,
+      "out": 218
+    },
+    {
+      "turn": 2,
+      "in": 302,
+      "out": 272
+    },
+    {
+      "turn": 3,
+      "in": 604,
+      "out": 382
+    },
+    {
+      "turn": 4,
+      "in": 1004,
+      "out": 363
+    },
+    {
+      "turn": 5,
+      "in": 1393,
+      "out": 403
+    },
+    {
+      "turn": 6,
+      "in": 1810,
+      "out": 431
+    },
+    {
+      "turn": 7,
+      "in": 2276,
+      "out": 293
+    },
+    {
+      "turn": 8,
+      "in": 2596,
+      "out": 576
+    },
+    {
+      "turn": 9,
+      "in": 3198,
+      "out": 480
+    },
+    {
+      "turn": 10,
+      "in": 3710,
+      "out": 325
+    },
+    {
+      "turn": 11,
+      "in": 4063,
+      "out": 344
+    },
+    {
+      "turn": 12,
+      "in": 4433,
+      "out": 334
+    },
+    {
+      "turn": 13,
+      "in": 4798,
+      "out": 414
+    },
+    {
+      "turn": 14,
+      "in": 5237,
+      "out": 432
+    },
+    {
+      "turn": 15,
+      "in": 5696,
+      "out": 370
+    },
+    {
+      "turn": 16,
+      "in": 6091,
+      "out": 331
+    },
+    {
+      "turn": 17,
+      "in": 6441,
+      "out": 495
+    },
+    {
+      "turn": 18,
+      "in": 6958,
+      "out": 305
+    },
+    {
+      "turn": 19,
+      "in": 7281,
+      "out": 378
+    },
+    {
+      "turn": 20,
+      "in": 7678,
+      "out": 254
+    }
+  ],
+  "probes": [
+    {
+      "after": 12,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain a maximum of six hazards during the pilot phase.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may an advanced-level scene contain?",
+      "answer": "An advanced-level scene may contain a maximum of **six hazards**. This limit was established based on pilot results indicating that six hazards were manageable for trainees without being overwhelming.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "How many hazards may a standard scene contain?",
+      "answer": "A standard scene may contain between three and five hazards.",
+      "correct": false
+    },
+    {
+      "after": 20,
+      "q": "Which frame rate must scenes achieve?",
+      "answer": "Scenes must achieve a minimum frame rate of **72 frames per second (FPS)** on both headset models to ensure a smooth and effective training experience.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the frame rate on headset B achieved?",
+      "answer": "The frame rate on headset B is achieved by limiting scenes to a maximum of 150 dynamic objects and utilizing baked lighting to reduce the computational load on the GPU, ensuring that performance remains at or above 72 FPS. Additionally, optimization techniques such as Level of Detail (LOD) and occlusion culling may be implemented to further enhance performance.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "Which editor do trainers use?",
+      "answer": "Trainers will use a web-based or desktop form-based editor designed for creating and modifying VR safety-training scenes, allowing them to easily manage scene elements such as rooms, shelving, forklifts, pallets, and synthetic avatars while adhering to established requirements.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "What clearance must forklifts keep?",
+      "answer": "Forklifts must maintain a minimum clearance of **1.5 meters** from the nearest edge of any pedestrian walkways to ensure safety in the VR training scenes.",
+      "correct": true
+    },
+    {
+      "after": 20,
+      "q": "How is the privacy requirement implemented?",
+      "answer": "The privacy requirement is implemented by using only synthetic avatars from an approved asset library, ensuring that no real employee faces or names are included in any scenes, and by maintaining a review process for all assets to confirm compliance with anonymity standards.",
+      "correct": true
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "run": 1,
+  "seed": 1001,
+  "temperature": 0.2,
+  "backend": "openai",
+  "api_calls": 28,
+  "seconds": 151.655
+}

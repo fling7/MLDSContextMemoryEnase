@@ -1,0 +1,224 @@
+{
+ "rq1": [
+  {
+   "scenario": "s1_architecture",
+   "title": "Architecture decisions for an EV-charging telemetry backend",
+   "turns": 20,
+   "probes": 10,
+   "operations": 87,
+   "elements": 59,
+   "live_elements": 54,
+   "links": 14,
+   "supersessions": 1,
+   "contradictions": 1,
+   "deprecations": 5,
+   "gold_violations": 0,
+   "gold_warnings": [
+    "W1: new key 'team.db_experience' resembles live key(s) team.broker_experience",
+    "W1: new key 'kafka.managed.ops_effort' resembles live key(s) kafka.selfhosted.ops_effort"
+   ],
+   "distinct_keys": 23,
+   "profiles": [
+    "ctx.core@1.0"
+   ],
+   "user_tokens": 489
+  },
+  {
+   "scenario": "s2_requirements",
+   "title": "Iterative requirements refinement for a VR safety-training scene generator",
+   "turns": 20,
+   "probes": 8,
+   "operations": 81,
+   "elements": 54,
+   "live_elements": 50,
+   "links": 14,
+   "supersessions": 4,
+   "contradictions": 1,
+   "deprecations": 4,
+   "gold_violations": 0,
+   "gold_warnings": [
+    "W1: new key 'scene.hazard_count.advanced' resembles live key(s) scene.hazard_count",
+    "W1: new key 'performance.fps.headsetB' resembles live key(s) performance.fps",
+    "W1: new key 'performance.headsetB_strategy' resembles live key(s) performance.fps.headsetB"
+   ],
+   "distinct_keys": 15,
+   "profiles": [
+    "ctx.core@1.0",
+    "ctx.req@1.0"
+   ],
+   "user_tokens": 355
+  },
+  {
+   "scenario": "s3_security",
+   "title": "Document-grounded threat analysis of a telematics gateway ECU",
+   "turns": 20,
+   "probes": 8,
+   "operations": 80,
+   "elements": 54,
+   "live_elements": 51,
+   "links": 3,
+   "supersessions": 1,
+   "contradictions": 2,
+   "deprecations": 3,
+   "gold_violations": 0,
+   "gold_warnings": [
+    "W1: new key 'telemetry.location_scope' resembles live key(s) telemetry.location_interval"
+   ],
+   "distinct_keys": 13,
+   "profiles": [
+    "ctx.core@1.0",
+    "ctx.sec@1.0"
+   ],
+   "user_tokens": 350
+  }
+ ],
+ "rq2": {
+  "s1_architecture": {
+   "check_tokens": 51,
+   "final_snapshot": 2753,
+   "final_snapshot_active": 2459,
+   "mean_patch": 158.45,
+   "median_patch_ratio": 0.08305647840531562,
+   "final_patch_ratio": 0.002179440610243371,
+   "cum_patch": 4189,
+   "cum_snapshot": 33474,
+   "saving": 0.8748580988229671,
+   "cum_user": 489,
+   "cl100k_vs_o200k_snapshot": 0.9996367598982928
+  },
+  "s2_requirements": {
+   "check_tokens": 51,
+   "final_snapshot": 2396,
+   "final_snapshot_active": 2116,
+   "mean_patch": 139.25,
+   "median_patch_ratio": 0.10252808988764045,
+   "final_patch_ratio": 0.05425709515859766,
+   "cum_patch": 3805,
+   "cum_snapshot": 27460,
+   "saving": 0.8614348142753095,
+   "cum_user": 355,
+   "cl100k_vs_o200k_snapshot": 1.0112687813021703
+  },
+  "s3_security": {
+   "check_tokens": 51,
+   "final_snapshot": 2274,
+   "final_snapshot_active": 2082,
+   "mean_patch": 139.55,
+   "median_patch_ratio": 0.1019202363367799,
+   "final_patch_ratio": 0.060246262093227795,
+   "cum_patch": 3811,
+   "cum_snapshot": 26064,
+   "saving": 0.8537829957028852,
+   "cum_user": 350,
+   "cl100k_vs_o200k_snapshot": 1.0013192612137203
+  }
+ },
+ "rq2_scaling_final": {
+  "turn": 200,
+  "patch": 103,
+  "snapshot": 17543.4,
+  "cum_patch": 30575.2,
+  "cum_snapshot": 1773448.4,
+  "ckpt_context": 15486.8,
+  "elements": 377.8
+ },
+ "rq2_minmax": {
+  "cum_patch": [
+   30246,
+   31038
+  ],
+  "cum_snapshot": [
+   1736835,
+   1808690
+  ],
+  "snapshot": [
+   17233,
+   18070
+  ]
+ },
+ "rq3_overall": {
+  "V1": 0.23969072164948454,
+  "V2": 0.4742268041237113,
+  "V3": 0.6114690721649485,
+  "V4": 0.7867268041237113,
+  "V5": 0.8653350515463918,
+  "eventual_V4": 0.836340206185567
+ },
+ "rq3_macro": {
+  "V1": 0.21428571428571427,
+  "V2": 0.403030303030303,
+  "V3": 0.6920523920523921,
+  "V4": 0.8353424353424354,
+  "V5": 0.8891343224676558
+ },
+ "rq3_n": 1552,
+ "rq4": {
+  "extension_violations": {
+   "s1_architecture": 0,
+   "s2_requirements": 0,
+   "s3_security": 0
+  },
+  "refinement": {
+   "s1_architecture": {
+    "decisions": 5,
+    "missing_owner": 5,
+    "live_missing": 4,
+    "migration_patch_tokens": 63,
+    "snapshot_tokens": 2753,
+    "violations_after": 0
+   },
+   "s2_requirements": {
+    "decisions": 6,
+    "missing_owner": 6,
+    "live_missing": 5,
+    "migration_patch_tokens": 77,
+    "snapshot_tokens": 2396,
+    "violations_after": 0
+   },
+   "s3_security": {
+    "decisions": 3,
+    "missing_owner": 3,
+    "live_missing": 3,
+    "migration_patch_tokens": 49,
+    "snapshot_tokens": 2274,
+    "violations_after": 0
+   }
+  },
+  "decks": {
+   "core": {
+    "with_protocol": 1505,
+    "types_only": 939,
+    "cl100k_with_protocol": 1508
+   },
+   "core+req": {
+    "with_protocol": 1619,
+    "types_only": 1053,
+    "cl100k_with_protocol": 1621
+   },
+   "core+sec": {
+    "with_protocol": 1748,
+    "types_only": 1182,
+    "cl100k_with_protocol": 1752
+   },
+   "core+req+sec": {
+    "with_protocol": 1862,
+    "types_only": 1296,
+    "cl100k_with_protocol": 1865
+   }
+  }
+ }
+}
+F1 Malformed patch 149 1.00 1.00 1.00 1.00 ev=1.00 None {'unbalanced-brace': 1.0, 'unterminated-string': 1.0}
+F2 Schema violation 154 1.00 1.00 1.00 1.00 ev=1.00 None {'missing-attribute': 1.0, 'invalid-enum': 1.0}
+F3 Missing provenance 69 1.00 1.00 1.00 1.00 ev=1.00 None {'provenance-dropped': 1.0}
+F4 Dangling reference 117 0.00 1.00 1.00 1.00 ev=1.00 None {'dangling': 1.0}
+F5 Identifier collision 141 0.00 1.00 1.00 1.00 ev=1.00 None {'id-collision': 1.0}
+F6 Misdirected reference 165 0.00 0.64 0.65 0.66 ev=0.66 None {'cross-type': 0.7910447761194029, 'same-type': 0.0967741935483871}
+F7 Stale version / lost update 60 0.00 0.00 1.00 1.00 ev=1.00 None {'skipped-version': 1.0, 'stale-base': 1.0}
+F8 Silent overwrite 72 0.00 0.00 1.00 1.00 ev=1.00 None {'frozen-update': 1.0}
+F9 Illegal lifecycle step 52 0.00 0.00 1.00 1.00 ev=1.00 None {'resolved-without-resolution': 1.0, 'resurrection': 1.0}
+F10 Stale dependency 23 0.00 0.00 1.00 1.00 ev=1.00 None {'stale-reference': 1.0}
+F11 Unflagged contradiction 160 0.00 0.00 0.00 1.00 ev=1.00 None {'unflagged-new-claim': 1.0, 'flag-dropped': 1.0}
+F12 Hard-constraint violation 111 0.00 0.00 0.00 1.00 ev=1.00 None {'violates-hard-constraint': 1.0}
+F13 Paraphrased contradiction 162 0.00 0.00 0.00 0.00 ev=0.00 None {'paraphrased-key': 0.0}
+F14 Clean omission 117 0.00 0.00 0.03 0.03 ev=0.69 1 {'clean-omission': 0.03418803418803419}
